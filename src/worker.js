@@ -106,6 +106,9 @@ function llmsTxt(origin) {
 - ${origin}/verano/ola-de-calor-hogar/ — plan de vivienda y consumo durante calor extremo
 - ${origin}/verano/ventilador-toda-la-noche/ — costo de dormir con ventilador encendido
 - ${origin}/verano/luces-navidenas-consumo/ — consumo y seguridad de luces navideñas
+- ${origin}/verano/temperatura-aire-acondicionado/ — referencia de 24 °C y uso eficiente del split
+- ${origin}/verano/horario-uso-electrodomesticos/ — tarifa BT1 simple, horarios y consumo real
+- ${origin}/verano/termo-electrico/ — consumo, vacaciones y certificación SEC del termo
 - ${origin}/energia-en-arriendo/ — medidas reversibles de eficiencia para arrendatarios
 - ${origin}/2027/medidor-bidireccional-netbilling/ — conexión, medición bidireccional y trámites solares 2027
 - ${origin}/2027/como-leer-cambio-tarifa/ — cómo comprobar el cambio tarifario en la boleta
