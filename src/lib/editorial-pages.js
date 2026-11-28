@@ -289,7 +289,7 @@ export const veranoHubPage = page({
   description: 'Guías de verano para Chile: cuánto cuesta enfriar una casa, cuándo basta un ventilador y cómo cambia el consumo del refrigerador.',
   answer: 'En verano el mayor salto de consumo suele venir del aire acondicionado, no del ventilador ni del refrigerador. Un split de 12.000 BTU usado tres horas diarias consume unos 98,1 kWh al mes; un ventilador de pie usado seis horas diarias consume cerca de 10,8 kWh.',
   sections: [
-    ['decidir', 'Qué revisar primero', '<p>Calcula la carga térmica antes de comprar. Una pieza de 15 m² no necesita el mismo equipo que un living abierto con ventanas al poniente. Sobredimensionar sube el precio de compra y puede producir ciclos cortos.</p><p><a href="/verano/aire-acondicionado/">Costo de aire acondicionado</a> · <a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a> · <a href="/verano/refrigerador/">Refrigerador en verano</a> · <a href="/verano/etiqueta-sec-aire-acondicionado/">Etiqueta SEC del split</a> · <a href="/verano/paneles-solares-netbilling/">Solar y netbilling en verano</a></p>'],
+    ['decidir', 'Qué revisar primero', '<p>Calcula la carga térmica antes de comprar. Una pieza de 15 m² no necesita el mismo equipo que un living abierto con ventanas al poniente. Sobredimensionar sube el precio de compra y puede producir ciclos cortos.</p><p><a href="/verano/aire-acondicionado/">Costo de aire acondicionado</a> · <a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a> · <a href="/verano/refrigerador/">Refrigerador en verano</a> · <a href="/verano/etiqueta-sec-aire-acondicionado/">Etiqueta SEC del split</a> · <a href="/verano/paneles-solares-netbilling/">Solar y netbilling en verano</a> · <a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a></p>'],
     ['ola-de-calor', 'Durante una ola de calor', '<p>Cierra cortinas en horas de sol directo, ventila cuando la temperatura exterior baje y usa el ventilador para mover aire sobre las personas. Si usas split, una consigna de 23-25 °C y filtros limpios evita consumo innecesario.</p>'],
     ['black-friday', 'Compras de fin de año', '<p>El Black Friday oficial de la CCS en 2026 se realiza del 27 al 30 de noviembre. Antes de mirar el descuento, compara consumo declarado, eficiencia, instalación, garantía y costo anual en tu comuna.</p><p><a href="/precios/">Precios observados el 27-11-2026</a> · <a href="/btu/">Calcular BTU por comuna</a></p>']
   ],
@@ -402,6 +402,72 @@ export const cambioTarifa2027Page = page({
   sources: [SOURCE.itd, SOURCE.resolucion650, SOURCE.baja2027, SOURCE.portalSubsidio]
 });
 
+
+export const veranoSombraVentanasPage = page({
+  path: '/verano/sombra-ventanas-ventilacion/',
+  updated: '2026-11-28', updatedLabel: '28-11-2026',
+  title: 'Sombra, ventanas y ventilación nocturna para gastar menos en verano',
+  description: 'Medidas pasivas de verano para Chile: sombra en ventanas, ventilación cuando el exterior está más fresco, ventilador y consigna razonable antes de encender el aire.',
+  answer: 'Antes de comprar o encender aire acondicionado, reduce la entrada de calor: da sombra a ventanas con sol directo, ventila cuando el aire exterior esté más fresco y usa ventilador sobre las personas. Si finalmente usas split, el Ministerio de Energía recomienda no bajar la consigna de 24 °C porque no enfría más rápido y puede gastar de más.',
+  sections: [
+    ['orden', 'El orden correcto de las medidas', `<ol><li>Bloquea el sol directo antes de que caliente vidrio y cortinas interiores.</li><li>Ventila en la mañana temprano o de noche, cuando el exterior esté más fresco.</li><li>Usa ventilador donde hay personas; apágalo al salir porque no enfría la pieza.</li><li>Si usas aire acondicionado, prueba 24 °C y filtros limpios antes de bajar más.</li></ol><p>La medida correcta depende de orientación, humedad, viento y horas de sol. No hay un porcentaje universal de ahorro sin medir la vivienda.</p>`],
+    ['ventanas', 'Ventanas y sombra', `<p>Una ventana al poniente puede recibir sol fuerte al final de la tarde, justo cuando la casa ya acumuló calor. Cortinas, persianas, toldos o sombreadores exteriores reducen la ganancia, pero su efecto cambia con material, color y distancia al vidrio. En arriendo, prioriza soluciones reversibles y no perforaciones sin autorización.</p><p>Sellos y cortinas térmicas también ayudan a controlar filtraciones. Son medidas de confort y eficiencia, no sustitutos de ventilación cuando el aire exterior está más fresco.</p>`],
+    ['medir', 'Cómo comprobar si funcionó', `<p>Compara kWh por día en boletas o lecturas comparables y anota horas de uso del ventilador o split. Una ola de calor puede subir el consumo aunque las medidas funcionen. Para aislar el efecto, compara días con temperatura y ocupación parecidas.</p><p><a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a> · <a href="/btu/">Calcular BTU si necesitas equipo</a> · <a href="/energia-en-arriendo/">Medidas reversibles en arriendo</a></p>`]
+  ],
+  faqs: [
+    ['¿A qué temperatura conviene usar el aire acondicionado en verano?', 'El Ministerio de Energía recomienda 24 °C como referencia de verano. Bajar más el termostato no enfría más rápido y puede producir gasto innecesario.'],
+    ['¿Conviene abrir ventanas todo el día?', 'No necesariamente. En verano conviene ventilar cuando el exterior esté más fresco, especialmente en la mañana temprano o de noche. Con calor exterior fuerte puede ser mejor cerrar y dar sombra.'],
+    ['¿El ventilador reemplaza al aire acondicionado?', 'Solo cuando basta la sensación de movimiento de aire. El ventilador no reduce la temperatura ambiente; consume mucho menos, pero no resuelve calor extremo o humedad alta.']
+  ],
+  sources: [
+    ['Ministerio de Energía, consejos para ahorrar energía en verano', 'https://energia.gob.cl/noticias/los-rios/entregan-consejos-para-ahorrar-energia-este-verano'],
+    ['Ministerio de Energía, 23 consejos para usar bien la energía', 'https://energia.gob.cl/noticias/nacional/23-simples-consejos-para-usar-bien-la-energia'],
+    ['Ministerio de Energía Ñuble, recomendaciones 23-11-2026', 'https://energia.gob.cl/noticias/nuble/cada-peso-cuenta-seremi-de-energia-nuble-entrega-recomendaciones-para-reducir-el-consumo-energetico-en-el-hogar']
+  ]
+});
+
+export const energiaArriendoPage = page({
+  path: '/energia-en-arriendo/',
+  updated: '2026-11-28', updatedLabel: '28-11-2026',
+  title: 'Energía en arriendo: medidas reversibles que sí puedes hacer',
+  description: 'Checklist de eficiencia eléctrica para arrendatarios en Chile: iluminación, sellos removibles, cortinas, hábitos, etiqueta SEC y límites de permisos del propietario.',
+  answer: 'En una vivienda arrendada conviene separar lo reversible de lo que requiere permiso: iluminación eficiente, hábitos, cortinas, sellos removibles y mantención permitida suelen estar bajo tu control; aislación, ventanas termopanel, aire acondicionado fijo, paneles solares o cargadores eléctricos requieren acuerdo con el propietario y, a veces, comunidad o instalador autorizado.',
+  sections: [
+    ['reversibles', 'Cambios reversibles primero', `<ul><li>Reemplaza ampolletas por LED eficientes si las existentes son antiguas.</li><li>Usa cortinas o sistemas de sombra removibles según orientación.</li><li>Sella filtraciones con productos retirables y sin dañar marcos.</li><li>Configura modos de ahorro en computador, televisión y equipos de trabajo.</li><li>Desenchufa cargadores o equipos que no uses, sin manipular instalaciones fijas.</li></ul><p>Estas medidas no tienen un ahorro universal. El resultado depende del estado inicial de la vivienda y de los hábitos reales.</p>`],
+    ['permiso', 'Qué exige conversar con el propietario', `<p>Instalar aire acondicionado, termopanel, calefactor empotrado, paneles solares, un cargador de vehículo eléctrico o modificar tablero y circuitos no es una decoración reversible. Requiere acuerdo escrito y puede exigir instalador habilitado, reglas de copropiedad o certificación SEC. No uses perforaciones ni circuitos improvisados por ahorrar energía.</p>`],
+    ['comprar', 'Si debes comprar un aparato', `<p>Compara la etiqueta de eficiencia y el consumo declarado, no solo el precio. Un refrigerador, ventilador, calefactor o split se queda contigo si te cambias de vivienda, pero un equipo sobredimensionado puede costar más de lo que ahorra. Calcula primero el consumo con tu tarifa comunal.</p><p><a href="/guias/como-leer-tu-boleta-de-luz/">Leer la boleta</a> · <a href="/consumo-electrico/">Consumo por aparato</a> · <a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación de verano</a></p>`]
+  ],
+  faqs: [
+    ['¿Puedo instalar aire acondicionado en una vivienda arrendada?', 'No sin acuerdo del propietario y, cuando corresponda, autorización de la comunidad. Además la instalación eléctrica y de refrigerante debe cumplir reglas técnicas.'],
+    ['¿Qué medida reversible suele ser más útil?', 'Depende de la vivienda. Iluminación LED, control de sol directo, sellos removibles y hábitos de uso suelen ser las primeras medidas de bajo riesgo; mide o compara kWh para confirmar.'],
+    ['¿El dueño está obligado a mejorar la aislación?', 'Esta página no entrega asesoría legal. Revisa el contrato y la normativa aplicable; en la práctica, aislación y ventanas son mejoras permanentes que requieren acuerdo con el propietario.']
+  ],
+  sources: [
+    ['Ministerio de Energía, manual de eficiencia energética en lectura fácil', 'https://energia.gob.cl/sites/default/files/documentos/20240307_manual_sobre_eficiencia_energetica_-_patricio_reyes_pagenumber.pdf'],
+    ['Ministerio de Energía, 23 consejos para usar bien la energía', 'https://energia.gob.cl/noticias/nacional/23-simples-consejos-para-usar-bien-la-energia'],
+    ['SEC, sistema de certificación de productos', 'https://www.sec.cl/sistema-de-certificacion-de-productos-sec/']
+  ]
+});
+
+export const medidorNetbilling2027Page = page({
+  path: '/2027/medidor-bidireccional-netbilling/',
+  updated: '2026-11-28', updatedLabel: '28-11-2026',
+  title: 'Medidor bidireccional y conexión netbilling en 2027',
+  description: 'Qué verificar para conectar generación solar residencial en Chile durante 2027: instalador, declaración SEC, distribuidora, medidor bidireccional y valoración de inyecciones.',
+  answer: 'Para operar netbilling no basta con instalar paneles: el sistema debe cumplir la regulación de generación distribuida, coordinarse con la distribuidora y registrar consumo e inyección con medición bidireccional. Antes de firmar, pide por escrito el trámite incluido, plazos, protecciones, declaración SEC cuando corresponda y cómo se valorarán las inyecciones en tu pliego.',
+  sections: [
+    ['flujo', 'Flujo antes de energizar', `<ol><li>Dimensiona consumo anual, autoconsumo diurno, techo y presupuesto.</li><li>Contrata diseño e instalación con responsabilidad técnica clara.</li><li>Verifica declaración o certificación SEC según el caso y potencia.</li><li>Coordina con la distribuidora la conexión y medición bidireccional.</li><li>Recién después de autorizada la conexión, opera el sistema inyectando a red.</li></ol><p>Los plazos dependen de distribuidora, potencia, red y documentos. No compres un kit asumiendo que la conexión es automática.</p>`],
+    ['medicion', 'Qué registra el medidor bidireccional', `<p>El medidor distingue energía retirada de la red y energía inyectada. Esa separación importa porque el autoconsumo instantáneo evita compras, mientras las inyecciones se compensan conforme a la Ley 20.571 y su regulación. El cargo fijo y otros cargos no desaparecen automáticamente.</p><p>Si tu consumo está concentrado en la noche, una parte importante de la generación puede salir como inyección aunque el sistema cubra tu consumo anual sobre el papel.</p>`],
+    ['contrato', 'Preguntas que deben quedar por escrito', `<ul><li>Quién presenta documentos a distribuidora y SEC.</li><li>Si el precio incluye medidor, protecciones, tablero, estructura y puesta en marcha.</li><li>Qué ocurre si la distribuidora exige ajustes.</li><li>Garantía de paneles, inversor, instalación y soporte postventa.</li><li>Valor de inyección usado en la simulación y fecha de la tarifa.</li></ul><p><a href="/verano/paneles-solares-netbilling/">Valor de autoconsumo e inyección</a> · <a href="/paneles-solares/">Calcular sistema por comuna</a> · <a href="/guias/conviene-paneles-solares-comuna/">Retorno y precios observados</a></p>`]
+  ],
+  faqs: [
+    ['¿Puedo inyectar a la red apenas instale paneles?', 'No debes asumirlo. La conexión y medición deben coordinarse con la distribuidora conforme a la regulación de generación distribuida.'],
+    ['¿El medidor bidireccional elimina el cargo fijo?', 'No. Mide retiros e inyecciones; el cargo fijo y las reglas de valoración dependen del contrato y pliego aplicables.'],
+    ['¿Qué cambia en 2027?', 'Cambian tarifas y el valor económico de cada kWh autoconsumido o inyectado. Por eso una simulación seria debe indicar fecha de tarifa y no usar solo promedios antiguos.']
+  ],
+  sources: [SOURCE.ley20571, SOURCE.ds71, SOURCE.secCertificacion]
+});
+
 export const EDITORIAL_PAGES = [
   cuentasLuz2027Page,
   subsidioElectricoPage,
@@ -417,6 +483,9 @@ export const EDITORIAL_PAGES = [
   veranoRefrigeradorPage,
   veranoSecAirePage,
   veranoSolarNetbillingPage,
+  veranoSombraVentanasPage,
+  energiaArriendoPage,
+  medidorNetbilling2027Page,
   cambioTarifa2027Page
 ];
 

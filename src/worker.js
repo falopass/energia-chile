@@ -26,7 +26,7 @@ function html(body, status = 200, cache = 'public, max-age=3600, s-maxage=86400'
       'x-content-type-options': 'nosniff',
       'referrer-policy': 'strict-origin-when-cross-origin',
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
-      'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+      'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
       'strict-transport-security': 'max-age=31536000; includeSubDomains'
     }
   });
@@ -100,7 +100,9 @@ function llmsTxt(origin) {
 - ${origin}/calefaccion/temuco/ — ejemplo comunal; existe para las 328 comunas
 - ${origin}/pda/ — restricciones PDA y recambio de calefactores por ciudad
 - ${origin}/recambio-calefactores/ — llamados abiertos, copagos y fechas
-- ${origin}/verano/ — aire acondicionado, ventilador, refrigerador y solar netbilling en verano
+- ${origin}/verano/ — aire acondicionado, ventilador, refrigerador, sombra pasiva y solar netbilling en verano
+- ${origin}/energia-en-arriendo/ — medidas reversibles de eficiencia para arrendatarios
+- ${origin}/2027/medidor-bidireccional-netbilling/ — conexión, medición bidireccional y trámites solares 2027
 - ${origin}/2027/como-leer-cambio-tarifa/ — cómo comprobar el cambio tarifario en la boleta
 - ${origin}/comunas/ — índice de las 328 comunas de norte a sur
 - ${origin}/guias/ — guías prácticas (consumo, BTU, netbilling, boleta)
