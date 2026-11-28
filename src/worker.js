@@ -14,7 +14,7 @@ const INDEXNOW_KEY = 'ec9f4a7c2e8b4d7aa5f6d1c3b9e02741';
 
 const staticPageKinds = [
   ['metodologia', '/metodologia/'], ['fuentes', '/fuentes/'], ['privacidad', '/privacidad/'],
-  ['contacto', '/contacto/'], ['sobre', '/sobre-nosotros/'], ['terminos', '/terminos/'], ['faq', '/preguntas-frecuentes/']
+  ['contacto', '/contacto/'], ['editorial', '/politica-editorial/'], ['sobre', '/sobre-nosotros/'], ['terminos', '/terminos/'], ['faq', '/preguntas-frecuentes/']
 ];
 
 function html(body, status = 200, cache = 'public, max-age=3600, s-maxage=86400') {
@@ -51,7 +51,7 @@ function appliance(slug) {
 export function indexablePaths() {
   const paths = [
     '/', '/consumo-electrico/', '/btu/', '/paneles-solares/', '/comunas/', '/precios/', '/tarifas/', '/guias/',
-    '/metodologia/', '/fuentes/', '/privacidad/', '/contacto/', '/sobre-nosotros/', '/terminos/', '/preguntas-frecuentes/'
+    '/metodologia/', '/politica-editorial/', '/fuentes/', '/privacidad/', '/contacto/', '/sobre-nosotros/', '/terminos/', '/preguntas-frecuentes/'
   ];
   for (const p of EDITORIAL_PAGES) paths.push(p.path);
   for (const a of data.appliances) paths.push(`/consumo-electrico/${a.slug}/`);
@@ -111,7 +111,11 @@ function llmsTxt(origin) {
 - ${origin}/2027/como-leer-cambio-tarifa/ — cómo comprobar el cambio tarifario en la boleta
 - ${origin}/comunas/ — índice de las 328 comunas de norte a sur
 - ${origin}/guias/ — guías prácticas (consumo, BTU, netbilling, boleta)
+- ${origin}/guias/verificar-sello-sec/ — verificación de certificación y eficiencia
+- ${origin}/guias/verificar-lena-certificada/ — compra trazable de leña certificada
+- ${origin}/guias/corte-luz-reclamo-sec/ — reclamos y compensaciones por cortes
 - ${origin}/metodologia/ — fórmulas, supuestos y límites
+- ${origin}/politica-editorial/ — fuentes, verificación y correcciones públicas
 - ${origin}/fuentes/ — fuentes oficiales con fecha de vigencia
 
 ## Datos
