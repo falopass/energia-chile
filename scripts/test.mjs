@@ -7,7 +7,7 @@ execSync('node scripts/build.mjs', { stdio: 'pipe' });
 const mod = await import('../dist/worker.js');
 assert.equal(typeof mod.indexablePaths, 'function');
 const paths = mod.indexablePaths();
-assert.equal(paths.length, 3356, `se esperaban 3356 URLs indexables, hay ${paths.length}`);
+assert.equal(paths.length, 3359, `se esperaban 3359 URLs indexables, hay ${paths.length}`);
 assert.equal(new Set(paths).size, paths.length, 'hay URLs duplicadas');
 
 const ORIGIN = 'https://energia-chile.ddiegosebastianbb.workers.dev';
@@ -38,6 +38,9 @@ const checks = [
   ['/verano/etiqueta-sec-aire-acondicionado/', 'etiqueta SEC', 200],
   ['/verano/paneles-solares-netbilling/', 'netbilling', 200],
   ['/2027/como-leer-cambio-tarifa/', 'cambio de tarifas', 200],
+  ['/verano/sombra-ventanas-ventilacion/', 'Sombra, ventanas y ventilación', 200],
+  ['/energia-en-arriendo/', 'medidas reversibles', 200],
+  ['/2027/medidor-bidireccional-netbilling/', 'Medidor bidireccional', 200],
   ['/metodologia/', 'Metodología de cálculo', 200],
   ['/comuna-inexistente/', 'Esta comuna no está en el mapa', 404]
 ];
@@ -57,9 +60,9 @@ for (const f of ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png',
 }
 
 const { body: sm } = await get('/sitemap.xml');
-assert.equal((sm.match(/<url>/g) || []).length, 3356, 'el sitemap no tiene 3356 URLs');
-assert.equal((sm.match(/<lastmod>/g) || []).length, 3356, 'el sitemap no lleva lastmod');
-assert.equal(new Set([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).size, 3356);
+assert.equal((sm.match(/<url>/g) || []).length, 3359, 'el sitemap no tiene 3359 URLs');
+assert.equal((sm.match(/<lastmod>/g) || []).length, 3359, 'el sitemap no lleva lastmod');
+assert.equal(new Set([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).size, 3359);
 assert.ok([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].every(m => m[1].startsWith(ORIGIN + '/')));
 const { body: robots } = await get('/robots.txt');
 assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));
@@ -99,6 +102,12 @@ for (const path of paths) {
   assert.ok(!forbidden.test(body), `${path}: imagen vectorial o emoji`);
   assert.ok(!badGender.test(body), `${path}: concordancia de género incorrecta`);
   assert.ok(body.includes('property="og:image"'), `${path}: falta og:image`);
+  assert.ok(!body.includes(' style='), `${path}: estilo inline`);
+  assert.equal(res.headers.get('content-security-policy')?.includes("script-src 'self'"), true, `${path}: CSP estricta`);
+  assert.equal(res.headers.get('content-security-policy')?.includes("'unsafe-inline'"), false, `${path}: CSP con unsafe-inline`);
+  assert.equal((body.match(/"@type":"BreadcrumbList"/g) || []).length, 1, `${path}: debe tener un BreadcrumbList`);
+  assert.equal((body.match(/"@type":"Organization"/g) || []).length, path === '/' ? 1 : 0, `${path}: Organization duplicada`);
+  assert.equal((body.match(/"@type":"WebSite"/g) || []).length, path === '/' ? 1 : 0, `${path}: WebSite duplicada`);
   for (const token of old) assert.ok(!body.includes(token), `${path}: token prohibido ${token}`);
   const isGuide = path.startsWith('/guias/') && path !== '/guias/';
   if (isGuide) assert.ok(!body.includes('mode-pill'), `${path}: las guías no llevan selector de herramientas`);

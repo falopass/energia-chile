@@ -1,4 +1,11 @@
 import { applianceCalculation, btuCalculation, solarCalculation, clp, num, nf } from '../lib/calc.js';
+for(const el of document.querySelectorAll('[data-style-width]'))el.style.width=`${el.dataset.styleWidth}%`;
+for(const el of document.querySelectorAll('[data-style-height]'))el.style.height=`${el.dataset.styleHeight}%`;
+for(const el of document.querySelectorAll('[data-style-left]'))el.style.left=`${el.dataset.styleLeft}%`;
+for(const el of document.querySelectorAll('[data-style-latitude]'))el.style.setProperty('--latitude',`${el.dataset.styleLatitude}%`);
+for(const el of document.querySelectorAll('[data-style-share]'))el.style.setProperty('--share',`${el.dataset.styleShare}%`);
+for(const el of document.querySelectorAll('[data-style-mean]'))el.style.setProperty('--mean',`${el.dataset.styleMean}px`);
+for(const el of document.querySelectorAll('[data-style-delay]'))el.style.setProperty('--delay',`${el.dataset.styleDelay}ms`);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const animations = new WeakMap();
 function write(root,key,value,numeric) {
