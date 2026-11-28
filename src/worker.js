@@ -103,6 +103,9 @@ function llmsTxt(origin) {
 - ${origin}/verano/ — aire acondicionado, ventilador, refrigerador, sombra pasiva, seguridad eléctrica y solar netbilling en verano
 - ${origin}/verano/instalacion-aire-acondicionado/ — instalación segura, SELLO SEC y BTU
 - ${origin}/verano/consumo-vampiro-vacaciones/ — consumo en espera antes de vacaciones
+- ${origin}/verano/ola-de-calor-hogar/ — plan de vivienda y consumo durante calor extremo
+- ${origin}/verano/ventilador-toda-la-noche/ — costo de dormir con ventilador encendido
+- ${origin}/verano/luces-navidenas-consumo/ — consumo y seguridad de luces navideñas
 - ${origin}/energia-en-arriendo/ — medidas reversibles de eficiencia para arrendatarios
 - ${origin}/2027/medidor-bidireccional-netbilling/ — conexión, medición bidireccional y trámites solares 2027
 - ${origin}/2027/como-leer-cambio-tarifa/ — cómo comprobar el cambio tarifario en la boleta

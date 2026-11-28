@@ -11,7 +11,7 @@ export const REGIONAL_VARIATIONS_2027 = [
   { region: 'Coquimbo', slug: 'coquimbo', change: -8.4 },
   { region: 'Valparaíso', slug: 'valparaiso', change: -8.5 },
   { region: 'Metropolitana de Santiago', slug: 'metropolitana-de-santiago', change: -4 },
-  { region: "Libertador General Bernardo O'Higgins", slug: 'libertador-general-bernardo-ohiggins', change: -2.7 },
+  { region: "Libertador General Bernardo O'Higgins", slug: 'libertador-general-bernardo-o-higgins', change: -2.7 },
   { region: 'Maule', slug: 'maule', change: -3.5 },
   { region: 'Ñuble', slug: 'nuble', change: -4.6 },
   { region: 'Biobío', slug: 'biobio', change: -4 },
@@ -45,7 +45,9 @@ const SOURCE = {
   buenUsoAc: ['Ministerio de Energía, Buen uso del aire acondicionado', 'https://energia.gob.cl/sites/default/files/buen_uso_de_ac_1.pdf'],
   fiscalizacionClima: ['Ministerio de Energía/SEC, fiscalización de climatización y SELLO SEC, 21-01-2026', 'https://energia.gob.cl/noticias/los-rios/sec-y-seremi-de-energia-de-los-rios-refuerzan-fiscalizacion-de-equipos-de-climatizacion-con-foco-en-seguridad-y-prevencion'],
   consejosVerano: ['Ministerio de Energía, consejos para ahorrar energía en verano', 'https://energia.gob.cl/noticias/los-rios/entregan-consejos-para-ahorrar-energia-este-verano'],
-  consejos23: ['Ministerio de Energía, 23 consejos para usar bien la energía', 'https://energia.gob.cl/noticias/nacional/23-simples-consejos-para-usar-bien-la-energia']
+  consejos23: ['Ministerio de Energía, 23 consejos para usar bien la energía', 'https://energia.gob.cl/noticias/nacional/23-simples-consejos-para-usar-bien-la-energia'],
+  minsalCalor: ['Minsal, qué hacer en caso de calor extremo', 'https://degreyd.minsal.cl/que-hacer-en-caso-de-calor-extremo/'],
+  saludRespondeCalor: ['Salud Responde/Minsal, altas temperaturas', 'https://saludresponde.minsal.cl/altas-temperaturas/']
 };
 
 const pct = value => `${value > 0 ? '+' : ''}${String(value).replace('.', ',')}%`;
@@ -293,9 +295,9 @@ export const veranoHubPage = page({
   description: 'Guías de verano para Chile: cuánto cuesta enfriar una casa, cuándo basta un ventilador y cómo cambia el consumo del refrigerador.',
   answer: 'En verano el mayor salto de consumo suele venir del aire acondicionado, no del ventilador ni del refrigerador. Un split de 12.000 BTU usado tres horas diarias consume unos 98,1 kWh al mes; un ventilador de pie usado seis horas diarias consume cerca de 10,8 kWh.',
   sections: [
-    ['decidir', 'Qué revisar primero', '<p>Calcula la carga térmica antes de comprar. Una pieza de 15 m² no necesita el mismo equipo que un living abierto con ventanas al poniente. Sobredimensionar sube el precio de compra y puede producir ciclos cortos.</p><p><a href="/verano/aire-acondicionado/">Costo de aire acondicionado</a> · <a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a> · <a href="/verano/refrigerador/">Refrigerador en verano</a> · <a href="/verano/etiqueta-sec-aire-acondicionado/">Etiqueta SEC del split</a> · <a href="/verano/paneles-solares-netbilling/">Solar y netbilling en verano</a> · <a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a></p>'],
-    ['ola-de-calor', 'Durante una ola de calor', '<p>Cierra cortinas en horas de sol directo, ventila cuando la temperatura exterior baje y usa el ventilador para mover aire sobre las personas. Si usas split, una consigna de 23-25 °C y filtros limpios evita consumo innecesario.</p>'],
-    ['black-friday', 'Compras de fin de año', '<p>El Black Friday oficial de la CCS en 2026 se realiza del 27 al 30 de noviembre. Antes de mirar el descuento, compara consumo declarado, eficiencia, instalación, garantía y costo anual en tu comuna.</p><p><a href="/precios/">Precios observados el 27-11-2026</a> · <a href="/btu/">Calcular BTU por comuna</a></p>']
+    ['decidir', 'Qué revisar primero', '<p>Calcula la carga térmica antes de comprar. Una pieza de 15 m² no necesita el mismo equipo que un living abierto con ventanas al poniente. Sobredimensionar sube el precio de compra y puede producir ciclos cortos.</p><p><a href="/verano/aire-acondicionado/">Costo de aire acondicionado</a> · <a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a> · <a href="/verano/refrigerador/">Refrigerador en verano</a> · <a href="/verano/etiqueta-sec-aire-acondicionado/">Etiqueta SEC del split</a> · <a href="/verano/paneles-solares-netbilling/">Solar y netbilling en verano</a> · <a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a> · <a href="/verano/ventilador-toda-la-noche/">Ventilador toda la noche</a></p>'],
+    ['ola-de-calor', 'Durante una ola de calor', '<p>Cierra cortinas en horas de sol directo, ventila cuando la temperatura exterior baje y usa el ventilador para mover aire sobre las personas. Si usas split, una consigna de 23-25 °C y filtros limpios evita consumo innecesario. <a href="/verano/ola-de-calor-hogar/">Prepara la casa para una ola de calor</a>.</p>'],
+    ['black-friday', 'Compras de fin de año', '<p>El Black Friday oficial de la CCS en 2026 se realiza del 27 al 30 de noviembre. Antes de mirar el descuento, compara consumo declarado, eficiencia, instalación, garantía y costo anual en tu comuna.</p><p><a href="/precios/">Precios observados el 27-11-2026</a> · <a href="/btu/">Calcular BTU por comuna</a> · <a href="/verano/luces-navidenas-consumo/">Consumo de luces navideñas</a></p>']
   ],
   faqs: [
     ['¿Qué consume más en verano, ventilador o aire acondicionado?', 'El aire acondicionado consume mucho más porque enfría el aire. Un ventilador no baja la temperatura, pero mejora la sensación térmica con una fracción del consumo.']
@@ -328,7 +330,7 @@ export const veranoVentiladorPage = page({
   sections: [
     ['tabla', 'Comparación directa', table('Supuestos de uso doméstico; tarifa media nacional $268,22/kWh', ['Equipo', 'Uso', 'kWh/mes', 'Costo medio', 'Qué hace'], [['Ventilador de pie 60 W', '6 h/día', '10,8', '$2.897', 'Mueve aire y mejora sensación térmica'], ['Split inverter 12.000 BTU', '3 h/día', '98,1', '$26.312', 'Enfría y deshumidifica el ambiente'], ['Split usado intenso', '6 h/día a 1 kW', '180', '$48.280', 'Enfría por más horas']])],
     ['decidir', 'Cuándo basta el ventilador', '<p>Basta cuando el problema es sensación de calor moderada, hay circulación de aire y puedes ventilar al bajar la temperatura exterior. No basta cuando la humedad o la temperatura interior sostenida afecta descanso, salud o trabajo.</p>'],
-    ['combinar', 'Combinar antes que sobredimensionar', '<p>Usar ventilador junto al split permite una consigna más alta y repartir el aire. También reduce la tentación de comprar un equipo más grande del necesario.</p><p><a href="/consumo-electrico/ventilador/">Consumo del ventilador por comuna</a> · <a href="/consumo-electrico/aire-acondicionado/">Consumo del aire por comuna</a></p>']
+    ['combinar', 'Combinar antes que sobredimensionar', '<p>Usar ventilador junto al split permite una consigna más alta y repartir el aire. También reduce la tentación de comprar un equipo más grande del necesario.</p><p><a href="/consumo-electrico/ventilador/">Consumo del ventilador por comuna</a> · <a href="/consumo-electrico/aire-acondicionado/">Consumo del aire por comuna</a> · <a href="/verano/ventilador-toda-la-noche/">Ventilador toda la noche</a></p>']
   ],
   faqs: [
     ['¿El ventilador enfría la pieza?', 'No. Mueve aire y ayuda a evaporar sudor, pero no reduce la temperatura del ambiente. Apágalo si no hay personas presentes.'],
@@ -416,7 +418,7 @@ export const veranoSombraVentanasPage = page({
   sections: [
     ['orden', 'El orden correcto de las medidas', `<ol><li>Bloquea el sol directo antes de que caliente vidrio y cortinas interiores.</li><li>Ventila en la mañana temprano o de noche, cuando el exterior esté más fresco.</li><li>Usa ventilador donde hay personas; apágalo al salir porque no enfría la pieza.</li><li>Si usas aire acondicionado, prueba 24 °C y filtros limpios antes de bajar más.</li></ol><p>La medida correcta depende de orientación, humedad, viento y horas de sol. No hay un porcentaje universal de ahorro sin medir la vivienda.</p>`],
     ['ventanas', 'Ventanas y sombra', `<p>Una ventana al poniente puede recibir sol fuerte al final de la tarde, justo cuando la casa ya acumuló calor. Cortinas, persianas, toldos o sombreadores exteriores reducen la ganancia, pero su efecto cambia con material, color y distancia al vidrio. En arriendo, prioriza soluciones reversibles y no perforaciones sin autorización.</p><p>Sellos y cortinas térmicas también ayudan a controlar filtraciones. Son medidas de confort y eficiencia, no sustitutos de ventilación cuando el aire exterior está más fresco.</p>`],
-    ['medir', 'Cómo comprobar si funcionó', `<p>Compara kWh por día en boletas o lecturas comparables y anota horas de uso del ventilador o split. Una ola de calor puede subir el consumo aunque las medidas funcionen. Para aislar el efecto, compara días con temperatura y ocupación parecidas.</p><p><a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a> · <a href="/btu/">Calcular BTU si necesitas equipo</a> · <a href="/energia-en-arriendo/">Medidas reversibles en arriendo</a></p>`]
+    ['medir', 'Cómo comprobar si funcionó', `<p>Compara kWh por día en boletas o lecturas comparables y anota horas de uso del ventilador o split. Una ola de calor puede subir el consumo aunque las medidas funcionen. Para aislar el efecto, compara días con temperatura y ocupación parecidas.</p><p><a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a> · <a href="/verano/ola-de-calor-hogar/">Plan para ola de calor</a> · <a href="/btu/">Calcular BTU si necesitas equipo</a> · <a href="/energia-en-arriendo/">Medidas reversibles en arriendo</a></p>`]
   ],
   faqs: [
     ['¿A qué temperatura conviene usar el aire acondicionado en verano?', 'El Ministerio de Energía recomienda 24 °C como referencia de verano. Bajar más el termostato no enfría más rápido y puede producir gasto innecesario.'],
@@ -499,7 +501,7 @@ export const veranoSeguridadElectricaPage = page({
   sections: [
     ['sello', 'SELLO SEC primero', `<p>SEC y la Seremi de Energía reforzaron la fiscalización de equipos de climatización en enero de 2026 por el aumento de uso durante altas temperaturas. El SELLO SEC visible acredita cumplimiento de estándares de seguridad eléctrica; un producto barato sin certificación no es un ahorro real.</p><p>El sello no elimina la necesidad de una instalación correcta. Un split, un calefactor o varios equipos en simultáneo pueden exigir revisión del circuito y protecciones.</p>`],
     ['enchufes', 'Enchufes, zapatillas y alargadores', `<p>No concentres equipos de calor o climatización en una misma zapatilla ni uses alargadores como instalación permanente. La fiscalización del Ministerio advirtió expresamente contra la sobrecarga de enchufes y contra productos no certificados o en malas condiciones por riesgo de cortocircuitos e incendio.</p><p>Si el cable o enchufe se calienta, aparece olor a plástico, se dispara el automático o las luces bajan al encender el equipo, apaga y pide revisión. No lo sigas probando «a ver si aguanta».</p>`],
-    ['calor', 'Rutina de uso en días de calor', `<ul><li>Ventilador solo cuando hay personas presentes; apaga al salir.</li><li>Aire acondicionado instalado por técnico y usado con filtros limpios.</li><li>No cubras unidades exteriores ni acumules textiles cerca de equipos.</li><li>Antes de irte, desconecta lo que no necesite permanecer encendido.</li></ul><p><a href="/verano/consumo-vampiro-vacaciones/">Qué apagar antes de vacaciones</a> · <a href="/verano/instalacion-aire-acondicionado/">Revisar instalación del split</a> · <a href="/btu/">Dimensionar BTU</a></p>`]
+    ['calor', 'Rutina de uso en días de calor', `<ul><li>Ventilador solo cuando hay personas presentes; apaga al salir.</li><li>Aire acondicionado instalado por técnico y usado con filtros limpios.</li><li>No cubras unidades exteriores ni acumules textiles cerca de equipos.</li><li>Antes de irte, desconecta lo que no necesite permanecer encendido.</li></ul><p><a href="/verano/consumo-vampiro-vacaciones/">Qué apagar antes de vacaciones</a> · <a href="/verano/luces-navidenas-consumo/">Luces navideñas seguras</a> · <a href="/verano/instalacion-aire-acondicionado/">Revisar instalación del split</a> · <a href="/btu/">Dimensionar BTU</a></p>`]
   ],
   faqs: [
     ['¿Qué significa el SELLO SEC?', 'Acredita que el producto cumplió el proceso de certificación de seguridad eléctrica aplicable en Chile. No reemplaza una instalación correcta ni una revisión del circuito.'],
@@ -517,7 +519,7 @@ export const veranoConsumoVampiroPage = page({
   sections: [
     ['orden', 'Qué apagar y qué no', `<p>Apaga televisores, consolas, computadores, cargadores sin equipo conectado y otros electrónicos en espera. No desconectes el refrigerador si tiene alimentos ni equipos críticos; para esos casos, baja o anula cargas acompañantes y revisa puertas, ventilación y temperatura antes de salir.</p><p>Una zapatilla con interruptor permite cortar varios equipos de una vez, pero no debe sobrecargarse. Si incluyes un equipo de climatización o calor, revisa antes la regla de seguridad.</p>`],
     ['calculo', 'Cómo estimar el efecto sin inventar watts', `<p>La fórmula es la misma del consumo normal: watts en espera ÷ 1.000 × horas × días. Como cada equipo es distinto, no copies una tabla genérica. Mide con un medidor de enchufe o registra la potencia declarada en manual, luego calcula con tu tarifa comunal.</p><p>Escenarios ilustrativos con tarifa media simple $268,22/kWh: 1 W permanente representa 0,72 kWh y cerca de $193 en 30 días; 10 W representan 7,2 kWh y $1.931. Son escala aritmética, no una promesa de consumo de un aparato específico.</p><p><a href="/consumo-electrico/">Calcular consumo por aparato</a> · <a href="/guias/consumo-electrico-hogar/">Fórmula de kWh</a> · <a href="/guias/como-leer-tu-boleta-de-luz/">Comparar la boleta</a></p>`],
-    ['vacaciones', 'Rutina antes de cerrar la casa', `<ol><li>Desconecta grupos de electrónicos que no se usarán.</li><li>Vacía o reduce alimentos si evalúas desconectar refrigeración por un viaje largo.</li><li>Baja temperatura de agua caliente si tu sistema tiene control seguro disponible.</li><li>Cierra cortinas y ventanas para reducir calor acumulado, sin bloquear aberturas de combustión donde existan.</li><li>Anota la lectura del medidor al salir y al volver si quieres medir el consumo base.</li></ol><p><a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a> · <a href="/verano/refrigerador/">Costo del refrigerador en verano</a> · <a href="/verano/seguridad-electrica-calor/">Seguridad eléctrica</a></p>`]
+    ['vacaciones', 'Rutina antes de cerrar la casa', `<ol><li>Desconecta grupos de electrónicos que no se usarán, incluida la decoración luminosa de fin de año.</li><li>Vacía o reduce alimentos si evalúas desconectar refrigeración por un viaje largo.</li><li>Baja temperatura de agua caliente si tu sistema tiene control seguro disponible.</li><li>Cierra cortinas y ventanas para reducir calor acumulado, sin bloquear aberturas de combustión donde existan.</li><li>Anota la lectura del medidor al salir y al volver si quieres medir el consumo base.</li></ol><p><a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a> · <a href="/verano/refrigerador/">Costo del refrigerador en verano</a> · <a href="/verano/luces-navidenas-consumo/">Consumo de luces navideñas</a> · <a href="/verano/seguridad-electrica-calor/">Seguridad eléctrica</a></p>`]
   ],
   faqs: [
     ['¿Cuánto ahorra apagar consumos en espera?', 'El Ministerio cita aproximadamente 10% de ahorro al apagar y desenchufar equipos que no se usan regularmente. Es una referencia general; el resultado real depende de cuántos equipos y horas tenga tu casa.'],
@@ -525,6 +527,61 @@ export const veranoConsumoVampiroPage = page({
     ['¿Un cargador solo consume mucho?', 'Normalmente es una carga pequeña, pero la suma de muchos consumos permanentes sí puede ser relevante. Mide o calcula watts reales en vez de copiar cifras genéricas.']
   ],
   sources: [SOURCE.consejosVerano, SOURCE.consejos23, SOURCE.fiscalizacionClima]
+});
+
+
+export const veranoOlaCalorPage = page({
+  path: '/verano/ola-de-calor-hogar/',
+  title: 'Ola de calor en casa: cómo enfriar sin disparar la cuenta',
+  description: 'Plan de vivienda para calor extremo en Chile: ventilación nocturna, cortinas, ventilador, aire acondicionado y señales de riesgo según Minsal.',
+  answer: 'Ante una ola de calor, Minsal recomienda ventilar de noche y temprano en la mañana, cerrar y dar sombra durante el día, apagar equipos que no se usan y pasar dos o tres horas en lugares frescos. Para la boleta, usa primero ventilador y medidas pasivas; si enciendes aire acondicionado, limita horas y prueba 24 °C.',
+  sections: [
+    ['plan', 'Plan de la casa antes del mediodía', `<ol><li>Ventila cuando el exterior esté más fresco, especialmente de noche o temprano.</li><li>Cierra ventanas, cortinas o persianas antes del sol directo.</li><li>Apaga luces y equipos innecesarios, porque también entregan calor.</li><li>Prepara agua, revisa personas mayores, niños y personas con enfermedades crónicas, y usa la pieza más fresca para dormir.</li></ol><p>La recomendación de vivienda viene de la guía de calor extremo del Ministerio de Salud. No es una receta médica ni reemplaza una alerta local.</p>`],
+    ['energia', 'Qué conviene eléctricamente', table('Orden de decisión en calor extremo; costos dependen de potencia, horas y tarifa comunal', ['Medida', 'Efecto', 'Costo eléctrico'], [['Sombra y ventilación oportuna', 'Reduce entrada de calor', 'Sin consumo directo'], ['Ventilador sobre personas', 'Mejora sensación térmica', 'Bajo si se apaga al salir'], ['Aire acondicionado a 24 °C', 'Enfría de verdad el ambiente', 'Alto; depende de BTU, horas y tarifa']]) + `<p>Calcula antes de decidir: un ventilador de 60 W por seis horas usa 10,8 kWh en 30 días, mientras un split de referencia puede acercarse a 98,1 kWh por solo tres horas diarias. No extrapoles esas cifras sin ajustar potencia y uso.</p><p><a href="/btu/">Calcular BTU en mi comuna</a> · <a href="/verano/ventilador-o-aire-acondicionado/">Comparar ventilador y split</a> · <a href="/verano/ventilador-toda-la-noche/">Costo del ventilador de noche</a> · <a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a></p>`],
+    ['salud', 'Señales que no se negocian', `<p>Salud Responde advierte que recién nacidos, niños, personas mayores, embarazadas, personas con enfermedades crónicas o discapacidad y quienes trabajan al aire libre tienen mayor riesgo. Mareos, náuseas, calambres, debilidad o piel caliente exigen descansar en un lugar fresco e hidratarse; si los síntomas persisten o hay confusión, busca atención.</p><p>Si la casa no puede mantenerse segura, Minsal sugiere pasar dos o tres horas diarias en espacios frescos o climatizados disponibles. Eso puede ser una biblioteca, centro comercial o edificio público, según tu comuna.</p>`]
+  ],
+  faqs: [
+    ['¿Conviene abrir las ventanas todo el día durante una ola de calor?', 'No. Minsal recomienda abrir de noche y temprano, cuando el exterior está más fresco, y luego cerrar durante el día con cortinas o persianas según corresponda.'],
+    ['¿El ventilador protege del golpe de calor?', 'No alcanza como medida de salud si la temperatura es extrema. Ayuda a la sensación térmica sobre personas presentes, pero no reemplaza hidratación, espacios frescos ni atención ante síntomas.'],
+    ['¿Qué hago si no tengo aire acondicionado?', 'Usa sombra, ventilación oportuna, ventilador sobre personas, reduce equipos encendidos y busca pasar algunas horas en un espacio fresco. Prioriza a personas de mayor riesgo.']
+  ],
+  sources: [SOURCE.minsalCalor, SOURCE.saludRespondeCalor, SOURCE.consejosVerano]
+});
+
+export const veranoVentiladorNochePage = page({
+  path: '/verano/ventilador-toda-la-noche/',
+  title: 'Ventilador toda la noche: cuánto cuesta y cuándo conviene',
+  description: 'Costo mensual de dormir con ventilador encendido, seguridad eléctrica, consumo por comuna y alternativas para dormir mejor en verano.',
+  answer: 'Un ventilador de 60 W encendido ocho horas cada noche consume 14,4 kWh en 30 días. Con la tarifa media nacional de $268,22/kWh cuesta cerca de $3.862 al mes; en una comuna de $137/kWh serían $1.973 y en una de $303/kWh, $4.363. Ajusta potencia y tarifa en la calculadora.',
+  sections: [
+    ['calculo', 'Cálculo directo', table('Escenarios editoriales con tarifa media simple $268,22/kWh; verifica la etiqueta de tu equipo', ['Escenario', 'Fórmula', 'kWh/mes', 'Costo medio'], [['60 W por 8 h', '0,06 kW × 8 × 30', '14,4', '$3.862'], ['45 W por 8 h', '0,045 kW × 8 × 30', '10,8', '$2.897'], ['75 W por 8 h', '0,075 kW × 8 × 30', '18', '$4.828']]) + `<p>El ventilador es una carga bastante constante, por eso la fórmula sirve mejor que en un split inverter. Aun así, la potencia real depende de velocidad y modelo.</p><p><a href="/consumo-electrico/ventilador/">Calcular el ventilador en mi comuna</a></p>`],
+    ['confort', 'Cuándo tiene sentido dejarlo', `<p>Conviene solo si mejora el descanso de una persona presente. No enfría la pieza vacía: mover aire sin nadie en la habitación es consumo sin beneficio. Antes de encenderlo toda la noche, ventila cuando el exterior esté más fresco, usa sábanas livianas, baja cortinas durante el día y ubica el equipo sin obstruir pasillos.</p><p>En calor extremo, Minsal recomienda preferir los espacios más frescos del hogar para dormir. Si hay síntomas de golpe de calor o personas de alto riesgo, la decisión no es solo de consumo eléctrico.</p>`],
+    ['seguridad', 'Seguridad antes de dormir', `<ul><li>Compra equipos certificados y revisa el SELLO SEC.</li><li>No uses cables pelados, enchufes flojos ni zapatillas sobrecargadas.</li><li>Deja el ventilador estable, lejos de cortinas, ropa y agua.</li><li>Si calienta el cable, huele a plástico o el automático se dispara, apaga y pide revisión.</li></ul><p><a href="/verano/seguridad-electrica-calor/">Seguridad eléctrica en calor</a> · <a href="/verano/ola-de-calor-hogar/">Plan para ola de calor</a></p>`]
+  ],
+  faqs: [
+    ['¿Cuánto cuesta dejar un ventilador encendido toda la noche?', 'Con 60 W y ocho horas son 14,4 kWh en 30 días. Al promedio nacional simple cuesta cerca de $3.862 mensuales; cambia la potencia y tarifa local en la calculadora.'],
+    ['¿Es malo dormir con ventilador?', 'Para muchas personas no es un problema si el equipo está certificado, estable y no reseca o incomoda. No es una recomendación médica individual; ante calor extremo o síntomas, sigue orientaciones de salud.'],
+    ['¿Conviene programarlo o usar temporizador?', 'Si dormir con aire en movimiento ayuda solo al inicio, un temporizador reduce horas de consumo. No todos los equipos lo traen; evita soluciones eléctricas improvisadas.']
+  ],
+  sources: [SOURCE.fiscalizacionClima, SOURCE.secCertificacion, SOURCE.minsalCalor]
+});
+
+export const veranoLucesNavidenasPage = page({
+  path: '/verano/luces-navidenas-consumo/',
+  title: 'Luces navideñas: cuánto consumen y cómo calcularlas',
+  description: 'Calcula el consumo de luces navideñas en diciembre según watts, horas y tarifa comunal; seguridad SEC, temporizador y ejemplos ilustrativos.',
+  answer: 'Las luces navideñas consumen watts reales del producto multiplicados por horas y días. Una cadena hipotética de 5 W usada seis horas por 30 días consume 0,9 kWh y cuesta unos $241 con tarifa media nacional; una de 40 W consume 7,2 kWh y cuesta $1.931. Revisa la etiqueta: no todos los productos consumen lo mismo.',
+  sections: [
+    ['formula', 'La fórmula correcta', `<p>La cuenta es potencia ÷ 1.000 × horas diarias × días × tarifa. No uses una cifra genérica de internet como si fuera la de tu producto: largo, tecnología, parpadeo, controlador y cantidad de series cambian el consumo.</p>${table('Escenarios ilustrativos, no especificación de producto; tarifa media simple $268,22/kWh', ['Escenario', 'Uso', 'kWh/mes', 'Costo medio'], [['Cadena de 5 W', '6 h/día por 30 días', '0,9', '$241'], ['Cadena de 20 W', '6 h/día por 30 días', '3,6', '$965'], ['Cadena de 40 W', '6 h/día por 30 días', '7,2', '$1.931']])}<p><a href="/consumo-electrico/">Abrir la calculadora de consumo</a></p>`],
+    ['temporizador', 'Horas que sí se pueden controlar', `<p>Encender al atardecer y apagar antes de dormir suele importar más que cambiar unos pocos watts si la decoración queda encendida toda la noche. Un temporizador certificado o una rutina manual evita consumo invisible. Si desconectas decoración antes de vacaciones, revisa también consumos en espera de otros equipos.</p><p><a href="/verano/consumo-vampiro-vacaciones/">Qué apagar antes de vacaciones</a></p>`],
+    ['seguridad', 'Seguridad y compra', `<ul><li>Prefiere producto certificado y revisa el SELLO SEC, especialmente en series, enchufes y transformadores.</li><li>No sobrecargues una zapatilla ni uses extensiones dañadas.</li><li>Separa uso interior/exterior según la indicación del fabricante; no improvises protección contra agua.</li><li>Si el cable o transformador se calienta, huele o parpadea por falla, desconecta.</li></ul><p><a href="/verano/seguridad-electrica-calor/">Seguridad eléctrica en calor</a> · <a href="/precios/">Precios y fecha de consulta</a></p>`]
+  ],
+  faqs: [
+    ['¿Cuánto cuesta encender luces navideñas en Chile?', 'Depende de watts, horas y tarifa. Con tarifa media simple, una cadena ilustrativa de 5 W usada seis horas diarias cuesta unos $241 en 30 días; una de 40 W cuesta $1.931.'],
+    ['¿Las luces LED siempre consumen casi nada?', 'Consumen menos que tecnologías antiguas en general, pero la cantidad de series y el producto exacto mandan. Calcula con la etiqueta en vez de asumir un wattaje típico.'],
+    ['¿Conviene dejarlas encendidas toda la noche?', 'Eléctricamente no aportan beneficio mientras nadie las ve. Apagar antes de dormir o usar temporizador reduce horas y riesgo.']
+  ],
+  sources: [SOURCE.secCertificacion, SOURCE.fiscalizacionClima, SOURCE.consejos23]
 });
 
 export const EDITORIAL_PAGES = [
@@ -539,6 +596,9 @@ export const EDITORIAL_PAGES = [
   veranoHubPage,
   veranoAirePage,
   veranoVentiladorPage,
+  veranoOlaCalorPage,
+  veranoVentiladorNochePage,
+  veranoLucesNavidenasPage,
   veranoRefrigeradorPage,
   veranoSecAirePage,
   veranoSolarNetbillingPage,
