@@ -7,7 +7,7 @@ execSync('node scripts/build.mjs', { stdio: 'pipe' });
 const mod = await import('../dist/worker.js');
 assert.equal(typeof mod.indexablePaths, 'function');
 const paths = mod.indexablePaths();
-assert.equal(paths.length, 3362, `se esperaban 3362 URLs indexables, hay ${paths.length}`);
+assert.equal(paths.length, 3365, `se esperaban 3365 URLs indexables, hay ${paths.length}`);
 assert.equal(new Set(paths).size, paths.length, 'hay URLs duplicadas');
 
 const ORIGIN = 'https://energia-chile.ddiegosebastianbb.workers.dev';
@@ -44,6 +44,9 @@ const checks = [
   ['/verano/instalacion-aire-acondicionado/', 'Instalar aire acondicionado', 200],
   ['/verano/seguridad-electrica-calor/', 'Seguridad eléctrica', 200],
   ['/verano/consumo-vampiro-vacaciones/', 'Consumo vampiro', 200],
+  ['/verano/ola-de-calor-hogar/', 'Ola de calor en casa', 200],
+  ['/verano/ventilador-toda-la-noche/', 'Ventilador toda la noche', 200],
+  ['/verano/luces-navidenas-consumo/', 'Luces navideñas', 200],
   ['/metodologia/', 'Metodología de cálculo', 200],
   ['/comuna-inexistente/', 'Esta comuna no está en el mapa', 404]
 ];
@@ -63,9 +66,9 @@ for (const f of ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png',
 }
 
 const { body: sm } = await get('/sitemap.xml');
-assert.equal((sm.match(/<url>/g) || []).length, 3362, 'el sitemap no tiene 3362 URLs');
-assert.equal((sm.match(/<lastmod>/g) || []).length, 3362, 'el sitemap no lleva lastmod');
-assert.equal(new Set([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).size, 3362);
+assert.equal((sm.match(/<url>/g) || []).length, 3365, 'el sitemap no tiene 3365 URLs');
+assert.equal((sm.match(/<lastmod>/g) || []).length, 3365, 'el sitemap no lleva lastmod');
+assert.equal(new Set([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).size, 3365);
 assert.ok([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].every(m => m[1].startsWith(ORIGIN + '/')));
 const { body: robots } = await get('/robots.txt');
 assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));
@@ -77,6 +80,8 @@ assert.equal(llms.res.status, 200, '/llms.txt debe existir');
 assert.ok(llms.body.includes('Energía Chile'));
 assert.ok(llms.body.includes('/2027/cuentas-luz/'), 'llms.txt debe incluir cuentas 2027');
 assert.ok(llms.body.includes('/subsidio-electrico/'), 'llms.txt debe incluir subsidio');
+assert.ok(llms.body.includes('/verano/ola-de-calor-hogar/'), 'llms.txt debe incluir ola de calor');
+assert.ok(llms.body.includes('/verano/luces-navidenas-consumo/'), 'llms.txt debe incluir luces navideñas');
 const variation = await get('/api/variacion-2027.json');
 assert.equal(variation.res.status, 200);
 const variationData = JSON.parse(variation.body);
@@ -98,8 +103,13 @@ const old = [['tool', 'card'], ['tool', 'switch'], ['energy', 'profile'], ['bran
 const forbidden = /<svg|\.svg\b|data:image\/svg|\p{Emoji_Presentation}|\p{Extended_Pictographic}|︎/iu;
 const badGender = /\bun (lavadora|freidora|televisión)|\buna (refrigerador|microondas|ventilador|aire acondicionado)/i;
 const withSearch = p => p === '/' || p === '/comunas/' || p.startsWith('/btu') || p.startsWith('/paneles-solares') || p.startsWith('/consumo-electrico');
+const internalRefs = new Set();
 for (const path of paths) {
   const { res, body } = await get(path);
+  for (const match of body.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    const ref = match[1].split(/[?#]/)[0];
+    if (ref.startsWith('/') && !ref.startsWith('//') && !ref.startsWith('/assets/') && !ref.startsWith('/brand/') && !['/favicon.ico', '/apple-touch-icon.png', '/manifest.webmanifest'].includes(ref)) internalRefs.add(ref.endsWith('/') || ref.includes('.') ? ref : `${ref}/`);
+  }
   assert.equal(res.status, 200, path);
   assert.ok(!/undefined|NaN/.test(body), `${path}: valores inválidos`);
   assert.ok(!forbidden.test(body), `${path}: imagen vectorial o emoji`);
@@ -120,6 +130,11 @@ for (const path of paths) {
     assert.ok(!body.includes('share250'), `${path}: queda el porcentaje antiguo`);
   }
 }
+for (const ref of internalRefs) {
+  const { res } = await get(ref);
+  assert.ok(res.status < 400, `${ref}: enlace interno roto ${res.status}`);
+}
+
 for (const [path, question] of [
   ['/consumo-electrico/refrigerador/independencia/', '¿Cuánto cuesta usar un refrigerador al mes en Independencia?'],
   ['/btu/puente-alto/', '¿Cuántos BTU necesito para 15 m² en Puente Alto?'],
@@ -160,5 +175,17 @@ assert.equal(s.panels, 4); assert.equal(s.installedKwp, 2.2);
 assert.ok(Math.abs(s.generationYear - 3006.432) < 1e-8);
 const capped = solarCalculation({ monthlyKwh: 250, ghiDay: 4.8, priceKwh: 200, injectionKwh: 100, roofAvailable: 5 });
 assert.equal(capped.panels, 2, 'la superficie de techo debe limitar los paneles');
+const noRoof = solarCalculation({ monthlyKwh: 250, ghiDay: 4.8, priceKwh: 200, injectionKwh: 100, roofAvailable: 1 });
+assert.equal(noRoof.panels, 0, 'un techo menor a un panel no debe instalar paneles');
+assert.equal(noRoof.totalCost, 0, 'sin paneles viables no se cobra conexión');
+assert.equal(noRoof.paybackYears, Infinity);
+const onePanelRoof = solarCalculation({ monthlyKwh: 250, ghiDay: 4.8, priceKwh: 200, injectionKwh: 100, roofAvailable: 3 });
+assert.equal(onePanelRoof.panels, 1, 'un techo de 3 m² sí admite un panel de 550 W');
+const noSun = solarCalculation({ monthlyKwh: 250, ghiDay: 0, priceKwh: 200, injectionKwh: 100 });
+assert.equal(noSun.panels, 0, 'sin radiación no se dimensionan paneles infinitos');
+assert.equal(noSun.generationYear, 0);
+assert.ok(Number.isFinite(noSun.totalCost), 'costo finito sin radiación');
+const zeroUse = solarCalculation({ monthlyKwh: 0, ghiDay: 4.8, priceKwh: 200, injectionKwh: 100, coverage: 0 });
+assert.ok(Number.isFinite(zeroUse.savingsYear), 'ahorro finito con consumo cero');
 assert.equal(clp(224.56, 2), '$224,56', 'conservar centavos del precio kWh');
-console.log(`PASS ${paths.length} páginas únicas HTTP 200, 0 SVG/emojis/undefined/NaN, género correcto, un solo % de boleta, buscador único, guías sin selector, ICO real, llms.txt, API comunas, sitemap con lastmod, robots, ads.txt, IndexNow y 3 calculadoras`);
+console.log(`PASS ${paths.length} páginas únicas HTTP 200, 0 SVG/emojis/undefined/NaN, género correcto, un solo % de boleta, buscador único, guías sin selector, enlaces internos íntegros, ICO real, llms.txt, API comunas, sitemap con lastmod, robots, ads.txt, IndexNow y 3 calculadoras`);

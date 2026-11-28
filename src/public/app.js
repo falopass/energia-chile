@@ -38,6 +38,28 @@ function updateRing(root,p) {
 }
 document.querySelectorAll('[data-calculator]').forEach(root=>{
   const type=root.dataset.calculator;
+  const controls=[...root.querySelectorAll('[name]')].filter(el=>el.type!=='hidden');
+  const defaults=new Map(controls.map(el=>[el.name,el.value]));
+  const params=new URLSearchParams(location.search);
+  for(const el of controls){
+    if(!params.has(el.name))continue;
+    const raw=params.get(el.name).replace(',','.');
+    if(el.tagName==='SELECT'){
+      if([...el.options].some(o=>o.value===raw))el.value=raw;
+      continue;
+    }
+    const n=Number(raw);
+    if(raw.trim()===''||!Number.isFinite(n))continue;
+    el.value=String(Math.min(el.max?Number(el.max):Infinity,Math.max(el.min?Number(el.min):-Infinity,n)));
+  }
+  function share() {
+    const url=new URL(location.href);
+    for(const el of controls){
+      if(el.value!==defaults.get(el.name))url.searchParams.set(el.name,el.value);
+      else url.searchParams.delete(el.name);
+    }
+    history.replaceState(null,'',url);
+  }
   function update() {
     if(type==='appliance'){
       const x=applianceCalculation({watts:number(root,'watts',1),hoursPerDay:number(root,'hours'),daysPerMonth:number(root,'days',30),priceKwh:number(root,'price',1)});
@@ -71,8 +93,9 @@ document.querySelectorAll('[data-calculator]').forEach(root=>{
       updateRing(root,self*100);
     }
   }
-  root.addEventListener('input',update);root.addEventListener('change',update);
-  root.querySelector('form').addEventListener('submit',e=>{e.preventDefault();update();});
+  root.addEventListener('input',()=>{update();share();});
+  root.addEventListener('change',()=>{update();share();});
+  root.querySelector('form').addEventListener('submit',e=>{e.preventDefault();update();share();});
   update();
 });
 let indexPromise;
