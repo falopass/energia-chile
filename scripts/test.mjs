@@ -7,7 +7,7 @@ execSync('node scripts/build.mjs', { stdio: 'pipe' });
 const mod = await import('../dist/worker.js');
 assert.equal(typeof mod.indexablePaths, 'function');
 const paths = mod.indexablePaths();
-assert.equal(paths.length, 3359, `se esperaban 3359 URLs indexables, hay ${paths.length}`);
+assert.equal(paths.length, 3362, `se esperaban 3362 URLs indexables, hay ${paths.length}`);
 assert.equal(new Set(paths).size, paths.length, 'hay URLs duplicadas');
 
 const ORIGIN = 'https://energia-chile.ddiegosebastianbb.workers.dev';
@@ -41,6 +41,9 @@ const checks = [
   ['/verano/sombra-ventanas-ventilacion/', 'Sombra, ventanas y ventilación', 200],
   ['/energia-en-arriendo/', 'medidas reversibles', 200],
   ['/2027/medidor-bidireccional-netbilling/', 'Medidor bidireccional', 200],
+  ['/verano/instalacion-aire-acondicionado/', 'Instalar aire acondicionado', 200],
+  ['/verano/seguridad-electrica-calor/', 'Seguridad eléctrica', 200],
+  ['/verano/consumo-vampiro-vacaciones/', 'Consumo vampiro', 200],
   ['/metodologia/', 'Metodología de cálculo', 200],
   ['/comuna-inexistente/', 'Esta comuna no está en el mapa', 404]
 ];
@@ -60,9 +63,9 @@ for (const f of ['manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png',
 }
 
 const { body: sm } = await get('/sitemap.xml');
-assert.equal((sm.match(/<url>/g) || []).length, 3359, 'el sitemap no tiene 3359 URLs');
-assert.equal((sm.match(/<lastmod>/g) || []).length, 3359, 'el sitemap no lleva lastmod');
-assert.equal(new Set([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).size, 3359);
+assert.equal((sm.match(/<url>/g) || []).length, 3362, 'el sitemap no tiene 3362 URLs');
+assert.equal((sm.match(/<lastmod>/g) || []).length, 3362, 'el sitemap no lleva lastmod');
+assert.equal(new Set([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1])).size, 3362);
 assert.ok([...sm.matchAll(/<loc>(.*?)<\/loc>/g)].every(m => m[1].startsWith(ORIGIN + '/')));
 const { body: robots } = await get('/robots.txt');
 assert.ok(robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`));

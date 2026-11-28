@@ -100,7 +100,9 @@ function llmsTxt(origin) {
 - ${origin}/calefaccion/temuco/ — ejemplo comunal; existe para las 328 comunas
 - ${origin}/pda/ — restricciones PDA y recambio de calefactores por ciudad
 - ${origin}/recambio-calefactores/ — llamados abiertos, copagos y fechas
-- ${origin}/verano/ — aire acondicionado, ventilador, refrigerador, sombra pasiva y solar netbilling en verano
+- ${origin}/verano/ — aire acondicionado, ventilador, refrigerador, sombra pasiva, seguridad eléctrica y solar netbilling en verano
+- ${origin}/verano/instalacion-aire-acondicionado/ — instalación segura, SELLO SEC y BTU
+- ${origin}/verano/consumo-vampiro-vacaciones/ — consumo en espera antes de vacaciones
 - ${origin}/energia-en-arriendo/ — medidas reversibles de eficiencia para arrendatarios
 - ${origin}/2027/medidor-bidireccional-netbilling/ — conexión, medición bidireccional y trámites solares 2027
 - ${origin}/2027/como-leer-cambio-tarifa/ — cómo comprobar el cambio tarifario en la boleta
