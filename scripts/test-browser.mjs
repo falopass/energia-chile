@@ -91,7 +91,7 @@ try {
 
   // Móvil 390 px: 0 desborde en todas las rutas clave.
   browser('set', 'viewport', '390', '844');
-  for (const path of ['/', '/consumo-electrico/lavadora/independencia/', '/btu/puente-alto/', '/paneles-solares/temuco/', '/tarifas/', '/contacto/', '/comunas/']) {
+  for (const path of ['/', '/consumo-electrico/lavadora/independencia/', '/btu/puente-alto/', '/paneles-solares/temuco/', '/tarifas/', '/contacto/', '/comunas/', '/politica-editorial/', '/guias/verificar-sello-sec/', '/guias/verificar-lena-certificada/', '/guias/corte-luz-reclamo-sec/']) {
     open(path);
     noOverflow();
   }
