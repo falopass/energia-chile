@@ -1,7 +1,7 @@
 import { heatingComparison } from './market.js';
 
-export const CONTENT_UPDATED = '2026-11-27';
-export const CONTENT_UPDATED_LABEL = '27-11-2026';
+export const CONTENT_UPDATED = '2026-11-28';
+export const CONTENT_UPDATED_LABEL = '28-11-2026';
 
 export const REGIONAL_VARIATIONS_2027 = [
   { region: 'Arica y Parinacota', slug: 'arica-y-parinacota', change: -9.9 },
@@ -41,7 +41,11 @@ const SOURCE = {
   etiquetaRefrigerador: ['SEC, Protocolo PE 1/17/2:2022 de refrigeradores', 'https://wlhttp.sec.cl/PublicacionProductos/adjunto?ac=verDocProt&id=429'],
   secCertificacion: ['SEC, sistema de certificación de productos', 'https://www.sec.cl/sistema-de-certificacion-de-productos-sec/'],
   ley20571: ['Ley 20.571, generadoras residenciales e inyecciones', 'https://www.bcn.cl/leychile/navegar?idNorma=1038211'],
-  ds71: ['Ministerio de Energía, Decreto Supremo 71 de generación distribuida', 'https://generaciondistribuida.minenergia.cl/documentos/decreto-supremo-ndeg71']
+  ds71: ['Ministerio de Energía, Decreto Supremo 71 de generación distribuida', 'https://generaciondistribuida.minenergia.cl/documentos/decreto-supremo-ndeg71'],
+  buenUsoAc: ['Ministerio de Energía, Buen uso del aire acondicionado', 'https://energia.gob.cl/sites/default/files/buen_uso_de_ac_1.pdf'],
+  fiscalizacionClima: ['Ministerio de Energía/SEC, fiscalización de climatización y SELLO SEC, 21-01-2026', 'https://energia.gob.cl/noticias/los-rios/sec-y-seremi-de-energia-de-los-rios-refuerzan-fiscalizacion-de-equipos-de-climatizacion-con-foco-en-seguridad-y-prevencion'],
+  consejosVerano: ['Ministerio de Energía, consejos para ahorrar energía en verano', 'https://energia.gob.cl/noticias/los-rios/entregan-consejos-para-ahorrar-energia-este-verano'],
+  consejos23: ['Ministerio de Energía, 23 consejos para usar bien la energía', 'https://energia.gob.cl/noticias/nacional/23-simples-consejos-para-usar-bien-la-energia']
 };
 
 const pct = value => `${value > 0 ? '+' : ''}${String(value).replace('.', ',')}%`;
@@ -152,7 +156,7 @@ const pdaCities = [
     url: 'https://ppda.mma.gob.cl/maule/pda-para-las-comunas-de-talca-y-maule/',
     zone: 'El polígono de gestión cubre el radio urbano de Talca y el radio urbano norte de Maule, incluido Culenar Chacarillas.',
     restrictions: 'Los episodios contemplan restricciones a humos visibles desde viviendas y al funcionamiento de calderas y hornos a leña o carbón en el polígono.',
-    recambio: 'El llamado regional de aire acondicionado 2026 para Curicó, Teno, Rauco, Romeral, Sagrada Familia y Molina tenía copago de $110.000 y cierre el 25-11-2026. No aplica como abierto para Talca al 27-11-2026.',
+    recambio: 'El llamado regional de aire acondicionado 2026 para Curicó, Teno, Rauco, Romeral, Sagrada Familia y Molina tenía copago de $110.000 y cierre el 23-11-2026. No aplica como abierto para Talca al 27-11-2026.',
     links: [['BTU en Talca', '/btu/talca/'], ['BTU en Maule', '/btu/maule/']]
   },
   {
@@ -239,10 +243,10 @@ export const recambioHubPage = page({
   path: '/recambio-calefactores/',
   title: 'Recambio de calefactores 2026-2027: comunas, copagos y fechas',
   description: 'Llamados abiertos del programa Recambio de Calefactores: pellet en Ñuble y Osorno, requisitos, copagos, equipos y fechas de cierre.',
-  answer: 'Al 27-11-2026 hay 1.590 equipos disponibles en seis regiones. Siguen abiertos los llamados a pellet de Chillán y Chillán Viejo hasta el 15 de diciembre, con copago de $120.000, y de Osorno hasta el 9 de diciembre, con copago de $130.000. Los llamados de aire acondicionado de noviembre ya cerraron.',
+  answer: 'Al 28-11-2026 hay 1.590 equipos disponibles en seis regiones. Siguen abiertos los llamados a pellet de Chillán y Chillán Viejo hasta el 15 de diciembre, con copago de $120.000, y de Osorno hasta el 9 de diciembre, con copago de $130.000. Los llamados de aire acondicionado de noviembre ya cerraron.',
   sections: [
-    ['abiertos', 'Llamados abiertos al 27-11-2026', table('Convocatorias activas verificadas en el portal del MMA', ['Zona', 'Equipo', 'Cupos', 'Copago', 'Cierre'], [['<a href="/recambio-calefactores/nuble/">Chillán y Chillán Viejo</a>', 'Pellet Bosca Mila 6,1 kW, eficiencia sobre 85%', '290', '$120.000', '15-12-2026'], ['<a href="/recambio-calefactores/osorno/">Osorno</a>', 'Pellet 6,1 kW, eficiencia sobre 85%', '402', '$130.000', '09-12-2026']])],
-    ['cerrados', 'Líneas de aire acondicionado que ya cerraron', '<p>El programa informó 898 aires acondicionados inverter de 18.000 BTU en cuatro regiones: 41 sin copago en Temuco y Padre Las Casas, 330 con copago de $110.000 en comunas de Biobío, 504 con copago de $110.000 en comunas del Maule y 23 sin copago en la provincia de Aysén. Las fechas de cierre eran entre el 19 y el 25 de noviembre de 2026.</p><p>Esos equipos sirven para calefaccionar en invierno y enfriar en verano, pero requieren evaluación técnica. No prometan cupos futuros: cada llamado publica sus propias bases.</p>'],
+    ['abiertos', 'Llamados abiertos al 28-11-2026', table('Convocatorias activas verificadas en el portal del MMA', ['Zona', 'Equipo', 'Cupos', 'Copago', 'Cierre'], [['<a href="/recambio-calefactores/nuble/">Chillán y Chillán Viejo</a>', 'Pellet Bosca Mila 6,1 kW, eficiencia sobre 85%', '290', '$120.000', '15-12-2026'], ['<a href="/recambio-calefactores/osorno/">Osorno</a>', 'Pellet 6,1 kW, eficiencia sobre 85%', '402', '$130.000', '09-12-2026']])],
+    ['cerrados', 'Líneas de aire acondicionado que ya cerraron', '<p>El programa informó 898 aires acondicionados inverter de 18.000 BTU en cuatro regiones: 41 sin copago en Temuco y Padre Las Casas, 330 con copago de $110.000 en comunas de Biobío, 504 con copago de $110.000 en comunas del Maule y 23 con copago de $20.000 en Concón, Quintero y Puchuncaví. Las fechas de cierre fueron el 19 de noviembre en La Araucanía, el 23 en Biobío y Maule, y el 24 en Valparaíso.</p><p>Esos equipos sirven para calefaccionar en invierno y enfriar en verano, pero requieren evaluación técnica. No prometan cupos futuros: cada llamado publica sus propias bases.</p>'],
     ['requisitos', 'Requisitos transversales', table('Requisitos resumidos; las bases del llamado mandan sobre cualquier resumen', ['Condición', 'Tipo'], recambioBase)],
     ['decision', 'Conviene o no conviene', '<p>Un recambio a pellet ordena combustible y emisiones, pero exige comprar pellet y mantener el equipo. Un aire acondicionado inverter puede costar menos por kWh útil que resistencia eléctrica y sirve en verano, aunque depende de la tarifa y de un buen dimensionamiento.</p><p><a href="/calefaccion/">Comparar costo de calor útil</a> · <a href="/pda/">Ver restricciones PDA</a> · <a href="/btu/">Calcular BTU por comuna</a></p>']
   ],
@@ -468,6 +472,61 @@ export const medidorNetbilling2027Page = page({
   sources: [SOURCE.ley20571, SOURCE.ds71, SOURCE.secCertificacion]
 });
 
+
+export const veranoInstalacionAirePage = page({
+  path: '/verano/instalacion-aire-acondicionado/',
+  title: 'Instalar aire acondicionado en verano: seguridad y BTU',
+  description: 'Qué revisar antes de instalar un split en Chile: SELLO SEC, capacidad BTU, empalme, ubicación de unidades, instalación escrita y costo eléctrico real.',
+  answer: 'Antes de instalar aire acondicionado verifica tres cosas: que el modelo exacto tenga certificación SEC visible, que la capacidad parta por un cálculo de BTU y no por la oferta, y que el precio escrito incluya cañería, soporte, cableado, protecciones y garantía. Una instalación barata pero mal dimensionada o conectada a un circuito insuficiente puede costar más en seguridad y consumo.',
+  sections: [
+    ['capacidad', 'Capacidad: el cálculo manda', `<p>La guía oficial de buen uso del aire acondicionado entrega una referencia inicial cercana a 600 BTU/m², pero la misma fuente muestra que orientación, ventanas, ocupación, clima y aislación cambian la carga. Úsala solo como filtro y ajusta con la calculadora comunal antes de comprar.</p><p>Un equipo sobredimensionado puede enfriar rápido y trabajar en ciclos cortos; uno pequeño puede quedar funcionando muchas horas. En ambos casos el problema no se resuelve bajando el termostato.</p><p><a href="/btu/">Calcular BTU en mi comuna</a> · <a href="/verano/etiqueta-sec-aire-acondicionado/">Leer etiqueta SEC</a> · <a href="/verano/aire-acondicionado/">Costo mensual de enfriar</a></p>`],
+    ['instalacion', 'Instalación eléctrica y ubicación', `<p>La unidad exterior necesita ventilación y conviene evitar exposición directa al sol para que el motor no trabaje de más, según la guía oficial. También hay que revisar capacidad del empalme y circuito antes de comprar; en casas antiguas puede ser necesario actualizar la instalación.</p><p>Pide por escrito si el valor incluye metros de cañería, soporte, perforaciones, cableado, tablero/protecciones, retiro de escombros, puesta en marcha y garantía de instalación. La instalación no es un accesorio menor: define seguridad, rendimiento y duración.</p>`],
+    ['certificacion', 'Certificación y uso seguro', `<p>SEC y la Seremi de Energía fiscalizaron equipos de climatización en 2026 con foco en altas temperaturas y recordaron exigir el SELLO SEC visible. Ese sello acredita certificación de seguridad eléctrica; no certifica que el equipo sea eficiente ni que esté bien dimensionado.</p><p>Después de instalar, limpia filtros, evita cubrir la unidad exterior y usa 24 °C como referencia de verano. Bajar más la consigna no enfría más rápido.</p><p><a href="/verano/seguridad-electrica-calor/">Seguridad eléctrica en calor</a> · <a href="/verano/sombra-ventanas-ventilacion/">Reducir carga antes de encender</a> · <a href="/precios/">Precios observados</a></p>`]
+  ],
+  faqs: [
+    ['¿Cuántos BTU por metro cuadrado se usan como referencia?', 'La guía oficial usa una referencia cercana a 600 BTU/m², pero es solo un filtro inicial. Clima, orientación, ventanas, aislación y uso pueden cambiar la carga real.'],
+    ['¿El SELLO SEC significa que el equipo es eficiente?', 'No. El SELLO SEC acredita certificación de seguridad eléctrica. La eficiencia se compara con la etiqueta de eficiencia energética y el protocolo aplicable.'],
+    ['¿Qué debe incluir el presupuesto de instalación?', 'Cañería, soporte, perforaciones, cableado, protecciones o tablero, puesta en marcha, garantía de instalación y condiciones de altura o distancia extras.']
+  ],
+  sources: [SOURCE.buenUsoAc, SOURCE.fiscalizacionClima, SOURCE.etiquetaAire, SOURCE.secCertificacion]
+});
+
+export const veranoSeguridadElectricaPage = page({
+  path: '/verano/seguridad-electrica-calor/',
+  title: 'Seguridad eléctrica en verano: SELLO SEC y enchufes',
+  description: 'Riesgos eléctricos del calor en casa: equipos certificados, enchufes sin sobrecarga, alargadores, instalaciones antiguas y señales que exigen detener el uso.',
+  answer: 'En verano el riesgo no es solo el consumo: ventiladores, enfriadores y splits se usan más horas y pueden sobrecargar instalaciones antiguas. Compra equipos con SELLO SEC visible, no concentres varios artefactos en una misma zapatilla, apaga y desenchufa cuando no uses y detén el uso si hay olor, calentamiento, chispas o cortes repetidos.',
+  sections: [
+    ['sello', 'SELLO SEC primero', `<p>SEC y la Seremi de Energía reforzaron la fiscalización de equipos de climatización en enero de 2026 por el aumento de uso durante altas temperaturas. El SELLO SEC visible acredita cumplimiento de estándares de seguridad eléctrica; un producto barato sin certificación no es un ahorro real.</p><p>El sello no elimina la necesidad de una instalación correcta. Un split, un calefactor o varios equipos en simultáneo pueden exigir revisión del circuito y protecciones.</p>`],
+    ['enchufes', 'Enchufes, zapatillas y alargadores', `<p>No concentres equipos de calor o climatización en una misma zapatilla ni uses alargadores como instalación permanente. La fiscalización del Ministerio advirtió expresamente contra la sobrecarga de enchufes y contra productos no certificados o en malas condiciones por riesgo de cortocircuitos e incendio.</p><p>Si el cable o enchufe se calienta, aparece olor a plástico, se dispara el automático o las luces bajan al encender el equipo, apaga y pide revisión. No lo sigas probando «a ver si aguanta».</p>`],
+    ['calor', 'Rutina de uso en días de calor', `<ul><li>Ventilador solo cuando hay personas presentes; apaga al salir.</li><li>Aire acondicionado instalado por técnico y usado con filtros limpios.</li><li>No cubras unidades exteriores ni acumules textiles cerca de equipos.</li><li>Antes de irte, desconecta lo que no necesite permanecer encendido.</li></ul><p><a href="/verano/consumo-vampiro-vacaciones/">Qué apagar antes de vacaciones</a> · <a href="/verano/instalacion-aire-acondicionado/">Revisar instalación del split</a> · <a href="/btu/">Dimensionar BTU</a></p>`]
+  ],
+  faqs: [
+    ['¿Qué significa el SELLO SEC?', 'Acredita que el producto cumplió el proceso de certificación de seguridad eléctrica aplicable en Chile. No reemplaza una instalación correcta ni una revisión del circuito.'],
+    ['¿Puedo usar una zapatilla para ventilador y otros artefactos?', 'Depende de la potencia y calidad de la zapatilla, pero no conviene concentrar cargas. La autoridad recomienda no sobrecargar enchufes y apagar o desconectar equipos sin uso.'],
+    ['¿Cuándo debo llamar a un electricista?', 'Si el enchufe se calienta, hay olor, chispas, cortes repetidos, luces que bajan al encender el equipo o una instalación antigua que sumará climatización.']
+  ],
+  sources: [SOURCE.fiscalizacionClima, SOURCE.secCertificacion, SOURCE.consejosVerano]
+});
+
+export const veranoConsumoVampiroPage = page({
+  path: '/verano/consumo-vampiro-vacaciones/',
+  title: 'Consumo vampiro en vacaciones: qué apagar y medir',
+  description: 'Antes de las vacaciones de verano, reduce consumo en espera: qué conviene desconectar, cómo usar zapatillas con interruptor y cómo calcular el efecto en tu boleta.',
+  answer: 'Antes de salir de vacaciones desconecta electrónicos que no necesiten funcionar, usa zapatillas con interruptor para apagar grupos y no desenchufes refrigeradores con alimentos. El Ministerio de Energía estima que apagar y desenchufar equipos que no se usan regularmente puede ahorrar alrededor de 10% de energía; la cifra real depende de cada hogar.',
+  sections: [
+    ['orden', 'Qué apagar y qué no', `<p>Apaga televisores, consolas, computadores, cargadores sin equipo conectado y otros electrónicos en espera. No desconectes el refrigerador si tiene alimentos ni equipos críticos; para esos casos, baja o anula cargas acompañantes y revisa puertas, ventilación y temperatura antes de salir.</p><p>Una zapatilla con interruptor permite cortar varios equipos de una vez, pero no debe sobrecargarse. Si incluyes un equipo de climatización o calor, revisa antes la regla de seguridad.</p>`],
+    ['calculo', 'Cómo estimar el efecto sin inventar watts', `<p>La fórmula es la misma del consumo normal: watts en espera ÷ 1.000 × horas × días. Como cada equipo es distinto, no copies una tabla genérica. Mide con un medidor de enchufe o registra la potencia declarada en manual, luego calcula con tu tarifa comunal.</p><p>Escenarios ilustrativos con tarifa media simple $268,22/kWh: 1 W permanente representa 0,72 kWh y cerca de $193 en 30 días; 10 W representan 7,2 kWh y $1.931. Son escala aritmética, no una promesa de consumo de un aparato específico.</p><p><a href="/consumo-electrico/">Calcular consumo por aparato</a> · <a href="/guias/consumo-electrico-hogar/">Fórmula de kWh</a> · <a href="/guias/como-leer-tu-boleta-de-luz/">Comparar la boleta</a></p>`],
+    ['vacaciones', 'Rutina antes de cerrar la casa', `<ol><li>Desconecta grupos de electrónicos que no se usarán.</li><li>Vacía o reduce alimentos si evalúas desconectar refrigeración por un viaje largo.</li><li>Baja temperatura de agua caliente si tu sistema tiene control seguro disponible.</li><li>Cierra cortinas y ventanas para reducir calor acumulado, sin bloquear aberturas de combustión donde existan.</li><li>Anota la lectura del medidor al salir y al volver si quieres medir el consumo base.</li></ol><p><a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a> · <a href="/verano/refrigerador/">Costo del refrigerador en verano</a> · <a href="/verano/seguridad-electrica-calor/">Seguridad eléctrica</a></p>`]
+  ],
+  faqs: [
+    ['¿Cuánto ahorra apagar consumos en espera?', 'El Ministerio cita aproximadamente 10% de ahorro al apagar y desenchufar equipos que no se usan regularmente. Es una referencia general; el resultado real depende de cuántos equipos y horas tenga tu casa.'],
+    ['¿Conviene apagar el refrigerador al irme?', 'No si contiene alimentos. Para viajes largos y sin alimentos puede evaluarse, pero hay que limpiar y dejar la puerta entreabierta según manual para evitar olores y humedad.'],
+    ['¿Un cargador solo consume mucho?', 'Normalmente es una carga pequeña, pero la suma de muchos consumos permanentes sí puede ser relevante. Mide o calcula watts reales en vez de copiar cifras genéricas.']
+  ],
+  sources: [SOURCE.consejosVerano, SOURCE.consejos23, SOURCE.fiscalizacionClima]
+});
+
 export const EDITORIAL_PAGES = [
   cuentasLuz2027Page,
   subsidioElectricoPage,
@@ -486,7 +545,10 @@ export const EDITORIAL_PAGES = [
   veranoSombraVentanasPage,
   energiaArriendoPage,
   medidorNetbilling2027Page,
-  cambioTarifa2027Page
+  cambioTarifa2027Page,
+  veranoInstalacionAirePage,
+  veranoSeguridadElectricaPage,
+  veranoConsumoVampiroPage
 ];
 
 export const variation2027Json = {
