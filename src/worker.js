@@ -24,6 +24,7 @@ function html(body, status = 200, cache = 'public, max-age=3600, s-maxage=86400'
       'content-type': 'text/html; charset=utf-8',
       'cache-control': cache,
       'x-content-type-options': 'nosniff',
+      'x-frame-options': 'DENY',
       'referrer-policy': 'strict-origin-when-cross-origin',
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
       'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
@@ -64,11 +65,26 @@ export function indexablePaths() {
   return paths;
 }
 
+const editorialUpdated = new Map(EDITORIAL_PAGES.map(p => [p.path, p.updated]));
+const guidePaths = new Set(GUIDES.map(g => g.path));
+const institutionalPaths = new Set(staticPageKinds.map(([, p]) => p));
+const regionSlugs = new Set(data.communes.map(c => c.regionSlug));
+const knownPaths = new Set(indexablePaths());
+
+function lastmodFor(path) {
+  if (editorialUpdated.has(path)) return editorialUpdated.get(path);
+  if (guidePaths.has(path) || path === '/guias/' || path.startsWith('/calefaccion/')) return '2026-11-29';
+  if (institutionalPaths.has(path)) return '2026-11-28';
+  if (path === '/tarifas/') return '2026-11-01';
+  if (path === '/precios/') return '2026-11-27';
+  return data.generatedAt.slice(0, 10);
+}
+
 function sitemap(origin) {
   const paths = indexablePaths();
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paths.map(path => `  <url><loc>${esc(origin + path)}</loc><lastmod>${data.generatedAt.slice(0, 10)}</lastmod><changefreq>${path.split('/').length <= 3 ? 'weekly' : 'monthly'}</changefreq></url>`).join('\n')}
+${paths.map(path => `  <url><loc>${esc(origin + path)}</loc><lastmod>${lastmodFor(path)}</lastmod><changefreq>${path.split('/').length <= 3 ? 'weekly' : 'monthly'}</changefreq></url>`).join('\n')}
 </urlset>`;
   return text(xml, 'application/xml; charset=utf-8', 'public, max-age=86400');
 }
@@ -182,8 +198,16 @@ export default {
     const url = new URL(request.url);
     const origin = url.origin;
 
+    const regionAlias = url.pathname.match(/^\/comunas\/([a-z0-9-]+)\/?$/);
+    if (regionAlias && regionSlugs.has(regionAlias[1])) {
+      return redirect(`/region/${regionAlias[1]}/${url.search}`);
+    }
+
     if (url.pathname !== '/' && !url.pathname.endsWith('/') && !url.pathname.includes('.')) {
-      return redirect(`${url.pathname}/${url.search}`);
+      const candidate = `${url.pathname}/`;
+      if (knownPaths.has(candidate) || candidate === '/indexnow/') {
+        return redirect(`${candidate}${url.search}`);
+      }
     }
 
     if (url.pathname === '/api/variacion-2027.json') {

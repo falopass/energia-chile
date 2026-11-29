@@ -5,49 +5,49 @@ export const appliancePrices = [
     slug: 'refrigerador', name: 'Refrigerador', range: '$149.990–$709.990', retailer: 'Falabella',
     source: 'https://www.falabella.com/falabella-cl/category/cat3205/Refrigeradores',
     note: 'Bottom freezer de 174 a 513 litros; el modelo Midea de 310 litros declara 16 kWh/mes.',
-    kwhMonth: 39.6, consumption: '39,6 kWh/mes · 110 W promedio por ciclos'
+    kwhMonth: 39.6, consumption: '39,6 kWh/mes, 110 W promedio por ciclos'
   },
   {
     slug: 'lavadora', name: 'Lavadora', range: '$309.990–$499.990', retailer: 'Paris',
     source: 'https://www.paris.cl/linea-blanca/lavado-secado/lavadoras-carga-frontal/',
     note: 'Carga frontal de 9 a 12 kg; las lavadoras-semiautomáticas pueden costar menos.',
-    kwhMonth: 7.2, consumption: '7,2 kWh/mes · 12 ciclos con agua fría'
+    kwhMonth: 7.2, consumption: '7,2 kWh/mes, 12 ciclos con agua fría'
   },
   {
     slug: 'microondas', name: 'Microondas', range: '$39.990–$124.990', retailer: 'Lider',
     source: 'https://super.lider.cl/v/microondas-oferta',
     note: 'Equipos de 16 a 30 litros y 650 a 900 W.',
-    kwhMonth: 14.4, consumption: '14,4 kWh/mes · 24 minutos diarios'
+    kwhMonth: 14.4, consumption: '14,4 kWh/mes, 24 minutos diarios'
   },
   {
     slug: 'freidora-de-aire', name: 'Freidora de aire', range: '$29.990–$179.990', retailer: 'Ripley',
     source: 'https://simple.ripley.cl/electro/electrodomesticos/freidoras',
     note: 'Modelos de 3,5 a 10 litros; Philips 4,2 litros apareció a $54.990.',
-    kwhMonth: 21, consumption: '21 kWh/mes · 30 minutos diarios'
+    kwhMonth: 21, consumption: '21 kWh/mes, 30 minutos diarios'
   },
   {
     slug: 'ventilador', name: 'Ventilador de pie', range: '$32.990–$74.990', retailer: 'Sodimac',
     source: 'https://www.sodimac.cl/sodimac-cl/lista/cat3254/Ventiladores',
     note: 'Pedestal o 3 en 1 de 16 a 18 pulgadas, normalmente 45–75 W.',
-    kwhMonth: 10.8, consumption: '10,8 kWh/mes · 6 horas diarias'
+    kwhMonth: 10.8, consumption: '10,8 kWh/mes, 6 horas diarias'
   },
   {
     slug: 'television', name: 'TV LED 50 pulgadas', range: '$229.990–$349.990', retailer: 'Falabella',
     source: 'https://www.falabella.com/falabella-cl/category/cat7190148/Smart-TV?f.derived.product.Tamano_de_la_pantalla=50',
     note: 'Smart TV LED/QLED de entrada de 50 pulgadas.',
-    kwhMonth: 12, consumption: '12 kWh/mes · 4 horas diarias'
+    kwhMonth: 12, consumption: '12 kWh/mes, 4 horas diarias'
   },
   {
     slug: 'aire-acondicionado', name: 'Split inverter 9.000–24.000 BTU', range: '$269.990–$949.990', retailer: 'Sodimac',
     source: 'https://www.sodimac.cl/sodimac-cl/lista/cat7830014/Split',
     note: '9.000 BTU desde $269.990; 24.000 BTU entre $449.990 y $949.990 según marca.',
-    kwhMonth: 98.1, consumption: '98,1 kWh/mes · 12.000 BTU, 3 h/día'
+    kwhMonth: 98.1, consumption: '98,1 kWh/mes, 12.000 BTU, 3 h/día'
   },
   {
     slug: 'estufa-electrica', name: 'Estufa eléctrica o convector', range: '$39.990–$193.990', retailer: 'Sodimac',
     source: 'https://www.sodimac.cl/sodimac-cl/lista/cat9910006/Estufas-Electricas',
     note: 'Paneles y convectores de 1.000 a 2.000 W.',
-    kwhMonth: 180, consumption: '180 kWh/mes · 2.000 W, 3 h/día'
+    kwhMonth: 180, consumption: '180 kWh/mes, 2.000 W, 3 h/día'
   }
 ];
 
