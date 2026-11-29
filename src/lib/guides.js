@@ -3,84 +3,84 @@ const h = html => html;
 export const GUIDES = [
   {
     slug: 'consumo-electrico-hogar', icon: 'bolt', title: 'Cómo calcular el consumo eléctrico de tu hogar',
-    excerpt: 'Aprende a pasar de watts y horas de uso a kWh mensuales, sin confundir potencia con consumo.',
+    excerpt: 'Para calcular cuánto consume un aparato en un mes, divide su potencia en watts por mil y multiplica por las horas de uso y los días. Multiplica esos kWh por el precio variable de tu boleta. El cargo fijo se paga aunque apagues el equipo.',
     path: '/guias/consumo-electrico-hogar/',
     toc: [{ id: 'formula', label: 'Fórmula base' }, { id: 'errores', label: 'Errores comunes' }, { id: 'medir', label: 'Cómo medir' }],
     body: h(`<h2 id="formula">La fórmula base</h2><p>Un kilowatt-hora (kWh) es usar 1.000 watts durante una hora. Por eso el consumo mensual se estima como potencia en watts dividida por 1.000, multiplicada por horas diarias y por días del mes. Una freidora de 1.400 W usada 30 minutos al día consume cerca de 21 kWh mensuales; un ventilador de 60 W usado seis horas consume cerca de 10,8 kWh.</p><p>La cuenta de luz no cobra watts de potencia nominal en tarifa BT1 residencial: cobra energía acumulada. Aun así, una potencia alta importa porque normalmente produce más kWh si el equipo trabaja mucho tiempo.</p><h2 id="errores">Errores comunes</h2><ul><li>Usar la potencia máxima de un inverter como si fuera constante.</li><li>Confundir horas conectado con horas de compresor o resistencia trabajando.</li><li>Comparar el costo de un aparato con la boleta total, que incluye cargo fijo y todos los demás usos.</li><li>Ignorar estaciones: calefactores, secadoras y aire acondicionado cambian mucho entre verano e invierno.</li></ul><h2 id="medir">Cómo medir mejor</h2><p>La etiqueta de eficiencia energética entrega consumo bajo una norma comparable. Para equipos enchufables, un medidor de enchufe permite registrar kWh reales durante una semana. En refrigeradores, mide varios días porque el compresor opera por ciclos. En lavadoras y freidoras, mide un ciclo completo y multiplica por uso mensual.</p><p>Cuando tengas tus kWh, compara el resultado con la boleta. Si la suma de aparatos supera lo facturado, revisa potencia y horas; si queda muy por debajo, puede haber consumos permanentes, iluminación, termo eléctrico, cocina o equipos olvidados.</p>`)
   },
   {
     slug: 'btu-frigorias', icon: 'air', title: 'BTU y frigorías: qué significan antes de comprar aire acondicionado',
-    excerpt: 'Diferencia entre capacidad térmica y consumo eléctrico, y por qué el clima de la comuna cambia el dimensionamiento.',
+    excerpt: 'Los BTU por hora y las frigorías por hora expresan cuánto calor puede mover un equipo. Para elegir aire acondicionado, estima primero la carga de la habitación según superficie, aislación y clima. Usa la potencia eléctrica de entrada y las horas para calcular el gasto en la boleta.',
     path: '/guias/btu-frigorias/',
     toc: [{ id: 'definiciones', label: 'Definiciones' }, { id: 'clima', label: 'Clima y orientación' }, { id: 'inverter', label: 'Inverter' }],
     body: h(`<h2 id="definiciones">BTU, frigorías y kilowatts térmicos</h2><p>BTU/h y frigorías/h miden capacidad térmica, no consumo eléctrico. Un equipo de 12.000 BTU/h equivale a unos 3,52 kW térmicos. La potencia eléctrica de entrada puede ser cercana a 1 kW o menos dependiendo de eficiencia y carga parcial.</p><p>Esa diferencia explica por qué una bomba de calor puede entregar más calor del que consume en electricidad: mueve calor en vez de generarlo solo con resistencia.</p><h2 id="clima">Clima y orientación</h2><p>No es lo mismo enfriar una pieza en Arica que en Puerto Montt. La máxima de verano, radiación, orientación de ventanas y aislación modifican la carga. En calefacción, el invierno local importa tanto como los metros cuadrados.</p><p>Una regla rápida de m² puede servir para filtrar, pero falla en casas con doble altura, ventanales al poniente, mala aislación o uso comercial. Por eso la calculadora incorpora variables editables.</p><h2 id="inverter">Por qué importa inverter</h2><p>Un inverter modula velocidad en lugar de encender y apagar permanentemente. Correctamente dimensionado, puede operar a carga parcial con mejor eficiencia y confort. Si se sobredimensiona demasiado, puede enfriar rápido pero trabajar en ciclos menos convenientes en espacios pequeños.</p>`)
   },
   {
     slug: 'paneles-solares-netbilling', icon: 'sun', title: 'Netbilling residencial en Chile: cómo se valoran autoconsumo e inyecciones',
-    excerpt: 'Por qué no toda la energía solar vale lo mismo y cómo interpretar el ahorro de una boleta.',
+    excerpt: 'Con netbilling, la energía solar que consumes al producirla evita comprar electricidad a la tarifa variable de tu boleta. La que sobra y se inyecta a la red se valoriza según el pliego correspondiente. Para estimar el ahorro, separa ambos flujos y revisa cuándo consumes más electricidad.',
     path: '/guias/paneles-solares-netbilling/',
     toc: [{ id: 'autoconsumo', label: 'Autoconsumo' }, { id: 'inyecciones', label: 'Inyecciones' }, { id: 'diseno', label: 'Diseño del sistema' }],
     body: h(`<h2 id="autoconsumo">Autoconsumo instantáneo</h2><p>La energía solar que consumes al momento de generarse evita comprar kWh a la red. Su valor económico se aproxima a la tarifa variable que habrías pagado. Por eso los consumos diurnos —refrigerador, aire acondicionado, teletrabajo, bomba de piscina, termo eléctrico controlado o auto eléctrico cargando de día— mejoran el retorno.</p><h2 id="inyecciones">Inyecciones a la red</h2><p>Los excedentes se inyectan y se descuentan según las reglas de generación distribuida. Su valor no es necesariamente la tarifa completa: parte de la tarifa residencial paga distribución, transmisión y cargos asociados al uso de red. Por eso el sitio valora inyecciones con el cargo por energía del pliego y autoconsumo con la tarifa variable completa.</p><h2 id="diseno">Diseño del sistema</h2><p>Un sistema bien dimensionado no siempre busca cubrir 100% anual. Si generas muchos excedentes al mediodía y no puedes usarlos, el retorno marginal baja. También hay que considerar techo disponible, sombras, orientación norte, estructura, inversor, medidor bidireccional y declaración SEC.</p><p>La radiación comunal es un buen primer filtro, pero no reemplaza una evaluación del techo. Una chimenea o un edificio vecino pueden cambiar la producción más que la diferencia entre dos comunas cercanas.</p>`)
   },
   {
-    slug: 'leer-boleta-luz', icon: 'bolt', title: 'Cómo leer tu boleta de luz para calcular mejor',
-    excerpt: 'Ubica consumo kWh, cargo fijo, energía, distribución y fecha de lectura antes de usar cualquier calculadora.',
+    slug: 'leer-boleta-luz', icon: 'bolt', title: 'Cómo sacar el precio variable del kWh de tu boleta',
+    excerpt: 'Para calcular cuánto cuesta usar un aparato, toma de tu boleta el precio variable por kWh, con los cargos que aumentan al consumir energía. Deja fuera el cargo fijo mensual. Si el precio variable aparece en varias líneas, suma los componentes que se cobran por cada kWh.',
     path: '/guias/leer-boleta-luz/',
     toc: [{ id: 'kwh', label: 'Consumo kWh' }, { id: 'cargos', label: 'Cargos' }, { id: 'comparar', label: 'Comparar meses' }],
     body: h(`<h2 id="kwh">Consumo en kWh</h2><p>El dato más importante es el consumo facturado en kWh, no solo el monto final. Registra al menos 12 meses si puedes: una casa con calefacción eléctrica puede duplicar su consumo invernal, y una con aire acondicionado puede subir en verano.</p><h2 id="cargos">Cargos fijos y variables</h2><p>El cargo fijo se paga aunque consumas poco. Los cargos variables aumentan con los kWh. Para decidir si un aparato nuevo encarece tu boleta, lo relevante es principalmente el precio variable. Para evaluar cambiar de sistema o desconectarte, el cargo fijo también importa.</p><p>Algunas boletas agrupan componentes y otras los detallan. Los nombres exactos cambian por distribuidora, pero el pliego tarifario BT1 permite reconstruir energía, compras de potencia, distribución, transmisión y servicio público.</p><h2 id="comparar">Comparar meses correctamente</h2><p>Compara kWh antes que pesos. Los pesos cambian por tarifa, número de días facturados e impuestos. Después compara el costo por kWh variable y revisa si hubo recargos, subsidios o regularizaciones.</p>`)
   },
   {
     slug: 'etiqueta-eficiencia', icon: 'bolt', title: 'Cómo usar la etiqueta de eficiencia energética chilena',
-    excerpt: 'La letra importa, pero el consumo anual o mensual del modelo permite comparar mejor dos equipos.',
+    excerpt: 'Para comparar dos aparatos similares, usa los kWh declarados en la etiqueta de eficiencia y comprueba que correspondan al mismo período y categoría. Multiplica el consumo por el precio variable de tu comuna para estimar el gasto. La letra sirve para comparar modelos equivalentes.',
     path: '/guias/etiqueta-eficiencia/',
     toc: [{ id: 'letra', label: 'Letra y escala' }, { id: 'consumo', label: 'Consumo declarado' }, { id: 'tamano', label: 'Tamaño correcto' }],
     body: h(`<h2 id="letra">La letra no lo es todo</h2><p>La etiqueta ordena equipos por eficiencia, pero dos modelos con la misma letra pueden consumir distinto si tienen tamaños diferentes. En refrigeradores, un equipo grande eficiente puede gastar más que uno pequeño de menor clase.</p><h2 id="consumo">Busca el consumo declarado</h2><p>La cifra comparable suele ser kWh al mes o al año bajo una norma de prueba. Multiplícala por tu tarifa variable local para estimar costo. Recuerda que la prueba usa condiciones controladas: temperatura ambiente, apertura de puerta, carga y ajustes reales cambian el consumo.</p><h2 id="tamano">Compra el tamaño correcto</h2><p>La eficiencia no compensa un equipo sobredimensionado para tu uso. En refrigeradores, aire acondicionado y lavadoras, el tamaño correcto suele ser la decisión más importante. Después compara eficiencia dentro del mismo segmento y capacidad.</p>`)
   },
   {
     slug: 'calefaccion-electrica', icon: 'air', title: 'Calefacción eléctrica: resistencia versus bomba de calor',
-    excerpt: 'Por qué un calefactor de resistencia y un aire acondicionado inverter pueden tener costos muy distintos.',
+    excerpt: 'Una bomba de calor puede entregar más calor por kWh eléctrico que una estufa de resistencia. Para comparar la boleta, divide la tarifa por el rendimiento de cada sistema y compara el costo del mismo calor útil. El frío exterior y la aislación cambian el resultado.',
     path: '/guias/calefaccion-electrica/',
     toc: [{ id: 'resistencia', label: 'Resistencia' }, { id: 'bomba', label: 'Bomba de calor' }, { id: 'aislacion', label: 'Aislación' }],
     body: h(`<h2 id="resistencia">Resistencia: simple pero cara de operar</h2><p>Un calefactor de resistencia convierte prácticamente cada kWh eléctrico en un kWh de calor. Es barato de comprar y útil para uso puntual, pero un equipo de 2.000 W encendido cinco horas consume 10 kWh diarios.</p><h2 id="bomba">Bomba de calor</h2><p>Un aire acondicionado con función calor mueve calor del exterior. En condiciones favorables puede entregar más energía térmica que la electricidad consumida. Su rendimiento baja en frío extremo y depende de instalación, tamaño y temperatura objetivo.</p><h2 id="aislacion">La aislación paga primero</h2><p>Sellos, cortinas gruesas, doble vidrio y aislamiento de techo reducen la carga que cualquier equipo debe cubrir. Antes de comprar más capacidad, reduce fugas. En zonas frías, la diferencia puede ser mayor que la eficiencia entre dos modelos.</p>`)
   },
   {
     slug: 'ahorro-refrigerador', icon: 'bolt', title: 'Cómo reducir el consumo del refrigerador sin comprar uno nuevo',
-    excerpt: 'Temperatura, ventilación, sellos y hábitos que sí cambian los kWh de un refrigerador.',
+    excerpt: 'Reduce el consumo de tu refrigerador actual revisando los sellos, dejando espacio para ventilar y evitando abrirlo más de lo necesario. Ajusta la temperatura según el manual y evita fuentes de calor alrededor. Compara el consumo antes y después para saber qué cambios valen la pena.',
     path: '/guias/ahorro-refrigerador/',
     toc: [{ id: 'ajustes', label: 'Ajustes' }, { id: 'mantenimiento', label: 'Mantenimiento' }, { id: 'reemplazo', label: 'Cuándo reemplazar' }],
     body: h(`<h2 id="ajustes">Ajustes razonables</h2><p>No es necesario congelar al máximo. Mantén el refrigerador en una temperatura segura y estable, evita abrir la puerta prolongadamente y deja enfriar ollas antes de guardarlas. La organización también ayuda porque reduce el tiempo de puerta abierta.</p><h2 id="mantenimiento">Mantenimiento</h2><p>Revisa que los sellos cierren bien, limpia condensadores accesibles según manual y deja espacio de ventilación detrás. Un refrigerador pegado a la pared o expuesto al sol directo trabaja más.</p><h2 id="reemplazo">Cuándo evaluar reemplazo</h2><p>Equipos antiguos pueden consumir mucho más que uno moderno, pero reemplazar solo por eficiencia requiere comparar el ahorro anual con el costo del equipo nuevo. Usa la etiqueta del modelo candidato y mide el consumo actual si puedes. También evalúa si el tamaño actual es excesivo para tu hogar.</p>`)
   },
   {
     slug: 'aire-acondicionado-inverter', icon: 'air', title: 'Qué revisar antes de comprar un aire acondicionado inverter',
-    excerpt: 'Capacidad, eficiencia, instalación, orientación y costo eléctrico real por comuna.',
+    excerpt: 'Antes de comprar un aire acondicionado inverter, calcula la capacidad necesaria para la habitación, compara la eficiencia de equipos equivalentes y pide una cotización de instalación por escrito. Estima el costo de uso con tu tarifa comunal y las horas en que realmente esperas encenderlo.',
     path: '/guias/aire-acondicionado-inverter/',
     toc: [{ id: 'capacidad', label: 'Capacidad' }, { id: 'instalacion', label: 'Instalación' }, { id: 'costo', label: 'Costo de uso' }],
     body: h(`<h2 id="capacidad">Capacidad antes que marca</h2><p>Compra primero por carga térmica. Una pieza de 12 m² no necesita lo mismo que un living integrado de 35 m². El cálculo debe considerar clima, ventanas, orientación y aislación.</p><h2 id="instalacion">La instalación define parte del rendimiento</h2><p>La ubicación de unidades, largo de cañerías, vacío correcto, drenaje y carga de refrigerante influyen en eficiencia y vida útil. Una unidad exterior expuesta al sol directo o sin ventilación trabaja peor.</p><h2 id="costo">Costo de uso</h2><p>La eficiencia declarada es una referencia, pero el costo mensual depende de horas y tarifa local. Un equipo eficiente usado muchas horas en una comuna de tarifa alta puede costar más que uno estándar usado poco en una comuna barata. Calcula ambos escenarios antes de decidir.</p>`)
   },
   {
     slug: 'cargar-auto-electrico-casa', icon: 'bolt', title: 'Cuánto cuesta cargar un auto eléctrico en casa en Chile',
-    excerpt: 'Estimación por kWh, potencia de cargador, tarifa residencial y efecto en la boleta mensual.',
+    excerpt: 'Para estimar cuánto cuesta cargar un auto eléctrico en casa, multiplica los kWh que toma el cargador de la red por el precio variable de tu boleta. La potencia del cargador determina cuánto tarda una sesión. Usa el consumo medido para incluir las pérdidas de carga.',
     path: '/guias/cargar-auto-electrico-casa/',
     toc: [{ id: 'consumo', label: 'Consumo por km' }, { id: 'tarifa', label: 'Tarifa' }, { id: 'instalacion', label: 'Instalación' }],
     body: h(`<h2 id="consumo">Consumo por kilómetro</h2><p>Un auto eléctrico eficiente puede consumir alrededor de 15–20 kWh por cada 100 km, dependiendo de peso, velocidad, clima y conducción. Si recorres 1.000 km mensuales, el consumo adicional puede ser 150–200 kWh, casi una segunda boleta de hogar.</p><h2 id="tarifa">Tarifa y horarios</h2><p>La mayoría de los hogares BT1 no tiene precio por hora. En ese caso cargar de noche no cambia el precio por kWh, aunque sí puede ordenar potencia y hábitos. Si tu contrato tiene tarifa horaria, verifica los tramos antes de asumir ahorro nocturno.</p><h2 id="instalacion">Instalación segura</h2><p>Un cargador dedicado puede exigir circuito independiente, protecciones y revisión de capacidad. No improvises con alargadores o enchufes no dimensionados. Si estás evaluando paneles solares, cargar de día puede elevar mucho el autoconsumo y mejorar el retorno.</p>`)
   },
   {
     slug: 'horas-solares-por-region', icon: 'sun', title: 'Cómo leer las horas solares y radiación por región en Chile',
-    excerpt: 'Diferencia entre horas de sol, kWh/m²/día y producción real de un sistema fotovoltaico.',
+    excerpt: 'Para estimar la generación fotovoltaica, usa la radiación solar del lugar en kWh por metro cuadrado al día. Las horas de sol describen cuánto tiempo brilló el sol. Antes de elegir un sistema, cruza la radiación local con la potencia, orientación y sombras del techo.',
     path: '/guias/horas-solares-por-region/',
     toc: [{ id: 'unidades', label: 'Unidades' }, { id: 'regiones', label: 'Diferencias regionales' }, { id: 'perdidas', label: 'Pérdidas' }],
     body: h(`<h2 id="unidades">Unidades correctas</h2><p>La radiación solar usada en las calculadoras es kWh/m²/día promedio. No equivale directamente a horas de luz. Un día puede tener muchas horas despejadas y aun así distinta energía según estación, ángulo solar y atmósfera.</p><h2 id="regiones">Diferencias regionales</h2><p>El norte chileno concentra algunos de los mejores recursos solares del país, mientras que en el sur la nubosidad y menor elevación solar reducen el promedio. Aun así, una mala orientación en una comuna muy soleada puede rendir menos que un techo bien orientado en una zona intermedia.</p><h2 id="perdidas">Pérdidas del sistema</h2><p>La producción real incorpora pérdidas por temperatura, suciedad, cableado, inversor, orientación, inclinación y sombras. El performance ratio de 0,78 es una referencia razonable para una primera estimación residencial, no una garantía.</p>`)
   },
   {
     slug: 'tarifas-equidad-2026', icon: 'bolt', title: 'Qué cambió con las tarifas eléctricas de equidad y por qué revisar tu pliego',
-    excerpt: 'La lectura correcta de BT1, cargo fijo, recargos y vigencias para evitar comparaciones desactualizadas.',
+    excerpt: 'Para entender una tarifa de equidad, busca el pliego vigente de tu distribuidora, comuna y opción residencial. Separa el cargo fijo de los cargos por kWh y revisa si aplica algún recargo. Compara el mismo consumo en ambas fechas para aislar el efecto del cambio de tarifa.',
     path: '/guias/tarifas-equidad-2026/',
     toc: [{ id: 'pliegos', label: 'Pliegos' }, { id: 'vigencia', label: 'Vigencia' }, { id: 'verificacion', label: 'Verificación' }],
     body: h(`<h2 id="pliegos">Qué es un pliego tarifario</h2><p>El pliego publica los precios que aplican a clientes regulados de una distribuidora en un periodo. En residencial BT1/BT1A se descompone en cargo fijo y cargos por kWh. Comparar solo una cuenta total sin saber consumo, red y vigencia puede inducir errores.</p><h2 id="vigencia">Vigencia y actualizaciones</h2><p>Los precios cambian por indexaciones, estacionalidad, leyes y decisiones regulatorias. Por eso cada página muestra la fecha de vigencia del pliego procesado. Una diferencia pequeña puede deberse a red aérea versus subterránea, zona rural o sistema especial.</p><h2 id="verificacion">Cómo verificar</h2><p>Busca el nombre de la distribuidora en tu boleta, identifica si tu tarifa es BT1 y confirma consumo kWh. Después compara con el pliego oficial enlazado. Si tu comuna tiene más de una empresa por sectores, la dirección exacta define cuál corresponde.</p>`)
   },
   {
     slug: 'cuanto-gasta-aire-acondicionado-chile', icon: 'air', title: '¿Cuánto gasta un aire acondicionado en Chile?',
-    excerpt: 'Costo mensual por comuna, precio de compra de un split inverter y cuándo el consumo real se aleja del máximo.',
+    excerpt: 'El gasto mensual de un aire acondicionado depende de su potencia eléctrica media, horas de uso y tarifa local. Multiplica los kW por las horas del mes y convierte los kWh a pesos con tu boleta. Un inverter modula la potencia, así que el máximo de la etiqueta es solo una referencia.',
     path: '/guias/cuanto-gasta-aire-acondicionado-chile/',
     toc: [{ id: 'costo', label: 'Costo mensual' }, { id: 'compra', label: 'Precio de compra' }, { id: 'uso', label: 'Uso real' }],
     faqs: [['¿Cuánto gasta un split de 12.000 BTU al mes?','Con 1,09 kW y 3 horas diarias consume unos 98,1 kWh/mes; a la tarifa media nacional son cerca de $26.312.'],['¿Cuánto cuesta el equipo?','En Sodimac se observaron splits inverter de 9.000 a 24.000 BTU entre $269.990 y $949.990 el 27-11-2026.'],['¿El inverter consume siempre 1,09 kW?','No. Es una referencia de entrada; después de llegar a temperatura puede modular a menor potencia.']],
@@ -88,7 +88,7 @@ export const GUIDES = [
   },
   {
     slug: 'calefaccion-mas-barata-region', icon: 'air', title: 'Calefacción más barata por región de Chile',
-    excerpt: 'Leña, pellet, parafina, gas, resistencia y bomba de calor comparados por costo de kWh útil.',
+    excerpt: 'La calefacción más barata depende del precio regional de la energía y del rendimiento de cada equipo. Compara leña, pellet, parafina, gas y electricidad por costo del mismo kWh de calor útil. Antes de elegir, incorpora la tarifa local y las restricciones de tu comuna.',
     path: '/guias/calefaccion-mas-barata-region/',
     toc: [{ id: 'ranking', label: 'Ranking' }, { id: 'regiones', label: 'Por región' }, { id: 'decidir', label: 'Cómo decidir' }],
     faqs: [['¿Qué calefacción sale más barata?','En zonas con leña certificada barata, la leña suele ganar por kWh útil; donde no hay, pellet y bomba de calor compiten según tarifa.'],['¿La parafina es conveniente?','Su equipo es barato y rápido, pero el combustible quedó cerca de $152/kWh útil en la comparación de noviembre de 2026.'],['¿La estufa eléctrica es mala?','Es simple y segura para uso puntual, pero cada kWh eléctrico entrega solo un kWh de calor; con tarifa media supera $268/kWh útil.']],
@@ -96,7 +96,7 @@ export const GUIDES = [
   },
   {
     slug: 'conviene-paneles-solares-comuna', icon: 'sun', title: '¿Conviene paneles solares en mi comuna?',
-    excerpt: 'Radiación, autoconsumo, precio de kits 1–5 kW y retorno con un ejemplo de Santiago.',
+    excerpt: 'Para decidir si convienen paneles solares, estima cuánta energía puede producir tu techo y cuánto puedes consumir mientras genera. Compara el ahorro anual esperado con el costo de instalar y conectar el sistema. La radiación comunal orienta el cálculo y las sombras, orientación y hábitos pueden cambiar el retorno.',
     path: '/guias/conviene-paneles-solares-comuna/',
     toc: [{ id: 'radiacion', label: 'Radiación' }, { id: 'precios', label: 'Precios' }, { id: 'retorno', label: 'Retorno' }],
     faqs: [['¿Qué comuna es mejor para solar?','Las de alta radiación, como Calama con 7,22 kWh/m²/día en nuestro dataset, tienen ventaja; el techo y el consumo diurno pueden pesar más.'],['¿Cuánto cuesta un kit de 3 kW?','El 27-11-2026 aparecía entre $2.170.000 y $4.047.190 según Tecnosolar y Feedsolar.'],['¿Por qué no recupero toda la tarifa?','Porque solo el autoconsumo evita la tarifa completa; el excedente inyectado se paga al componente de energía.']],
@@ -104,7 +104,7 @@ export const GUIDES = [
   },
   {
     slug: 'como-leer-tu-boleta-de-luz', icon: 'bolt', title: 'Cómo leer tu boleta de luz',
-    excerpt: 'Encuentra consumo kWh, tarifa, distribuidora, cargo fijo y el precio variable que debes usar en la calculadora.',
+    excerpt: 'Para leer tu boleta de luz, identifica primero la distribuidora, la opción tarifaria y el período facturado. Ubica luego los kWh y distingue el cargo fijo de los cargos por consumo. Con esos datos puedes comparar dos boletas, revisar el pliego de tu comuna y estimar costos.',
     path: '/guias/como-leer-tu-boleta-de-luz/',
     toc: [{ id: 'datos', label: 'Datos clave' }, { id: 'precio', label: 'Precio correcto' }, { id: 'errores', label: 'Errores' }],
     faqs: [['¿Qué dato debo anotar primero?','El consumo en kWh del periodo y la fecha de lectura; después la distribuidora y la tarifa.'],['¿Uso el total de la boleta dividido por kWh?','Solo como referencia gruesa. Incluye cargo fijo y otros cargos, por eso no sirve para medir el costo marginal de un aparato.'],['¿Qué necesito para calcular un aparato?','El precio variable por kWh de tu pliego y tus horas reales de uso; el cargo fijo no cambia por ese aparato.']],
@@ -112,7 +112,7 @@ export const GUIDES = [
   },
   {
     slug: 'cuanto-subio-la-luz-chile', icon: 'bolt', title: 'Cuánto subió la luz en Chile entre 2024 y 2026',
-    excerpt: 'Descongelamiento tarifario, cargo MPC y ajustes de 2025–2026 explicados con cifras y fuentes.',
+    excerpt: 'Las cuentas de luz cambiaron entre 2024 y 2026 por el descongelamiento tarifario, el cargo MPC y los ajustes posteriores. La variación fue distinta según fecha, distribuidora y comuna. Para medirla en tu casa, compara el precio variable de boletas con la misma opción tarifaria.',
     path: '/guias/cuanto-subio-la-luz-chile/',
     toc: [{ id: 'descongelamiento', label: 'Descongelamiento' }, { id: 'componentes', label: 'Componentes' }, { id: 'comuna', label: 'Tu comuna' }],
     faqs: [['¿Cuánto subió en total?','La Biblioteca del Congreso estimaba cerca de 62% hacia enero de 2025 para clientes regulados pequeños; después hubo ajustes adicionales menores.'],['¿Por qué hay un Cargo MPC?','Porque las leyes PEC y MPC congelaron precios y generaron deuda con suministradores; el cargo de $22/kWh ayuda a pagarla.'],['¿Todas las comunas subieron igual?','No. Contratos de generación, transmisión, distribución y sistemas locales producen impactos distintos.']],
@@ -122,7 +122,7 @@ export const GUIDES = [
   ,
   {
     slug: 'verificar-sello-sec', icon: 'bolt', title: 'Cómo verificar el SELLO SEC antes de comprar un equipo',
-    excerpt: 'Antes de comprar un aire acondicionado, calefactor o refrigerador, verifica que el modelo exacto esté certificado por SEC y que la etiqueta corresponda al producto ofrecido.',
+    excerpt: 'Verifica en los canales de la SEC que la marca y el modelo exactos del equipo estén certificados antes de comprar. Comprueba que el sello y la etiqueta correspondan a la unidad ofrecida. Guarda el comprobante, la cotización y los datos del modelo para poder verificarlo después.',
     path: '/guias/verificar-sello-sec/',
     toc: [{ id: 'certificacion', label: 'Certificación' }, { id: 'etiqueta', label: 'Etiqueta' }, { id: 'compra', label: 'Compra' }],
     faqs: [['¿Qué significa SELLO SEC?','Que el producto fue evaluado dentro del sistema de certificación de la Superintendencia de Electricidad y Combustibles para los protocolos aplicables.'],['¿Sirve mirar solo la foto del producto?','No. Debes contrastar marca y modelo exacto; nombres comerciales parecidos pueden corresponder a equipos distintos.'],['¿La eficiencia energética reemplaza la seguridad?','No. La eficiencia informa consumo comparativo, mientras la certificación se relaciona con cumplimiento del protocolo aplicable.']],
@@ -130,7 +130,7 @@ export const GUIDES = [
   },
   {
     slug: 'verificar-lena-certificada', icon: 'air', title: 'Cómo verificar leña certificada y evitar una mala compra',
-    excerpt: 'Compra leña solo a un proveedor inscrito, exige datos claros de especie, volumen y humedad, y conserva la boleta; la certificación y la trazabilidad importan tanto como el precio.',
+    excerpt: 'Antes de comprar leña, consulta el registro oficial para comprobar al proveedor y pide un comprobante con especie, volumen o masa y condición de secado. Compara precios usando la misma unidad, guarda la boleta y revisa las restricciones de tu zona antes de usar el combustible.',
     path: '/guias/verificar-lena-certificada/',
     toc: [{ id: 'registro', label: 'Registro' }, { id: 'compra', label: 'Compra' }, { id: 'aire', label: 'Aire limpio' }],
     faqs: [['¿Dónde reviso si un proveedor está registrado?','En el Registro Leña del Ministerio del Medio Ambiente y en los canales regionales del programa.'],['¿La leña certificada siempre rinde igual?','No. Especie, humedad, formato, almacenamiento y estufa cambian el calor útil real.'],['¿Conviene comprar sin boleta?','No. Sin boleta o comprobante pierdes trazabilidad y respaldo ante una diferencia de volumen, humedad o calidad.']],
@@ -138,7 +138,7 @@ export const GUIDES = [
   },
   {
     slug: 'corte-luz-reclamo-sec', icon: 'bolt', title: 'Qué hacer ante un corte de luz y cómo reclamar a la SEC',
-    excerpt: 'Primero reporta el corte a tu distribuidora con número de cliente; si el problema es masivo o no se resuelve, la SEC habilita reclamos y distingue compensaciones automáticas, instruidas, recalificadas y voluntarias.',
+    excerpt: 'Ante un corte de luz, repórtalo a tu distribuidora con el número de cliente y conserva el comprobante. Si el problema es masivo o la respuesta no resuelve el caso, revisa el canal de reclamos de la SEC. Una compensación depende de cómo se clasifique la interrupción.',
     path: '/guias/corte-luz-reclamo-sec/',
     toc: [{ id: 'reportar', label: 'Reportar' }, { id: 'reclamar', label: 'Reclamar' }, { id: 'compensaciones', label: 'Compensaciones' }],
     faqs: [['¿Qué dato necesito para reclamar?','La SEC pide tener a mano el número de cliente y los datos del lugar afectado.'],['¿Cuándo puedo recurrir a la SEC?','La SEC indica que primero se reclama a la empresa; puedes acudir si no hay respuesta después de 30 días o si la respuesta no satisface tus derechos. Los problemas masivos pueden llegar directamente por encargados vecinales.'],['¿Toda interrupción paga compensación?','No. Depende del tipo de interrupción, responsabilidad y normativa. La SEC clasifica compensaciones automáticas, instruidas, recalificadas y voluntarias.']],

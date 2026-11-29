@@ -1,7 +1,7 @@
+import { snippet } from './seo.js';
 import { heatingComparison } from './market.js';
 
 export const CONTENT_UPDATED = '2026-11-28';
-export const CONTENT_UPDATED_LABEL = '28-11-2026';
 
 export const REGIONAL_VARIATIONS_2027 = [
   { region: 'Arica y Parinacota', slug: 'arica-y-parinacota', change: -9.9 },
@@ -60,14 +60,13 @@ const SOURCE = {
 
 const pct = value => `${value > 0 ? '+' : ''}${String(value).replace('.', ',')}%`;
 const table = (caption, head, rows) => `<table class="stackable"><caption>${caption}</caption><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((cell, i) => `<td data-label="${head[i]}">${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-const page = config => ({ updated: CONTENT_UPDATED, updatedLabel: CONTENT_UPDATED_LABEL, ...config });
+const page = config => ({ ...config, updated: '2026-11-29', updatedLabel: '29-11-2026' });
 
 const regionalTable = table('Variación promedio de cuentas residenciales por región, primer semestre 2027', ['Región', 'Variación', 'Lectura'], REGIONAL_VARIATIONS_2027.map(r => [
   `<a href="/region/${r.slug}/">${r.region}</a>`, pct(r.change), r.change < 0 ? 'Baja promedio informada' : 'Alza promedio informada'
 ]));
 
 export const cuentasLuz2027Page = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/2027/cuentas-luz/',
   title: 'Cuentas de luz 2027: cuánto bajan o suben en tu región',
   description: 'Variación regional confirmada para las cuentas residenciales a partir de enero de 2027, con tabla por región, causas y límites del cálculo.',
@@ -87,17 +86,10 @@ export const cuentasLuz2027Page = page({
 });
 
 export const subsidioElectricoPage = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/subsidio-electrico/',
   title: 'Subsidio Eléctrico 2027: requisitos, montos y cómo postular',
   description: 'Sexta convocatoria del Subsidio Eléctrico desde el 07-12-2026: requisitos, canales, montos de referencia y pasos para postular.',
   answer: 'La sexta convocatoria fue programada para abrir el 7 de diciembre de 2026 y financia descuentos en la boleta durante el primer semestre de 2027. Antes de postular, confirma el estado vigente en subsidioelectrico.cl, ChileAtiende o la Ventanilla Única Social. No es dinero en efectivo: se refleja como rebaja en seis cuotas.',
-  steps: [
-    'Revisa que tu hogar esté en el tramo 0-40% del Registro Social de Hogares o que una persona electrodependiente esté inscrita en el registro oficial.',
-    'Ten a mano ClaveÚnica, número de cliente y la cuenta de electricidad al día o con convenio de pago vigente.',
-    'Postula desde el 7 de diciembre de 2026 en subsidioelectrico.cl, ChileAtiende o la Ventanilla Única Social.',
-    'Revisa la boleta del primer semestre de 2027: el beneficio aparece como descuento y no como transferencia de dinero.'
-  ],
   sections: [
     ['convocatoria', 'Sexta convocatoria', '<p>La apertura confirmada es el <strong>7 de diciembre de 2026</strong>. Cubre descuentos durante el primer semestre de 2027. La Ley 21.833 extendió el subsidio durante todo 2027 y fortaleció la protección de clientes electrodependientes.</p><p>La postulación anterior alcanzó 1.926.830 hogares beneficiados, con 232.993 nuevos hogares. Esa cifra corresponde al quinto proceso y no garantiza cupo ni adjudicación automática en la nueva convocatoria.</p>'],
     ['requisitos', 'Requisitos principales', '<ul><li>Ser mayor de 18 años y cliente residencial, propietario o arrendatario.</li><li>Estar al día con la cuenta o tener un convenio de pago.</li><li>Integrar un hogar dentro del 40% más vulnerable del Registro Social de Hogares o contar con una persona electrodependiente inscrita en el registro oficial.</li><li>Usar el mismo número de cliente de la cuenta donde se aplicará el descuento.</li></ul><p>En convocatorias anteriores se priorizó hogares con personas sujetas de cuidado, niños, niñas y adolescentes, cuidadores y personas mayores.</p>'],
@@ -191,9 +183,9 @@ const pdaCities = [
 
 const pdaPage = p => page({
   path: `/pda/${p.slug}/`,
-  title: `Calefacción y restricciones en ${p.name}: qué dice el PDA`,
-  description: `Plan de Descontaminación Atmosférica de ${p.name}: período de episodios críticos, restricciones de leña, recambio de calefactores y fuentes oficiales.`,
-  answer: `En ${p.name} las restricciones dependen del Plan de Descontaminación Atmosférica y del episodio declarado por la autoridad. Antes de usar leña en invierno revisa el pronóstico diario, tu zona territorial y el nivel de Alerta, Preemergencia o Emergencia.`,
+  title: `Restricciones de leña en ${p.name} | PDA`,
+  description: snippet(`Revisa el Plan de Descontaminación Atmosférica de ${p.name}.`, ['Consulta las restricciones de leña, el alcance territorial y las alertas por episodios críticos.', 'Consulta las restricciones de leña, la zona y las alertas oficiales por episodios críticos.', 'Consulta la zona, las restricciones de leña y los avisos por episodios críticos.', 'Consulta restricciones de leña, zonas y alertas por episodios críticos.']),
+  answer: `En ${p.name} las restricciones dependen del Plan de Descontaminación Atmosférica y del episodio declarado por la autoridad. Antes de encender un calefactor a leña en invierno, revisa el pronóstico diario, tu zona territorial y el nivel de Alerta, Preemergencia o Emergencia.`,
   sections: [
     ['plan', 'Plan vigente y territorio', `<p>El plan aplicable es el <strong>${p.decree}</strong> del Ministerio del Medio Ambiente. Beneficia o cubre a ${p.population}. El período de gestión informado es <strong>${p.period}</strong>.</p><p>${p.zone}</p>`],
     ['episodios', 'Qué se restringe durante un episodio', `<p>${p.restrictions}</p><p>La declaración la emite la autoridad con base en el pronóstico. No depende solo de cómo se vea el aire: revisa Aire Chile o los canales regionales del MMA antes de encender un artefacto regulado.</p>`],
@@ -210,7 +202,6 @@ const pdaPage = p => page({
 export const pdaPages = pdaCities.map(pdaPage);
 
 export const pdaHubPage = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/pda/',
   title: 'Planes de Descontaminación Atmosférica por ciudad',
   description: 'Restricciones de leña, episodios críticos, recambio de calefactores y enlaces oficiales para ciudades con PDA en centro y sur de Chile.',
@@ -253,11 +244,10 @@ const recambioBase = [
 ];
 
 export const recambioHubPage = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/recambio-calefactores/',
   title: 'Recambio de calefactores 2026-2027: comunas, copagos y fechas',
   description: 'Convocatorias 2026-2027 del programa Recambio de Calefactores: pellet en Ñuble y Osorno, requisitos, copagos, equipos y fechas de cierre.',
-  answer: 'La verificación del 28-11-2026 registró 1.590 equipos en seis regiones. Los llamados a pellet de Chillán y Chillán Viejo y Osorno tenían cierres publicados el 15 y el 9 de diciembre de 2026, con copagos de $120.000 y $130.000; después de esas fechas no deben tratarse como abiertos sin confirmar un nuevo ciclo. Los llamados de aire acondicionado de noviembre ya cerraron.',
+  answer: 'Los llamados a pellet de Chillán y Chillán Viejo y Osorno tenían cierres publicados el 15 y el 9 de diciembre de 2026, con copagos de $120.000 y $130.000. Consulta el portal del MMA para confirmar si siguen disponibles. Los llamados a aire acondicionado de noviembre ya cerraron.',
   sections: [
     ['abiertos', 'Cierres publicados en diciembre de 2026', table('Convocatorias verificadas en el portal del MMA; el cierre publicado manda sobre este resumen', ['Zona', 'Equipo', 'Cupos', 'Copago', 'Cierre'], [['<a href="/recambio-calefactores/nuble/">Chillán y Chillán Viejo</a>', 'Pellet Bosca Mila 6,1 kW, eficiencia sobre 85%', '290', '$120.000', '15-12-2026'], ['<a href="/recambio-calefactores/osorno/">Osorno</a>', 'Pellet 6,1 kW, eficiencia sobre 85%', '402', '$130.000', '09-12-2026']])],
     ['cerrados', 'Líneas de aire acondicionado que ya cerraron', '<p>El programa informó 898 aires acondicionados inverter de 18.000 BTU en cuatro regiones: 41 sin copago en Temuco y Padre Las Casas, 330 con copago de $110.000 en comunas de Biobío, 504 con copago de $110.000 en comunas del Maule y 23 con copago de $20.000 en Concón, Quintero y Puchuncaví. Las fechas de cierre fueron el 19 de noviembre en La Araucanía, el 23 en Biobío y Maule, y el 24 en Valparaíso.</p><p>Esos equipos sirven para calefaccionar en invierno y enfriar en verano, pero requieren evaluación técnica. No prometan cupos futuros: cada llamado publica sus propias bases.</p>'],
@@ -272,11 +262,10 @@ export const recambioHubPage = page({
 });
 
 const recambioCity = ({ slug, name, region, units, copago, close, start, install, communeLinks, extra }) => page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: `/recambio-calefactores/${slug}/`,
   title: `Recambio de calefactores en ${name}: pellet, copago y fechas`,
   description: `Convocatoria 2026 de recambio a pellet en ${name}: ${units} equipos, copago de ${copago}, requisitos y cierre publicado ${close}.`,
-  answer: `La convocatoria 2026 de ${name} fue publicada con ${units} equipos a pellet y copago de ${copago}, para postular del ${start} al ${close}. Después del cierre no la trates como abierta; confirma un nuevo ciclo en el portal oficial. El equipo antiguo a leña debe estar instalado y se entrega para destrucción.`,
+  answer: `La convocatoria 2026 de ${name} fue publicada con ${units} equipos a pellet y copago de ${copago}, para postular del ${start} al ${close}. Una vez vencido el plazo, consulta el portal oficial para saber si hay una nueva convocatoria. El equipo antiguo a leña debe estar instalado y se entrega para destrucción.`,
   sections: [
     ['llamado', 'Datos del llamado', table(`Llamado verificado al 27-11-2026 para ${name}; fecha de cierre explícita`, ['Campo', 'Detalle'], [['Comunas', name], ['Región', region], ['Equipos', `${units} calefactores a pellet`], ['Equipo de referencia', 'Bosca Mila 6,1 kW, eficiencia superior a 85%'], ['Copago', copago], ['Postulación', `${start} a ${close}`], ['Instalación estimada', install]])],
     ['requisitos', 'Requisitos principales', table('Resumen informativo; revisa las bases antes de postular', ['Condición', 'Detalle'], recambioBase)],
@@ -303,7 +292,6 @@ export const recambioCityPages = [
 ];
 
 export const veranoHubPage = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/verano/',
   title: 'Energía en verano: aire acondicionado, ventilador y refrigerador',
   description: 'Guías de verano para Chile: cuánto cuesta enfriar una casa, cuándo basta un ventilador y cómo cambia el consumo del refrigerador.',
@@ -375,7 +363,7 @@ export const veranoSecAirePage = page({
   path: '/verano/etiqueta-sec-aire-acondicionado/',
   title: 'Aire acondicionado: cómo leer la etiqueta SEC antes de comprar',
   description: 'Protocolo SEC PE 1/26/2:2020, eficiencia, BTU y consumo estimado para comparar un split sin confundir capacidad térmica con consumo eléctrico.',
-  answer: 'Antes de comprar un split, compara capacidad en BTU, tecnología inverter, eficiencia declarada y consumo eléctrico de entrada; la etiqueta SEC ordena modelos bajo una norma común, pero no entrega el consumo exacto de tu casa. Con 1,09 kW de entrada y tres horas diarias durante 30 días, un equipo de 12.000 BTU consumiría 98,1 kWh al mes antes de considerar modulación real.',
+  answer: 'Para comparar dos splits, usa la etiqueta SEC para distinguir capacidad en BTU, eficiencia y potencia eléctrica de entrada. Los BTU indican cuánto calor puede mover el equipo. Estima los kWh con la potencia de entrada y las horas de uso, considerando que un inverter modula su consumo.',
   sections: [
     ['norma', 'Qué certifica la SEC', `<p>El protocolo PE 1/26/2:2020 establece el procedimiento de certificación y etiquetado de eficiencia energética para acondicionadores de aire en Chile. Sirve para comparar modelos en condiciones de ensayo comunes; no mide tu pieza, tu instalación ni tus horas de uso.</p><p>Revisa que el modelo esté certificado y que la capacidad declarada corresponda al mismo modelo de la oferta. Una capacidad de 12.000 BTU/h equivale a unos 3,52 kW térmicos, no a 12 kW eléctricos.</p>`],
     ['calculo', 'Del consumo de entrada a la boleta', table('Escenarios editoriales con tarifa media simple $268,22/kWh; no son medición SEC', ['Escenario', 'Cálculo', 'kWh/mes', 'Costo medio'], [['12.000 BTU, 3 h/día', '1,09 kW × 3 × 30', '98,1', '$26.312'], ['12.000 BTU, 1 h/día', '1,09 kW × 1 × 30', '32,7', '$8.771'], ['Ventilador 60 W, 6 h/día', '0,06 kW × 6 × 30', '10,8', '$2.897']]) + `<p>Un inverter puede modular después de llegar a la temperatura, por lo que el consumo real puede ser menor o mayor según carga, consigna y aislación. La potencia de entrada sirve como referencia prudente, no como promesa.</p>`],
@@ -392,7 +380,7 @@ export const veranoSolarNetbillingPage = page({
   path: '/verano/paneles-solares-netbilling/',
   title: 'Paneles solares en verano: autoconsumo, inyección y netbilling',
   description: 'Por qué el verano mejora la generación solar pero no todo el kWh vale lo mismo: autoconsumo instantáneo, inyecciones valorizadas y decisiones antes de instalar.',
-  answer: 'En verano un sistema solar suele generar más, pero el ahorro depende de cuánta energía usas al mediodía. El autoconsumo evita pagar tu tarifa variable completa; la inyección se valora al precio que la distribuidora traspasa a clientes regulados, más menores pérdidas, conforme a la Ley 20.571. Por eso un sistema sobredimensionado para tu consumo diurno puede devolver menos de lo esperado.',
+  answer: 'En verano, aprovecha la mayor generación solar desplazando al mediodía los consumos que puedas programar. El autoconsumo evita la tarifa variable y la energía sobrante se inyecta al valor indicado en el pliego. Antes de dimensionar un sistema, revisa cuánto de lo producido puedes usar mientras los paneles generan.',
   sections: [
     ['valor', 'Dos valores distintos para el mismo kWh', `<p>En una boleta residencial, el kWh autoconsumido evita una compra a la red. El kWh inyectado se descuenta bajo las reglas de generación distribuida. Como parte de la tarifa variable paga distribución, transmisión y otros cargos, la inyección no equivale a vender al precio total que pagas como cliente.</p><p>Ejemplo editorial con valores de Santiago usados por el sitio: si 100 kWh solares se dividen en 70 kWh autoconsumidos y 30 kWh inyectados, el beneficio sería 70 × $243,57 + 30 × $162,04 = <strong>$21.911</strong>. Si los 100 kWh se autoconsumieran, sería $24.357. El caso real cambia por comuna y pliego.</p>`],
     ['verano', 'Qué cambia en verano', `<p>Hay más horas solares y mayor radiación, pero también puede aumentar el consumo por aire acondicionado, refrigerador, bomba de piscina o teletrabajo. Ese consumo diurno no es un problema para el retorno: al contrario, puede subir el autoconsumo instantáneo y hacer que cada kWh valga más.</p><p>Antes de dimensionar, revisa 12 meses de kWh y separa consumo diurno probable. Si tu casa está vacía al mediodía, no asumas 100% de autoconsumo.</p>`],
@@ -425,10 +413,9 @@ export const cambioTarifa2027Page = page({
 
 export const veranoSombraVentanasPage = page({
   path: '/verano/sombra-ventanas-ventilacion/',
-  updated: '2026-11-28', updatedLabel: '28-11-2026',
   title: 'Sombra, ventanas y ventilación nocturna para gastar menos en verano',
   description: 'Medidas pasivas de verano para Chile: sombra en ventanas, ventilación cuando el exterior está más fresco, ventilador y consigna razonable antes de encender el aire.',
-  answer: 'Antes de comprar o encender aire acondicionado, reduce la entrada de calor: da sombra a ventanas con sol directo, ventila cuando el aire exterior esté más fresco y usa ventilador sobre las personas. Si finalmente usas split, el Ministerio de Energía recomienda no bajar la consigna de 24 °C porque no enfría más rápido y puede gastar de más.',
+  answer: 'Para reducir el calor sin aire acondicionado, da sombra a las ventanas que reciben sol y ventila cuando el aire exterior esté más fresco. Un ventilador ayuda a refrescar a las personas. Si estas medidas no bastan, revisa cuántas horas necesitas usar un equipo de climatización.',
   sections: [
     ['orden', 'El orden correcto de las medidas', `<ol><li>Bloquea el sol directo antes de que caliente vidrio y cortinas interiores.</li><li>Ventila en la mañana temprano o de noche, cuando el exterior esté más fresco.</li><li>Usa ventilador donde hay personas; apágalo al salir porque no enfría la pieza.</li><li>Si usas aire acondicionado, prueba 24 °C y filtros limpios antes de bajar más.</li></ol><p>La medida correcta depende de orientación, humedad, viento y horas de sol. No hay un porcentaje universal de ahorro sin medir la vivienda.</p>`],
     ['ventanas', 'Ventanas y sombra', `<p>Una ventana al poniente puede recibir sol fuerte al final de la tarde, justo cuando la casa ya acumuló calor. Cortinas, persianas, toldos o sombreadores exteriores reducen la ganancia, pero su efecto cambia con material, color y distancia al vidrio. En arriendo, prioriza soluciones reversibles y no perforaciones sin autorización.</p><p>Sellos y cortinas térmicas también ayudan a controlar filtraciones. Son medidas de confort y eficiencia, no sustitutos de ventilación cuando el aire exterior está más fresco.</p>`],
@@ -448,7 +435,6 @@ export const veranoSombraVentanasPage = page({
 
 export const energiaArriendoPage = page({
   path: '/energia-en-arriendo/',
-  updated: '2026-11-28', updatedLabel: '28-11-2026',
   title: 'Energía en arriendo: medidas reversibles que sí puedes hacer',
   description: 'Checklist de eficiencia eléctrica para arrendatarios en Chile: iluminación, sellos removibles, cortinas, hábitos, etiqueta SEC y límites de permisos del propietario.',
   answer: 'En una vivienda arrendada conviene separar lo reversible de lo que requiere permiso: iluminación eficiente, hábitos, cortinas, sellos removibles y mantención permitida suelen estar bajo tu control; aislación, ventanas termopanel, aire acondicionado fijo, paneles solares o cargadores eléctricos requieren acuerdo con el propietario y, a veces, comunidad o instalador autorizado.',
@@ -471,7 +457,6 @@ export const energiaArriendoPage = page({
 
 export const medidorNetbilling2027Page = page({
   path: '/2027/medidor-bidireccional-netbilling/',
-  updated: '2026-11-28', updatedLabel: '28-11-2026',
   title: 'Medidor bidireccional y conexión netbilling en 2027',
   description: 'Qué verificar para conectar generación solar residencial en Chile durante 2027: instalador, declaración SEC, distribuidora, medidor bidireccional y valoración de inyecciones.',
   answer: 'Para operar netbilling no basta con instalar paneles: el sistema debe cumplir la regulación de generación distribuida, coordinarse con la distribuidora y registrar consumo e inyección con medición bidireccional. Antes de firmar, pide por escrito el trámite incluido, plazos, protecciones, declaración SEC cuando corresponda y cómo se valorarán las inyecciones en tu pliego.',
@@ -493,7 +478,7 @@ export const veranoInstalacionAirePage = page({
   path: '/verano/instalacion-aire-acondicionado/',
   title: 'Instalar aire acondicionado en verano: seguridad y BTU',
   description: 'Qué revisar antes de instalar un split en Chile: SELLO SEC, capacidad BTU, empalme, ubicación de unidades, instalación escrita y costo eléctrico real.',
-  answer: 'Antes de instalar aire acondicionado verifica tres cosas: que el modelo exacto tenga certificación SEC visible, que la capacidad parta por un cálculo de BTU y no por la oferta, y que el precio escrito incluya cañería, soporte, cableado, protecciones y garantía. Una instalación barata pero mal dimensionada o conectada a un circuito insuficiente puede costar más en seguridad y consumo.',
+  answer: 'Antes de instalar un split, confirma la certificación SEC del modelo, calcula la capacidad en BTU y pide una cotización por escrito. Verifica que incluya cañería, soportes, cableado, protecciones y garantía. La instalación debe ajustarse al equipo, a la ubicación de ambas unidades y al circuito disponible.',
   sections: [
     ['capacidad', 'Capacidad: el cálculo manda', `<p>La guía oficial de buen uso del aire acondicionado entrega una referencia inicial cercana a 600 BTU/m², pero la misma fuente muestra que orientación, ventanas, ocupación, clima y aislación cambian la carga. Úsala solo como filtro y ajusta con la calculadora comunal antes de comprar.</p><p>Un equipo sobredimensionado puede enfriar rápido y trabajar en ciclos cortos; uno pequeño puede quedar funcionando muchas horas. En ambos casos el problema no se resuelve bajando el termostato.</p><p><a href="/btu/">Calcular BTU en mi comuna</a><a href="/verano/etiqueta-sec-aire-acondicionado/">Leer etiqueta SEC</a><a href="/verano/aire-acondicionado/">Costo mensual de enfriar</a></p>`],
     ['instalacion', 'Instalación eléctrica y ubicación', `<p>La unidad exterior necesita ventilación y conviene evitar exposición directa al sol para que el motor no trabaje de más, según la guía oficial. También hay que revisar capacidad del empalme y circuito antes de comprar; en casas antiguas puede ser necesario actualizar la instalación.</p><p>Pide por escrito si el valor incluye metros de cañería, soporte, perforaciones, cableado, tablero/protecciones, retiro de escombros, puesta en marcha y garantía de instalación. La instalación no es un accesorio menor: define seguridad, rendimiento y duración.</p>`],
@@ -661,7 +646,7 @@ export const veranoPortatilPage = page({
   path: '/verano/aire-acondicionado-portatil/',
   title: 'Aire acondicionado portátil: cuándo conviene y cuánto consume',
   description: 'Qué exige un aire acondicionado portátil, cómo estimar su consumo en verano y cuándo conviene frente a un split o un ventilador en Chile.',
-  answer: 'Un aire acondicionado portátil enfría de verdad, pero necesita sacar el aire caliente por una ventana o abertura mediante su ducto; sin esa salida solo recircula calor. Para la misma carga suele consumir igual o más que un split y ser más ruidoso, así que conviene sobre todo cuando no se puede instalar un equipo fijo, como en arriendos o piezas de uso ocasional.',
+  answer: 'Un aire acondicionado portátil conviene cuando necesitas enfriar una habitación y no puedes instalar un equipo fijo. Requiere un ducto con salida al exterior, normalmente por una ventana. Para cualquier compra, compara consumo y ruido con un split y revisa cómo sellar la abertura del ducto.',
   sections: [
     ['como-funciona', 'Cómo funciona y qué exige', `<p>Un portátil es un equipo de refrigeración completo dentro de un mueble con ruedas. El aire caliente de la condensación debe salir al exterior por un ducto flexible; si el ducto queda dentro de la pieza, el equipo devuelve el calor al mismo ambiente y el consumo se dispara sin enfriar.</p><p>La guía oficial de buen uso del aire acondicionado recuerda que todo equipo necesita espacio para expulsar el calor de la unidad condensadora y que las aberturas mal selladas dejan entrar calor. En un portátil, la ventana con el kit de salida debe quedar lo más sellada posible.</p><ul><li>Exige el SELLO SEC del modelo exacto antes de comprar.</li><li>Calcula la capacidad como con cualquier equipo: superficie, orientación, ventanas y clima comunal.</li><li>Revisa el largo del ducto y si el kit de ventana sirve para corredera o abatible.</li></ul><p><a href="/verano/etiqueta-sec-aire-acondicionado/">Leer la etiqueta SEC</a><a href="/verano/instalacion-aire-acondicionado/">Comparar con instalación fija</a></p>`],
     ['consumo', 'Consumo y costo en verano', `<p>La potencia eléctrica real depende del modelo y de la carga; no copies un wattaje genérico. Escenarios ilustrativos con tarifa media simple $268,22/kWh: un equipo que en régimen consume 0,9 kW durante cuatro horas diarias gasta 108 kWh en 30 días, unos $28.968 al mes. El mismo equipo seis horas diarias gasta 162 kWh, unos $43.452. Son cálculos aritméticos, no una promesa de consumo de un modelo específico.</p><p>El Ministerio de Energía recomienda usar el aire acondicionado lo justo para mantener una temperatura promedio cercana a 24 °C y estima que cada grado de diferencia con el ambiente puede representar cerca de 7% de consumo energético. La recomendación aplica igual a un portátil que a un split.</p><p><a href="/btu/">Calcular BTU en mi comuna</a><a href="/verano/aire-acondicionado/">Costo del split en verano</a><a href="/verano/temperatura-aire-acondicionado/">Usar 24 °C</a></p>`],
@@ -680,7 +665,7 @@ export const veranoPiscinaPage = page({
   path: '/verano/piscina-bomba-consumo/',
   title: 'Bomba de piscina en verano: cuánto consume y cómo bajarlo',
   description: 'Cómo estimar el consumo eléctrico de la bomba de filtrado de una piscina, cuánto cambia con las horas de uso y qué revisar en seguridad eléctrica.',
-  answer: 'La bomba de filtrado de una piscina puede ser de los mayores consumos de verano en una casa con piscina, porque funciona varias horas todos los días. El consumo mensual es watts de la placa divididos en mil, multiplicados por horas y días: una bomba de 750 W usada ocho horas diarias consume 180 kWh en 30 días, unos $48.280 con la tarifa media simple. La cifra exacta depende de la placa de tu equipo.',
+  answer: 'Calcula los kWh de la bomba de piscina dividiendo los watts de la placa por mil y multiplicando por las horas mensuales de filtrado. Una bomba de 750 W usada ocho horas diarias durante 30 días consume 180 kWh. Multiplica por el precio variable de tu boleta.',
   sections: [
     ['estimar', 'Cómo estimar el consumo real', `<p>Busca la potencia en watts en la placa o el manual de la bomba y usa la fórmula de kWh del sitio: watts ÷ 1.000 × horas × días. Escenarios ilustrativos con tarifa media simple $268,22/kWh: una bomba de 370 W durante seis horas diarias consume 66,6 kWh, unos $17.864 al mes; una de 750 W durante ocho horas consume 180 kWh, unos $48.280; una de 1.100 W durante ocho horas consume 264 kWh, unos $70.810. Son cálculos aritméticos para dimensionar la escala, no el consumo de un modelo específico.</p><p>Multiplica los kWh por el precio variable de tu propia comuna: la misma bomba no cuesta igual en todo Chile. Una comuna con tarifa de $137/kWh paga casi la mitad que una de $303/kWh por el mismo equipo.</p><p><a href="/consumo-electrico/">Calcular consumo por aparato</a><a href="/tarifas/">Revisar tarifa de mi comuna</a><a href="/guias/consumo-electrico-hogar/">Fórmula de kWh</a></p>`],
     ['horas', 'Horas de filtrado y hábitos', `<p>Las horas necesarias dependen del volumen de agua, la temperatura, el uso y el sistema de filtrado; no existe una cifra universal oficial. Lo que sí es general: el filtrado no necesita correr de noche y de día sin pausa, y un temporizador evita olvidos. Revisa la recomendación del fabricante o del especialista de piscinas para tu volumen antes de recortar horas de forma agresiva, porque el agua mal filtrada exige después más químicos y correcciones.</p><ul><li>Usa temporizador en vez de encendido manual.</li><li>Mantén limpios skimmer, prefiltro y filtro: un filtro sucio exige más trabajo a la bomba.</li><li>Cubrir la piscina reduce evaporación, suciedad y horas de corrección.</li><li>En vacaciones, define la rutina antes de cerrar la casa; no improvises apagados largos sin revisar el agua.</li></ul><p><a href="/verano/consumo-vampiro-vacaciones/">Rutina antes de vacaciones</a><a href="/verano/horario-uso-electrodomesticos/">Horario de uso y tarifa BT1</a></p>`],
@@ -716,11 +701,10 @@ export const etiquetaE2Page = page({
 
 
 export const limiteInviernoPage = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/tarifas/limite-invierno-consumo-verano/',
   title: 'Límite de invierno: por qué importa tu consumo de diciembre y enero',
   description: 'Cómo el consumo residencial de octubre a marzo puede definir el límite de invierno y qué revisar en la boleta antes de abril.',
-  answer: 'En las tarifas residenciales simples afectadas por esta regla, el consumo de octubre a marzo se usa para calcular un límite de invierno: el mayor valor entre ese promedio de verano aumentado en 20% y 350 kWh. Si el consumo de abril a septiembre supera ese límite, puede aplicarse un cargo de energía adicional. Por eso diciembre y enero no cambian el precio del kWh de verano, pero sí pueden influir en la boleta de invierno.',
+  answer: 'Si tu tarifa aplica el límite de invierno, compara 350 kWh con tu promedio mensual de octubre a marzo aumentado en 20%. El mayor de esos valores es el umbral. Si lo superas entre abril y septiembre, puede aparecer un cargo de energía adicional en la boleta.',
   sections: [
     ['regla', 'La regla en palabras simples', `<p>La explicación oficial de la Biblioteca del Congreso Nacional describe dos temporadas: meses de menor exigencia entre el 1 de octubre y el 31 de marzo, y meses de mayor demanda entre el 1 de abril y el 30 de septiembre. Para clientes residenciales bajo la modalidad correspondiente, el límite de invierno se calcula como el mayor valor entre el promedio de consumo de octubre a marzo aumentado en 20% y 350 kWh.</p><p>No es una meta de ahorro ni una multa por consumir en verano. Es una referencia de consumo habitual que luego se compara con el invierno.</p>${table('Lectura ilustrativa de la fórmula, sin asignar un peso a tu boleta', ['Promedio octubre-marzo', 'Promedio + 20%', 'Piso reglamentario', 'Límite usado'], [['250 kWh/mes', '300 kWh', '350 kWh', '350 kWh'], ['400 kWh/mes', '480 kWh', '350 kWh', '480 kWh']])}`],
     ['calendario', 'Por qué diciembre y enero cuentan', `<p>Diciembre, enero, febrero y marzo forman parte del período de consumo que alimenta el promedio de verano. Un consumo excepcionalmente alto en esos meses —por ejemplo aire acondicionado, bomba de piscina, termo eléctrico o más personas en casa— puede elevar el límite posterior. Uno más bajo puede reducirlo hasta el piso de 350 kWh.</p><p>El efecto no es instantáneo ni aparece como línea separada en enero. Se vuelve relevante cuando llega la temporada de abril a septiembre y se compara el consumo mensual con el límite calculado.</p><p><a href="/verano/horario-uso-electrodomesticos/">Horarios y consumo real en verano</a><a href="/verano/aire-acondicionado/">Consumo de aire acondicionado</a><a href="/verano/piscina-bomba-consumo/">Bomba de piscina</a></p>`],
@@ -736,7 +720,6 @@ export const limiteInviernoPage = page({
 });
 
 export const electrodependientesPage = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/electrodependientes-corte-luz/',
   title: 'Personas electrodependientes: registro, respaldo y cortes de luz',
   description: 'Qué derechos tiene una persona electrodependiente en Chile, cómo inscribirse en el registro oficial y qué revisar antes de un corte de suministro.',
@@ -756,11 +739,10 @@ export const electrodependientesPage = page({
 });
 
 export const secadoraVeranoPage = page({
-  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/verano/secadora-ropa-o-tender/',
   title: 'Secadora de ropa o tender en verano: cuánto puede costar cada ciclo',
   description: 'Cómo estimar el costo de una secadora eléctrica por ciclo, cuándo tender al sol evita ese consumo y por qué el aseo de ropa no es el mayor uso energético del hogar.',
-  answer: 'Tender la ropa en verano evita casi todo el consumo eléctrico del secado; la secadora solo se justifica cuando lluvia, humedad, espacio, alergia o tiempo lo hacen necesario. Para estimar el costo, multiplica la potencia real del equipo por horas de ciclo, divide por 1.000 y multiplica por tu tarifa $/kWh. El aseo de ropa completo representa cerca de 3% del consumo residencial por uso final, según el estudio del Ministerio de Energía, así que conviene optimizarlo sin perder de vista calefacción y agua caliente.',
+  answer: 'Tender la ropa al aire evita el consumo de la secadora. Si necesitas usarla, multiplica la potencia en kW por la duración del ciclo y aplica tu tarifa variable. Compara el costo con la frecuencia de lavado y reserva el secado eléctrico para cuando el espacio o el clima lo requieran.',
   sections: [
     ['cuenta', 'La cuenta por ciclo', `<p>Una secadora no consume lo mismo en todos los ciclos: carga, humedad inicial, tipo de tejido, temperatura y tecnología cambian el tiempo real. La fórmula correcta es <strong>watts × horas ÷ 1.000 = kWh</strong>. Después multiplica por el precio variable de tu comuna.</p>${table('Escenarios aritméticos transparentes con tarifa media $268,22/kWh; no son consumos oficiales de un modelo', ['Supuesto editable', 'kWh por ciclo', 'Costo por ciclo', '12 ciclos/mes'], [['1.000 W durante 1 h', '1,0', '$268', '$3.219'], ['2.000 W durante 1 h', '2,0', '$536', '$6.437'], ['2.000 W durante 1,5 h', '3,0', '$805', '$9.656']])}<p>Si tu equipo indica consumo por ciclo en la etiqueta o manual, usa ese dato antes que la potencia máxima. La potencia máxima no siempre se mantiene durante todo el ciclo.</p><p><a href="/tarifas/">Buscar tarifa comunal</a><a href="/guias/consumo-electrico-hogar/">Repasar la fórmula de kWh</a></p>`],
     ['verano', 'Cuándo tender gana', `<p>En verano, sol, viento y menor humedad ambiental pueden secar ropa sin electricidad. Tender con buena separación entre prendas, centrifugado completo y circulación de aire reduce el tiempo. En zonas húmedas o lluviosas el beneficio es menor, pero sigue existiendo cuando hay una ventana de buen tiempo.</p><p>No conviene convertir el interior de la casa en una pieza húmeda durante días: la humedad puede empeorar sensación, olor y condensación. Si tiendes interior, ventila y evita bloquear pasillos o fuentes de calor.</p>`],

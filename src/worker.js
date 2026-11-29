@@ -88,41 +88,21 @@ function llmsTxt(origin) {
 > Calculadoras de consumo eléctrico, dimensionamiento BTU y paneles solares netbilling para las 328 comunas de Chile, con tarifas residenciales BT1/BT1A vigentes al 01-11-2026 (pliegos CNE/SEC) y climatología NASA POWER 2001-2025.
 
 ## Páginas principales
-- ${origin}/ — portada con buscador de comuna y comparación regional de tarifas
-- ${origin}/consumo-electrico/ — costo mensual de 7 aparatos por comuna
-- ${origin}/btu/ — BTU para enfriar o calefaccionar según clima comunal
-- ${origin}/paneles-solares/ — kWp, ahorro y retorno netbilling por comuna
-- ${origin}/precios/ — precios de aparatos, calefacción y kits solares con fecha de consulta
-- ${origin}/tarifas/ — tabla filtrable de tarifas BT1 por comuna y distribuidora
-- ${origin}/2027/cuentas-luz/ — variación regional confirmada para cuentas residenciales 2027
-- ${origin}/subsidio-electrico/ — sexta convocatoria, requisitos y montos conocidos
-- ${origin}/calefaccion/ — comparación de calor útil por sistema
-- ${origin}/calefaccion/temuco/ — ejemplo comunal; existe para las 328 comunas
-- ${origin}/pda/ — restricciones PDA y recambio de calefactores por ciudad
-- ${origin}/recambio-calefactores/ — llamados abiertos, copagos y fechas
-- ${origin}/verano/ — aire acondicionado, ventilador, refrigerador, sombra pasiva, seguridad eléctrica y solar netbilling en verano
-- ${origin}/verano/instalacion-aire-acondicionado/ — instalación segura, SELLO SEC y BTU
-- ${origin}/verano/consumo-vampiro-vacaciones/ — consumo en espera antes de vacaciones
-- ${origin}/verano/ola-de-calor-hogar/ — plan de vivienda y consumo durante calor extremo
-- ${origin}/verano/ventilador-toda-la-noche/ — costo de dormir con ventilador encendido
-- ${origin}/verano/luces-navidenas-consumo/ — consumo y seguridad de luces navideñas
-- ${origin}/verano/temperatura-aire-acondicionado/ — referencia de 24 °C y uso eficiente del split
-- ${origin}/verano/horario-uso-electrodomesticos/ — tarifa BT1 simple, horarios y consumo real
-- ${origin}/tarifas/limite-invierno-consumo-verano/ — cómo el consumo de verano puede definir el límite de invierno
-- ${origin}/electrodependientes-corte-luz/ — registro, respaldo y derechos ante cortes
-- ${origin}/verano/secadora-ropa-o-tender/ — costo por ciclo, tender en verano y prioridad energética
-- ${origin}/verano/termo-electrico/ — consumo, vacaciones y certificación SEC del termo
-- ${origin}/energia-en-arriendo/ — medidas reversibles de eficiencia para arrendatarios
-- ${origin}/2027/medidor-bidireccional-netbilling/ — conexión, medición bidireccional y trámites solares 2027
-- ${origin}/2027/como-leer-cambio-tarifa/ — cómo comprobar el cambio tarifario en la boleta
-- ${origin}/comunas/ — índice de las 328 comunas de norte a sur
-- ${origin}/guias/ — guías prácticas (consumo, BTU, netbilling, boleta)
-- ${origin}/guias/verificar-sello-sec/ — verificación de certificación y eficiencia
-- ${origin}/guias/verificar-lena-certificada/ — compra trazable de leña certificada
-- ${origin}/guias/corte-luz-reclamo-sec/ — reclamos y compensaciones por cortes
-- ${origin}/metodologia/ — fórmulas, supuestos y límites
-- ${origin}/politica-editorial/ — fuentes, verificación y correcciones públicas
-- ${origin}/fuentes/ — fuentes oficiales con fecha de vigencia
+- [Buscador por comuna](${origin}/): Encuentra la tarifa, radiación y clima local antes de abrir una calculadora.
+- [Consumo eléctrico](${origin}/consumo-electrico/): Calcula kWh y costo mensual de un aparato con tu tarifa BT1.
+- [Calculadora BTU](${origin}/btu/): Dimensiona equipos para enfriar o calefaccionar con la superficie y clima comunal.
+- [Calculadora solar](${origin}/paneles-solares/): Estima potencia, paneles, ahorro y retorno según radiación y consumo.
+- [Tarifas BT1](${origin}/tarifas/): Filtra por comuna y distribuidora para ver precio por kWh y cargo fijo.
+- [Cuentas de luz 2027](${origin}/2027/cuentas-luz/): Consulta las variaciones promedio publicadas para cada región.
+- [Verificar el ajuste en la boleta](${origin}/2027/como-leer-cambio-tarifa/): Contrasta kWh, días facturados y pliego antes de comparar montos.
+- [Subsidio Eléctrico](${origin}/subsidio-electrico/): Identifica requisitos y canales oficiales de la sexta convocatoria.
+- [Costo de calefacción](${origin}/calefaccion/): Compara el costo del kWh útil de combustibles, resistencia y bomba de calor.
+- [Energía en verano](${origin}/verano/): Recorre guías de climatización, refrigeración y consumo estival.
+- [Ola de calor en casa](${origin}/verano/ola-de-calor-hogar/): Consulta medidas para cuidar el confort y controlar el consumo durante el episodio.
+- [Luces navideñas](${origin}/verano/luces-navidenas-consumo/): Convierte potencia, horas y tarifa en kWh y pesos.
+- [Netbilling](${origin}/guias/paneles-solares-netbilling/): Distingue el valor del autoconsumo de la valorización de las inyecciones.
+- [Leer la boleta de luz](${origin}/guias/como-leer-tu-boleta-de-luz/): Ubica distribuidora, opción tarifaria, período y consumo.
+- [Fuentes y vigencia](${origin}/fuentes/): Consulta pliegos y fuentes regulatorias y de clima.
 
 ## Datos
 - Índice JSON de comunas: ${origin}/api/comunas.json (nombre, slug, región, latitud, tarifa variable $/kWh, radiación y temperaturas)
