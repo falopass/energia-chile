@@ -108,6 +108,9 @@ function llmsTxt(origin) {
 - ${origin}/verano/luces-navidenas-consumo/ — consumo y seguridad de luces navideñas
 - ${origin}/verano/temperatura-aire-acondicionado/ — referencia de 24 °C y uso eficiente del split
 - ${origin}/verano/horario-uso-electrodomesticos/ — tarifa BT1 simple, horarios y consumo real
+- ${origin}/tarifas/limite-invierno-consumo-verano/ — cómo el consumo de verano puede definir el límite de invierno
+- ${origin}/electrodependientes-corte-luz/ — registro, respaldo y derechos ante cortes
+- ${origin}/verano/secadora-ropa-o-tender/ — costo por ciclo, tender en verano y prioridad energética
 - ${origin}/verano/termo-electrico/ — consumo, vacaciones y certificación SEC del termo
 - ${origin}/energia-en-arriendo/ — medidas reversibles de eficiencia para arrendatarios
 - ${origin}/2027/medidor-bidireccional-netbilling/ — conexión, medición bidireccional y trámites solares 2027

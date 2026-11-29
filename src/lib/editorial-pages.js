@@ -50,7 +50,12 @@ const SOURCE = {
   saludRespondeCalor: ['Salud Responde/Minsal, altas temperaturas', 'https://saludresponde.minsal.cl/altas-temperaturas/'],
   cneOpcionesTarifas: ['CNE, opciones tarifarias a usuarios finales', 'https://www.cne.cl/tarificacion/electrica/valor-agregado-de-distribucion/opciones-tarifarias-a-usuarios-finales/'],
   normasBT1: ['CNE, Normas Generales de tarifas BT1 residenciales', 'https://www.cne.cl/wp-content/uploads/2025/08/Decreto-5T-2024-Toma-de-razon.pdf'],
-  termoSec: ['SEC, Resolución 15.657 sobre certificación de termos eléctricos', 'https://www.sec.cl/transparencia/docs2016/Resolucion_15657_2016.pdf']
+  termoSec: ['SEC, Resolución 15.657 sobre certificación de termos eléctricos', 'https://www.sec.cl/transparencia/docs2016/Resolucion_15657_2016.pdf'],
+  bcnLimiteInvierno: ['BCN, recargo por horario punta y límite de invierno', 'https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F28832%2F1%2FBCN___Recargo_por_horario_punta_y_li__mite_de_invierno.pdf'],
+  secElectrodependientes: ['SEC, pacientes electrodependientes', 'https://www.sec.cl/pacientes-electrodependientes/'],
+  secElectrodependientes2026: ['SEC y Ministerio de Energía, llamado a inscribir y actualizar el registro, 13-07-2026', 'https://www.sec.cl/ministerio-de-energia-y-sec-realizan-llamado-a-inscribirse-y-actualizar-el-registro-de-pacientes-electrodependientes/'],
+  estudioHogares: ['Ministerio de Energía, estudio de consumos energéticos en hogares', 'https://energia.gob.cl/noticias/nacional/estudio-revela-que-el-73-del-consumo-energetico-de-los-hogares-se-destina-calefaccionclimatizacion-y-agua-caliente'],
+  miCasaEficiente: ['Ministerio de Energía, guía Mi Casa Eficiente', 'https://energia.gob.cl/sites/default/files/guia-energia-15julio2022_baja.pdf']
 };
 
 const pct = value => `${value > 0 ? '+' : ''}${String(value).replace('.', ',')}%`;
@@ -316,8 +321,8 @@ export const veranoHubPage = page({
 
 export const veranoAirePage = page({
   path: '/verano/aire-acondicionado/',
-  title: 'Cuánto cuesta enfriar tu casa este verano',
-  description: 'Costo mensual de un split inverter por horas de uso, ejemplo de 12.000 BTU, instalación y criterios para comprar antes del verano.',
+  title: 'Cuánto cuesta enfriar tu casa en el verano 2026-2027',
+  description: 'Costo mensual de un split inverter por horas de uso, ejemplo de 12.000 BTU, instalación y criterios para comprar en el verano 2026-2027.',
   answer: 'Como referencia, un split de 12.000 BTU que consume en promedio 1 kW y se usa seis horas diarias durante 30 días gasta 180 kWh. A $268,22/kWh serían unos $48.280 mensuales. Un inverter eficiente o menos horas puede bajar bastante ese valor.',
   sections: [
     ['escenarios', 'Escenarios de consumo', table('Consumo estimado con tarifa media nacional $268,22/kWh; calcula el valor exacto con tu comuna', ['Uso', 'Potencia media', 'kWh/mes', 'Costo medio'], [['3 h/día, split 12.000 BTU', '1,09 kW', '98,1', '$26.312'], ['6 h/día, split 12.000 BTU', '1,0 kW', '180', '$48.280'], ['6 h/día, ventilador 60 W', '0,06 kW', '10,8', '$2.897']])],
@@ -709,6 +714,67 @@ export const etiquetaE2Page = page({
   sources: [SOURCE.etiquetaRefrigerador, SOURCE.secCertificacion]
 });
 
+
+export const limiteInviernoPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
+  path: '/tarifas/limite-invierno-consumo-verano/',
+  title: 'Límite de invierno: por qué importa tu consumo de diciembre y enero',
+  description: 'Cómo el consumo residencial de octubre a marzo puede definir el límite de invierno y qué revisar en la boleta antes de abril.',
+  answer: 'En las tarifas residenciales simples afectadas por esta regla, el consumo de octubre a marzo se usa para calcular un límite de invierno: el mayor valor entre ese promedio de verano aumentado en 20% y 350 kWh. Si el consumo de abril a septiembre supera ese límite, puede aplicarse un cargo de energía adicional. Por eso diciembre y enero no cambian el precio del kWh de verano, pero sí pueden influir en la boleta de invierno.',
+  sections: [
+    ['regla', 'La regla en palabras simples', `<p>La explicación oficial de la Biblioteca del Congreso Nacional describe dos temporadas: meses de menor exigencia entre el 1 de octubre y el 31 de marzo, y meses de mayor demanda entre el 1 de abril y el 30 de septiembre. Para clientes residenciales bajo la modalidad correspondiente, el límite de invierno se calcula como el mayor valor entre el promedio de consumo de octubre a marzo aumentado en 20% y 350 kWh.</p><p>No es una meta de ahorro ni una multa por consumir en verano. Es una referencia de consumo habitual que luego se compara con el invierno.</p>${table('Lectura ilustrativa de la fórmula, sin asignar un peso a tu boleta', ['Promedio octubre-marzo', 'Promedio + 20%', 'Piso reglamentario', 'Límite usado'], [['250 kWh/mes', '300 kWh', '350 kWh', '350 kWh'], ['400 kWh/mes', '480 kWh', '350 kWh', '480 kWh']])}`],
+    ['calendario', 'Por qué diciembre y enero cuentan', `<p>Diciembre, enero, febrero y marzo forman parte del período de consumo que alimenta el promedio de verano. Un consumo excepcionalmente alto en esos meses —por ejemplo aire acondicionado, bomba de piscina, termo eléctrico o más personas en casa— puede elevar el límite posterior. Uno más bajo puede reducirlo hasta el piso de 350 kWh.</p><p>El efecto no es instantáneo ni aparece como línea separada en enero. Se vuelve relevante cuando llega la temporada de abril a septiembre y se compara el consumo mensual con el límite calculado.</p><p><a href="/verano/horario-uso-electrodomesticos/">Horarios y consumo real en verano</a><a href="/verano/aire-acondicionado/">Consumo de aire acondicionado</a><a href="/verano/piscina-bomba-consumo/">Bomba de piscina</a></p>`],
+    ['boleta', 'Cómo comprobarlo en tu caso', `<ol><li>Busca en la boleta si aparece algún cargo por energía adicional de invierno o una referencia a consumo de horario punta.</li><li>Revisa tu consumo mensual en kWh durante octubre-marzo, no solo el monto en pesos.</li><li>Compara ese historial con abril-septiembre y guarda las boletas de referencia.</li><li>Si la línea no aparece o la tarifa no corresponde, pregunta a la distribuidora qué opción tarifaria tienes.</li></ol><p>La CNE recuerda que las opciones tarifarías tienen condiciones de aplicación y que la elección contratada rige por 12 meses salvo acuerdo con la concesionaria. No cambies de tarifa solo por una regla que no entiendes en tu boleta.</p><p><a href="/tarifas/">Ver tarifa comunal de referencia</a><a href="/guias/como-leer-tu-boleta-de-luz/">Leer la boleta</a><a href="/2027/como-leer-cambio-tarifa/">Comprobar el cambio de enero 2027</a></p>`]
+  ],
+  faqs: [
+    ['¿El consumo de diciembre y enero puede afectar la cuenta de invierno?', 'Sí, en los clientes bajo la modalidad donde se calcula límite de invierno. Esos meses forman parte del promedio de octubre a marzo usado como referencia.'],
+    ['¿La electricidad es más cara en verano por esta regla?', 'No. La regla no convierte el kWh de diciembre o enero en un kWh más caro. Incide en la referencia que puede compararse con el consumo de invierno.'],
+    ['¿Todos los hogares tienen límite de invierno?', 'No necesariamente. Depende de la opción tarifaria y condiciones de aplicación. La boleta y la distribuidora son la comprobación correcta.'],
+    ['¿Ahorrar en verano siempre conviene?', 'Sí por costo directo, pero no debes manipular el consumo solo para alterar una fórmula. Revisa primero si la regla efectivamente aparece en tu tarifa.']
+  ],
+  sources: [SOURCE.bcnLimiteInvierno, SOURCE.normasBT1, SOURCE.cneOpcionesTarifas]
+});
+
+export const electrodependientesPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
+  path: '/electrodependientes-corte-luz/',
+  title: 'Personas electrodependientes: registro, respaldo y cortes de luz',
+  description: 'Qué derechos tiene una persona electrodependiente en Chile, cómo inscribirse en el registro oficial y qué revisar antes de un corte de suministro.',
+  answer: 'Una persona electrodependiente está en hospitalización domiciliaria y necesita conectarse, de forma continua o transitoria, a un elemento médico que requiere electricidad; sin ese suministro enfrenta riesgo vital o secuela grave. La inscripción en el registro oficial habilita protecciones como descuento del consumo médico asociado, atención preferente ante cortes, prohibición de corte por deuda y medidas de respaldo energético.',
+  sections: [
+    ['registro', 'Inscribirse y mantener los datos al día', `<p>La SEC explica que las empresas distribuidoras deben llevar un registro de personas electrodependientes en su zona. La inscripción requiere un certificado del médico tratante y puede realizarse por los canales de SEC, municipalidades con convenio, oficinas o canales de las distribuidoras.</p><p>En julio de 2026 el Ministerio de Energía y la SEC llamaron a inscribir y actualizar los antecedentes. Esa actualización importa porque el respaldo y la atención preferente dependen de que la dirección, el equipo y los datos de contacto sean correctos.</p><p>Fuente de inscripción: <a href="https://www.sec.cl/pacientes-electrodependientes/" rel="noopener" target="_blank">SEC, pacientes electrodependientes</a>.</p>`],
+    ['derechos', 'Protecciones que no deben improvisarse', `<ul><li>Descuento del consumo eléctrico asociado al funcionamiento de los dispositivos médicos.</li><li>Atención preferencial para restablecer el suministro ante cortes no programados.</li><li>No corte del suministro por problemas de pago.</li><li>Medidas para mantener energizados los aparatos, como generador eléctrico o batería de respaldo en comodato temporal o permanente.</li></ul><p>El incumplimiento de la obligación de registro por parte de una distribuidora es una infracción gravísima según la SEC. Aun así, la familia no debe esperar una emergencia para comprobar que el equipo de respaldo existe y funciona.</p>`],
+    ['plan', 'Plan doméstico antes del corte', `<ol><li>Confirma inscripción, dirección, número de cliente y teléfono de contacto.</li><li>Prueba el respaldo según las instrucciones entregadas por la empresa y registra fallas por escrito.</li><li>Guarda el contacto de la distribuidora y de SEC junto al equipo médico.</li><li>Ante un corte, reporta de inmediato y señala explícitamente que en la vivienda hay una persona electrodependiente inscrita.</li></ol><p>Esta página no reemplaza indicaciones médicas. La continuidad del equipo de salud debe coordinarse con el equipo tratante y la distribuidora.</p><p><a href="/guias/corte-luz-reclamo-sec/">Cómo reportar y reclamar por corte</a><a href="/subsidio-electrico/">Subsidio Eléctrico</a><a href="/tarifas/">Revisar tarifa comunal</a></p>`]
+  ],
+  faqs: [
+    ['¿Quién califica como persona electrodependiente?', 'Una persona en hospitalización domiciliaria que necesita conectarse a un elemento de uso médico alimentado por electricidad, de forma continua o transitoria, y que sin ese suministro estaría en riesgo vital o de secuela funcional severa grave.'],
+    ['¿Qué documento se necesita para inscribirse?', 'La SEC indica que se requiere un certificado del médico tratante. El trámite puede hacerse por los canales oficiales habilitados.'],
+    ['¿La empresa puede cortar la luz por deuda?', 'Para una persona electrodependiente inscrita, la normativa descrita por SEC establece que no puede cortarse el suministro por problemas de pago.'],
+    ['¿Qué hago si el equipo de respaldo falla?', 'Reporta la falla a la distribuidora y deja respaldo escrito. Ante un corte activo, informa que hay una persona electrodependiente inscrita y sigue el plan definido con el equipo tratante.']
+  ],
+  sources: [SOURCE.secElectrodependientes, SOURCE.secElectrodependientes2026]
+});
+
+export const secadoraVeranoPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
+  path: '/verano/secadora-ropa-o-tender/',
+  title: 'Secadora de ropa o tender en verano: cuánto puede costar cada ciclo',
+  description: 'Cómo estimar el costo de una secadora eléctrica por ciclo, cuándo tender al sol evita ese consumo y por qué el aseo de ropa no es el mayor uso energético del hogar.',
+  answer: 'Tender la ropa en verano evita casi todo el consumo eléctrico del secado; la secadora solo se justifica cuando lluvia, humedad, espacio, alergia o tiempo lo hacen necesario. Para estimar el costo, multiplica la potencia real del equipo por horas de ciclo, divide por 1.000 y multiplica por tu tarifa $/kWh. El aseo de ropa completo representa cerca de 3% del consumo residencial por uso final, según el estudio del Ministerio de Energía, así que conviene optimizarlo sin perder de vista calefacción y agua caliente.',
+  sections: [
+    ['cuenta', 'La cuenta por ciclo', `<p>Una secadora no consume lo mismo en todos los ciclos: carga, humedad inicial, tipo de tejido, temperatura y tecnología cambian el tiempo real. La fórmula correcta es <strong>watts × horas ÷ 1.000 = kWh</strong>. Después multiplica por el precio variable de tu comuna.</p>${table('Escenarios aritméticos transparentes con tarifa media $268,22/kWh; no son consumos oficiales de un modelo', ['Supuesto editable', 'kWh por ciclo', 'Costo por ciclo', '12 ciclos/mes'], [['1.000 W durante 1 h', '1,0', '$268', '$3.219'], ['2.000 W durante 1 h', '2,0', '$536', '$6.437'], ['2.000 W durante 1,5 h', '3,0', '$805', '$9.656']])}<p>Si tu equipo indica consumo por ciclo en la etiqueta o manual, usa ese dato antes que la potencia máxima. La potencia máxima no siempre se mantiene durante todo el ciclo.</p><p><a href="/tarifas/">Buscar tarifa comunal</a><a href="/guias/consumo-electrico-hogar/">Repasar la fórmula de kWh</a></p>`],
+    ['verano', 'Cuándo tender gana', `<p>En verano, sol, viento y menor humedad ambiental pueden secar ropa sin electricidad. Tender con buena separación entre prendas, centrifugado completo y circulación de aire reduce el tiempo. En zonas húmedas o lluviosas el beneficio es menor, pero sigue existiendo cuando hay una ventana de buen tiempo.</p><p>No conviene convertir el interior de la casa en una pieza húmeda durante días: la humedad puede empeorar sensación, olor y condensación. Si tiendes interior, ventila y evita bloquear pasillos o fuentes de calor.</p>`],
+    ['contexto', 'Priorizar sin exagerar', `<p>El estudio de consumos en hogares del Ministerio de Energía estimó que calefacción/climatización y agua caliente concentraban 73% del consumo energético residencial por uso final. El aseo de ropa —lavado, secado y planchado— correspondía a 3%. Por eso tender ayuda, pero no reemplaza medidas mayores como revisar termo, calefacción, aire acondicionado o refrigerador.</p><p>La guía Mi Casa Eficiente recomienda usar la energía de manera justa y necesaria y enseña a comparar consumo mensual en kWh con la boleta. Esa lectura permite comprobar si los ciclos de secadora realmente explican un alza.</p><p><a href="/verano/horario-uso-electrodomesticos/">Horarios y consumo real</a><a href="/verano/termo-electrico/">Termo eléctrico</a><a href="/consumo-electrico/lavadora/">Costo de lavadora por comuna</a></p>`]
+  ],
+  faqs: [
+    ['¿Tender la ropa ahorra electricidad?', 'Sí, porque evita gran parte del consumo de la secadora. El ahorro real depende de cuántos ciclos dejas de usar y de los kWh por ciclo del equipo.'],
+    ['¿La secadora es uno de los mayores consumos del hogar?', 'Normalmente no al nivel de calefacción o agua caliente. El estudio ministerial asignó 3% del consumo residencial por uso final al conjunto de lavado, secado y planchado.'],
+    ['¿Cómo calculo mi costo real?', 'Usa el consumo por ciclo del manual o etiqueta si existe. Si solo tienes watts, multiplica watts por horas y divide por 1.000 para obtener kWh; luego multiplica por tu tarifa.'],
+    ['¿Conviene secar de noche porque la tarifa es más barata?', 'En una tarifa BT1 residencial simple el kWh no cambia por hora. La decisión depende de humedad, ventilación, uso del espacio y conveniencia, no de un precio nocturno inexistente en esa tarifa.']
+  ],
+  sources: [SOURCE.estudioHogares, SOURCE.miCasaEficiente, SOURCE.cneOpcionesTarifas]
+});
+
 export const EDITORIAL_PAGES = [
   cuentasLuz2027Page,
   subsidioElectricoPage,
@@ -739,7 +805,10 @@ export const EDITORIAL_PAGES = [
   veranoHorarioUsoPage,
   veranoTermoElectricoPage,
   veranoSeguridadElectricaPage,
-  veranoConsumoVampiroPage
+  veranoConsumoVampiroPage,
+  limiteInviernoPage,
+  electrodependientesPage,
+  secadoraVeranoPage
 ];
 
 export const variation2027Json = {
