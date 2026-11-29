@@ -138,11 +138,11 @@ function choose(c) {
   searchRoot.querySelector('input').value=c.name;
   action();
   if(home){
-    home.querySelector('[data-facts-name]').textContent=`${c.name} · ${c.region}`;
+    home.querySelector('[data-facts-name]').textContent=`${c.name}, ${c.region}`;
     home.querySelector('[data-fact="price"]').textContent=clp(c.price,2);
     home.querySelector('[data-fact="ghi"]').textContent=num(c.ghi,2);
     home.querySelector('[data-fact="temp"]').textContent=`${num(c.summer,1)}° / ${num(c.winter,1)}°`;
-    home.querySelector('[data-fact="season"]').textContent='Verano / invierno · °C medio';
+    home.querySelector('[data-fact="season"]').textContent='Verano/invierno, °C medio';
     home.querySelectorAll('[data-fact-link]').forEach(a=>a.href=localPath(a.dataset.factLink,c.slug,searchRoot.dataset.appliance));
     setMeridian(c);
   }
