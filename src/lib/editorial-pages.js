@@ -50,7 +50,12 @@ const SOURCE = {
   saludRespondeCalor: ['Salud Responde/Minsal, altas temperaturas', 'https://saludresponde.minsal.cl/altas-temperaturas/'],
   cneOpcionesTarifas: ['CNE, opciones tarifarias a usuarios finales', 'https://www.cne.cl/tarificacion/electrica/valor-agregado-de-distribucion/opciones-tarifarias-a-usuarios-finales/'],
   normasBT1: ['CNE, Normas Generales de tarifas BT1 residenciales', 'https://www.cne.cl/wp-content/uploads/2025/08/Decreto-5T-2024-Toma-de-razon.pdf'],
-  termoSec: ['SEC, Resolución 15.657 sobre certificación de termos eléctricos', 'https://www.sec.cl/transparencia/docs2016/Resolucion_15657_2016.pdf']
+  termoSec: ['SEC, Resolución 15.657 sobre certificación de termos eléctricos', 'https://www.sec.cl/transparencia/docs2016/Resolucion_15657_2016.pdf'],
+  bcnLimiteInvierno: ['BCN, recargo por horario punta y límite de invierno', 'https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F28832%2F1%2FBCN___Recargo_por_horario_punta_y_li__mite_de_invierno.pdf'],
+  secElectrodependientes: ['SEC, pacientes electrodependientes', 'https://www.sec.cl/pacientes-electrodependientes/'],
+  secElectrodependientes2026: ['SEC y Ministerio de Energía, llamado a inscribir y actualizar el registro, 13-07-2026', 'https://www.sec.cl/ministerio-de-energia-y-sec-realizan-llamado-a-inscribirse-y-actualizar-el-registro-de-pacientes-electrodependientes/'],
+  estudioHogares: ['Ministerio de Energía, estudio de consumos energéticos en hogares', 'https://energia.gob.cl/noticias/nacional/estudio-revela-que-el-73-del-consumo-energetico-de-los-hogares-se-destina-calefaccionclimatizacion-y-agua-caliente'],
+  miCasaEficiente: ['Ministerio de Energía, guía Mi Casa Eficiente', 'https://energia.gob.cl/sites/default/files/guia-energia-15julio2022_baja.pdf']
 };
 
 const pct = value => `${value > 0 ? '+' : ''}${String(value).replace('.', ',')}%`;
@@ -62,9 +67,10 @@ const regionalTable = table('Variación promedio de cuentas residenciales por re
 ]));
 
 export const cuentasLuz2027Page = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/2027/cuentas-luz/',
   title: 'Cuentas de luz 2027: cuánto bajan o suben en tu región',
-  description: 'Variación regional confirmada para las cuentas residenciales desde enero de 2027, con tabla por región, causas y límites del cálculo.',
+  description: 'Variación regional confirmada para las cuentas residenciales a partir de enero de 2027, con tabla por región, causas y límites del cálculo.',
   answer: 'Según el Informe Técnico Definitivo del Precio Nudo Promedio publicado en noviembre de 2026, la cuenta residencial promedio bajaría 4,4% a nivel nacional desde enero de 2027. La rebaja llega a 13 regiones; Los Ríos, Los Lagos y Magallanes registrarían alzas. El efecto final depende de tu distribuidora y consumo.',
   sections: [
     ['tabla', 'La tabla regional completa', `<p>El promedio nacional es una referencia, no una rebaja automática e idéntica en cada boleta. El porcentaje regional proviene del Precio Nudo Promedio y la aplicación final depende de los pliegos de cada distribuidora.</p>${regionalTable}<p>Las alzas de Los Ríos y Los Lagos se explican por congestión de transmisión asociada al retraso de obras, en particular Cautín-Ciruelos. Magallanes usa sistemas medianos y variables distintas al Sistema Eléctrico Nacional.</p>`],
@@ -81,10 +87,11 @@ export const cuentasLuz2027Page = page({
 });
 
 export const subsidioElectricoPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/subsidio-electrico/',
   title: 'Subsidio Eléctrico 2027: requisitos, montos y cómo postular',
   description: 'Sexta convocatoria del Subsidio Eléctrico desde el 07-12-2026: requisitos, canales, montos de referencia y pasos para postular.',
-  answer: 'La sexta convocatoria abre el 7 de diciembre de 2026 y financia descuentos en la boleta durante el primer semestre de 2027. Se postula con ClaveÚnica en subsidioelectrico.cl, en ChileAtiende o por la Ventanilla Única Social. No es dinero en efectivo: se refleja como rebaja en seis cuotas.',
+  answer: 'La sexta convocatoria fue programada para abrir el 7 de diciembre de 2026 y financia descuentos en la boleta durante el primer semestre de 2027. Antes de postular, confirma el estado vigente en subsidioelectrico.cl, ChileAtiende o la Ventanilla Única Social. No es dinero en efectivo: se refleja como rebaja en seis cuotas.',
   steps: [
     'Revisa que tu hogar esté en el tramo 0-40% del Registro Social de Hogares o que una persona electrodependiente esté inscrita en el registro oficial.',
     'Ten a mano ClaveÚnica, número de cliente y la cuenta de electricidad al día o con convenio de pago vigente.',
@@ -98,7 +105,7 @@ export const subsidioElectricoPage = page({
     ['cuanto-vale', 'Cuánto representa en kWh', '<p>El descuento mensual compra distinta energía según tu comuna. Por ejemplo, $3.758 equivalen a unos 14 kWh al mes con la tarifa media nacional de $268,22/kWh, pero a 27 kWh si tu precio variable es $137/kWh y solo 12 kWh si es $303/kWh. Por eso conviene revisar la tarifa local antes de estimar el beneficio.</p><p><a href="/tarifas/">Comparar tarifas por comuna</a><a href="/guias/como-leer-tu-boleta-de-luz/">Encontrar el número de cliente y la tarifa en la boleta</a></p>']
   ],
   faqs: [
-    ['¿Cuándo se postula al Subsidio Eléctrico 2027?', 'La sexta convocatoria abre el 7 de diciembre de 2026. Los descuentos se aplican durante el primer semestre de 2027 en seis cuotas reflejadas en la boleta.'],
+    ['¿Cuándo se postula al Subsidio Eléctrico 2027?', 'La sexta convocatoria fue programada para abrir el 7 de diciembre de 2026. Los descuentos se aplican durante el primer semestre de 2027 en seis cuotas; confirma en el portal oficial si la postulación sigue abierta.'],
     ['¿Quién puede recibir el Subsidio Eléctrico?', 'Personas mayores de 18 años, clientes residenciales al día o con convenio, cuyo hogar esté en el 40% más vulnerable del Registro Social de Hogares o incluya una persona electrodependiente inscrita.'],
     ['¿El subsidio es un pago en efectivo?', 'No. Es un descuento aplicado directamente a la cuenta de electricidad. No se deposita dinero ni se puede transferir a otra cuenta.']
   ],
@@ -137,7 +144,7 @@ const pdaCities = [
     url: 'https://ppda.mma.gob.cl/los-lagos/pda-para-la-comuna-de-osorno/',
     zone: 'La resolución 01684/2026 define polígonos territoriales de gestión; las medidas se aplican según polígono y nivel de episodio.',
     restrictions: 'El plan operacional contempla prohibición de quemas, control de humos visibles y restricciones de artefactos a leña en viviendas según alerta, preemergencia y emergencia.',
-    recambio: 'Hay 402 equipos a pellet disponibles con copago de $130.000. Postulaciones abiertas del 09-11 al 09-12-2026.',
+    recambio: 'La convocatoria 2026 ofreció 402 equipos a pellet con copago de $130.000 y cierre publicado el 09-12-2026; después de esa fecha confirma un nuevo ciclo.',
     links: [['BTU en Osorno', '/btu/osorno/'], ['Recambio en Osorno', '/recambio-calefactores/osorno/']]
   },
   {
@@ -169,7 +176,7 @@ const pdaCities = [
     url: 'https://ppda.mma.gob.cl/nuble/ppda-para-las-comunas-chillan-y-chillan-viejo/',
     zone: 'El plan operacional 2026 fue aprobado por Resolución Exenta 1120/2026 para ambas comunas.',
     restrictions: 'El período GEC activa medidas de prevención y mitigación por MP10 y MP2,5 según el episodio declarado, dentro de la zona saturada.',
-    recambio: 'Hay 290 equipos a pellet disponibles con copago de $120.000. Postulaciones abiertas del 16-11 al 15-12-2026.',
+    recambio: 'La convocatoria 2026 ofreció 290 equipos a pellet con copago de $120.000 y cierre publicado el 15-12-2026; después de esa fecha confirma un nuevo ciclo.',
     links: [['BTU en Chillán', '/btu/chillan/'], ['BTU en Chillán Viejo', '/btu/chillan-viejo/'], ['Recambio en Ñuble', '/recambio-calefactores/nuble/']]
   },
   {
@@ -203,12 +210,13 @@ const pdaPage = p => page({
 export const pdaPages = pdaCities.map(pdaPage);
 
 export const pdaHubPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/pda/',
   title: 'Planes de Descontaminación Atmosférica por ciudad',
   description: 'Restricciones de leña, episodios críticos, recambio de calefactores y enlaces oficiales para ciudades con PDA en centro y sur de Chile.',
   answer: 'Las restricciones para usar calefactores a leña dependen del Plan de Descontaminación Atmosférica, la zona territorial y el episodio declarado cada día. En varias ciudades del centro-sur pueden prohibirse humos visibles, más de un artefacto o todo uso de leña durante alerta, preemergencia o emergencia.',
   sections: [
-    ['ciudades', 'Ciudades y planes revisados', table('PDA priorizados y estado de recambio al 27-11-2026', ['Ciudad', 'Plan', 'Período GEC', 'Recambio'], pdaCities.map(p => [`<a href="/pda/${p.slug}/">${p.name}</a>`, p.decree, p.period, p.recambio.includes('abiertas') || p.recambio.includes('Postulaciones abiertas') ? 'Abierto' : 'Sin llamado abierto']))],
+    ['ciudades', 'Ciudades y planes revisados', table('PDA priorizados y estado de recambio al 27-11-2026', ['Ciudad', 'Plan', 'Período GEC', 'Recambio'], pdaCities.map(p => [`<a href="/pda/${p.slug}/">${p.name}</a>`, p.decree, p.period, p.recambio.includes('cierre publicado') ? 'Cierre en diciembre 2026' : 'Sin llamado abierto']))],
     ['como-leer', 'Cómo leer una alerta', '<p>La autoridad publica el pronóstico y declara Alerta, Preemergencia o Emergencia. Cada nivel activa medidas distintas para viviendas, calderas, industrias y quemas. La misma comuna puede tener zonas con obligaciones diferentes.</p><p>Si tu ciudad no aparece aquí, revisa igualmente la plataforma oficial de planes y episodios del MMA. Esta página prioriza los planes señalados en la investigación, no reemplaza la normativa.</p>'],
     ['invierno', 'Prepararse antes del invierno', '<p>Comprar leña seca certificada, mantener el ducto, mejorar sellos y evaluar una bomba de calor puede reducir consumo y exposición a multas. En comunas con prohibiciones permanentes, como parte del Valle Central de O’Higgins, cambiar de tecnología no es solo una mejora de eficiencia.</p><p><a href="/calefaccion/">Comparar calefacción</a><a href="/recambio-calefactores/">Ver recambios</a><a href="/lena-pellet/">Ley de leña y pellet</a></p>']
   ],
@@ -245,12 +253,13 @@ const recambioBase = [
 ];
 
 export const recambioHubPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/recambio-calefactores/',
   title: 'Recambio de calefactores 2026-2027: comunas, copagos y fechas',
-  description: 'Llamados abiertos del programa Recambio de Calefactores: pellet en Ñuble y Osorno, requisitos, copagos, equipos y fechas de cierre.',
-  answer: 'Al 28-11-2026 hay 1.590 equipos disponibles en seis regiones. Siguen abiertos los llamados a pellet de Chillán y Chillán Viejo hasta el 15 de diciembre, con copago de $120.000, y de Osorno hasta el 9 de diciembre, con copago de $130.000. Los llamados de aire acondicionado de noviembre ya cerraron.',
+  description: 'Convocatorias 2026-2027 del programa Recambio de Calefactores: pellet en Ñuble y Osorno, requisitos, copagos, equipos y fechas de cierre.',
+  answer: 'La verificación del 28-11-2026 registró 1.590 equipos en seis regiones. Los llamados a pellet de Chillán y Chillán Viejo y Osorno tenían cierres publicados el 15 y el 9 de diciembre de 2026, con copagos de $120.000 y $130.000; después de esas fechas no deben tratarse como abiertos sin confirmar un nuevo ciclo. Los llamados de aire acondicionado de noviembre ya cerraron.',
   sections: [
-    ['abiertos', 'Llamados abiertos al 28-11-2026', table('Convocatorias activas verificadas en el portal del MMA', ['Zona', 'Equipo', 'Cupos', 'Copago', 'Cierre'], [['<a href="/recambio-calefactores/nuble/">Chillán y Chillán Viejo</a>', 'Pellet Bosca Mila 6,1 kW, eficiencia sobre 85%', '290', '$120.000', '15-12-2026'], ['<a href="/recambio-calefactores/osorno/">Osorno</a>', 'Pellet 6,1 kW, eficiencia sobre 85%', '402', '$130.000', '09-12-2026']])],
+    ['abiertos', 'Cierres publicados en diciembre de 2026', table('Convocatorias verificadas en el portal del MMA; el cierre publicado manda sobre este resumen', ['Zona', 'Equipo', 'Cupos', 'Copago', 'Cierre'], [['<a href="/recambio-calefactores/nuble/">Chillán y Chillán Viejo</a>', 'Pellet Bosca Mila 6,1 kW, eficiencia sobre 85%', '290', '$120.000', '15-12-2026'], ['<a href="/recambio-calefactores/osorno/">Osorno</a>', 'Pellet 6,1 kW, eficiencia sobre 85%', '402', '$130.000', '09-12-2026']])],
     ['cerrados', 'Líneas de aire acondicionado que ya cerraron', '<p>El programa informó 898 aires acondicionados inverter de 18.000 BTU en cuatro regiones: 41 sin copago en Temuco y Padre Las Casas, 330 con copago de $110.000 en comunas de Biobío, 504 con copago de $110.000 en comunas del Maule y 23 con copago de $20.000 en Concón, Quintero y Puchuncaví. Las fechas de cierre fueron el 19 de noviembre en La Araucanía, el 23 en Biobío y Maule, y el 24 en Valparaíso.</p><p>Esos equipos sirven para calefaccionar en invierno y enfriar en verano, pero requieren evaluación técnica. No prometan cupos futuros: cada llamado publica sus propias bases.</p>'],
     ['requisitos', 'Requisitos transversales', table('Requisitos resumidos; las bases del llamado mandan sobre cualquier resumen', ['Condición', 'Tipo'], recambioBase)],
     ['decision', 'Conviene o no conviene', '<p>Un recambio a pellet ordena combustible y emisiones, pero exige comprar pellet y mantener el equipo. Un aire acondicionado inverter puede costar menos por kWh útil que resistencia eléctrica y sirve en verano, aunque depende de la tarifa y de un buen dimensionamiento.</p><p><a href="/calefaccion/">Comparar costo de calor útil</a><a href="/pda/">Ver restricciones PDA</a><a href="/btu/">Calcular BTU por comuna</a></p>']
@@ -263,12 +272,13 @@ export const recambioHubPage = page({
 });
 
 const recambioCity = ({ slug, name, region, units, copago, close, start, install, communeLinks, extra }) => page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: `/recambio-calefactores/${slug}/`,
   title: `Recambio de calefactores en ${name}: pellet, copago y fechas`,
-  description: `Llamado abierto de recambio a pellet en ${name}: ${units} equipos, copago de ${copago}, requisitos y cierre ${close}.`,
-  answer: `En ${name} hay ${units} equipos a pellet disponibles con copago de ${copago}. La postulación abrió el ${start} y cierra el ${close}. El equipo antiguo a leña debe estar instalado y se entrega para destrucción.`,
+  description: `Convocatoria 2026 de recambio a pellet en ${name}: ${units} equipos, copago de ${copago}, requisitos y cierre publicado ${close}.`,
+  answer: `La convocatoria 2026 de ${name} fue publicada con ${units} equipos a pellet y copago de ${copago}, para postular del ${start} al ${close}. Después del cierre no la trates como abierta; confirma un nuevo ciclo en el portal oficial. El equipo antiguo a leña debe estar instalado y se entrega para destrucción.`,
   sections: [
-    ['llamado', 'Datos del llamado', table(`Llamado vigente verificado al 27-11-2026 para ${name}`, ['Campo', 'Detalle'], [['Comunas', name], ['Región', region], ['Equipos', `${units} calefactores a pellet`], ['Equipo de referencia', 'Bosca Mila 6,1 kW, eficiencia superior a 85%'], ['Copago', copago], ['Postulación', `${start} a ${close}`], ['Instalación estimada', install]])],
+    ['llamado', 'Datos del llamado', table(`Llamado verificado al 27-11-2026 para ${name}; fecha de cierre explícita`, ['Campo', 'Detalle'], [['Comunas', name], ['Región', region], ['Equipos', `${units} calefactores a pellet`], ['Equipo de referencia', 'Bosca Mila 6,1 kW, eficiencia superior a 85%'], ['Copago', copago], ['Postulación', `${start} a ${close}`], ['Instalación estimada', install]])],
     ['requisitos', 'Requisitos principales', table('Resumen informativo; revisa las bases antes de postular', ['Condición', 'Detalle'], recambioBase)],
     ['zona', 'Restricciones locales y decisión', `<p>${extra}</p><p>${communeLinks.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}<a href="/pda/${slug === 'nuble' ? 'chillan' : 'osorno'}/">Ver PDA local</a></p>`]
   ],
@@ -293,6 +303,7 @@ export const recambioCityPages = [
 ];
 
 export const veranoHubPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
   path: '/verano/',
   title: 'Energía en verano: aire acondicionado, ventilador y refrigerador',
   description: 'Guías de verano para Chile: cuánto cuesta enfriar una casa, cuándo basta un ventilador y cómo cambia el consumo del refrigerador.',
@@ -300,7 +311,7 @@ export const veranoHubPage = page({
   sections: [
     ['decidir', 'Qué revisar primero', '<p>Calcula la carga térmica antes de comprar. Una pieza de 15 m² no necesita el mismo equipo que un living abierto con ventanas al poniente. Sobredimensionar sube el precio de compra y puede producir ciclos cortos.</p><p><a href="/verano/aire-acondicionado/">Costo de aire acondicionado</a><a href="/verano/ventilador-o-aire-acondicionado/">Ventilador o split</a><a href="/verano/refrigerador/">Refrigerador en verano</a><a href="/verano/etiqueta-sec-aire-acondicionado/">Etiqueta SEC del split</a><a href="/verano/paneles-solares-netbilling/">Solar y netbilling en verano</a><a href="/verano/sombra-ventanas-ventilacion/">Sombra y ventilación</a><a href="/verano/ventilador-toda-la-noche/">Ventilador toda la noche</a><a href="/verano/temperatura-aire-acondicionado/">Usar 24 °C</a><a href="/verano/aire-acondicionado-portatil/">Aire acondicionado portátil</a><a href="/verano/piscina-bomba-consumo/">Bomba de piscina</a><a href="/etiqueta-e2-refrigeradores/">Etiqueta E2.0 de refrigeradores</a></p>'],
     ['ola-de-calor', 'Durante una ola de calor', '<p>Cierra cortinas en horas de sol directo, ventila cuando la temperatura exterior baje y usa el ventilador para mover aire sobre las personas. Si usas split, una consigna de 23-25 °C y filtros limpios evita consumo innecesario. <a href="/verano/ola-de-calor-hogar/">Prepara la casa para una ola de calor</a>.</p>'],
-    ['black-friday', 'Compras de fin de año', '<p>El Black Friday oficial de la CCS en 2026 se realiza del 27 al 30 de noviembre. Antes de mirar el descuento, compara consumo declarado, eficiencia, instalación, garantía y costo anual en tu comuna.</p><p><a href="/precios/">Precios observados el 27-11-2026</a><a href="/btu/">Calcular BTU por comuna</a><a href="/verano/luces-navidenas-consumo/">Consumo de luces navideñas</a></p>']
+    ['black-friday', 'Compras de fin de año', '<p>El Black Friday oficial de la CCS en 2026 fue programado del 27 al 30 de noviembre. Si compras después de ese período, no asumas que esos precios siguen vigentes; compara consumo declarado, eficiencia, instalación, garantía y costo anual en tu comuna.</p><p><a href="/precios/">Precios observados el 27-11-2026</a><a href="/btu/">Calcular BTU por comuna</a><a href="/verano/luces-navidenas-consumo/">Consumo de luces navideñas</a></p>']
   ],
   faqs: [
     ['¿Qué consume más en verano, ventilador o aire acondicionado?', 'El aire acondicionado consume mucho más porque enfría el aire. Un ventilador no baja la temperatura, pero mejora la sensación térmica con una fracción del consumo.']
@@ -310,8 +321,8 @@ export const veranoHubPage = page({
 
 export const veranoAirePage = page({
   path: '/verano/aire-acondicionado/',
-  title: 'Cuánto cuesta enfriar tu casa este verano',
-  description: 'Costo mensual de un split inverter por horas de uso, ejemplo de 12.000 BTU, instalación y criterios para comprar antes del verano.',
+  title: 'Cuánto cuesta enfriar tu casa en el verano 2026-2027',
+  description: 'Costo mensual de un split inverter por horas de uso, ejemplo de 12.000 BTU, instalación y criterios para comprar en el verano 2026-2027.',
   answer: 'Como referencia, un split de 12.000 BTU que consume en promedio 1 kW y se usa seis horas diarias durante 30 días gasta 180 kWh. A $268,22/kWh serían unos $48.280 mensuales. Un inverter eficiente o menos horas puede bajar bastante ese valor.',
   sections: [
     ['escenarios', 'Escenarios de consumo', table('Consumo estimado con tarifa media nacional $268,22/kWh; calcula el valor exacto con tu comuna', ['Uso', 'Potencia media', 'kWh/mes', 'Costo medio'], [['3 h/día, split 12.000 BTU', '1,09 kW', '98,1', '$26.312'], ['6 h/día, split 12.000 BTU', '1,0 kW', '180', '$48.280'], ['6 h/día, ventilador 60 W', '0,06 kW', '10,8', '$2.897']])],
@@ -703,6 +714,67 @@ export const etiquetaE2Page = page({
   sources: [SOURCE.etiquetaRefrigerador, SOURCE.secCertificacion]
 });
 
+
+export const limiteInviernoPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
+  path: '/tarifas/limite-invierno-consumo-verano/',
+  title: 'Límite de invierno: por qué importa tu consumo de diciembre y enero',
+  description: 'Cómo el consumo residencial de octubre a marzo puede definir el límite de invierno y qué revisar en la boleta antes de abril.',
+  answer: 'En las tarifas residenciales simples afectadas por esta regla, el consumo de octubre a marzo se usa para calcular un límite de invierno: el mayor valor entre ese promedio de verano aumentado en 20% y 350 kWh. Si el consumo de abril a septiembre supera ese límite, puede aplicarse un cargo de energía adicional. Por eso diciembre y enero no cambian el precio del kWh de verano, pero sí pueden influir en la boleta de invierno.',
+  sections: [
+    ['regla', 'La regla en palabras simples', `<p>La explicación oficial de la Biblioteca del Congreso Nacional describe dos temporadas: meses de menor exigencia entre el 1 de octubre y el 31 de marzo, y meses de mayor demanda entre el 1 de abril y el 30 de septiembre. Para clientes residenciales bajo la modalidad correspondiente, el límite de invierno se calcula como el mayor valor entre el promedio de consumo de octubre a marzo aumentado en 20% y 350 kWh.</p><p>No es una meta de ahorro ni una multa por consumir en verano. Es una referencia de consumo habitual que luego se compara con el invierno.</p>${table('Lectura ilustrativa de la fórmula, sin asignar un peso a tu boleta', ['Promedio octubre-marzo', 'Promedio + 20%', 'Piso reglamentario', 'Límite usado'], [['250 kWh/mes', '300 kWh', '350 kWh', '350 kWh'], ['400 kWh/mes', '480 kWh', '350 kWh', '480 kWh']])}`],
+    ['calendario', 'Por qué diciembre y enero cuentan', `<p>Diciembre, enero, febrero y marzo forman parte del período de consumo que alimenta el promedio de verano. Un consumo excepcionalmente alto en esos meses —por ejemplo aire acondicionado, bomba de piscina, termo eléctrico o más personas en casa— puede elevar el límite posterior. Uno más bajo puede reducirlo hasta el piso de 350 kWh.</p><p>El efecto no es instantáneo ni aparece como línea separada en enero. Se vuelve relevante cuando llega la temporada de abril a septiembre y se compara el consumo mensual con el límite calculado.</p><p><a href="/verano/horario-uso-electrodomesticos/">Horarios y consumo real en verano</a><a href="/verano/aire-acondicionado/">Consumo de aire acondicionado</a><a href="/verano/piscina-bomba-consumo/">Bomba de piscina</a></p>`],
+    ['boleta', 'Cómo comprobarlo en tu caso', `<ol><li>Busca en la boleta si aparece algún cargo por energía adicional de invierno o una referencia a consumo de horario punta.</li><li>Revisa tu consumo mensual en kWh durante octubre-marzo, no solo el monto en pesos.</li><li>Compara ese historial con abril-septiembre y guarda las boletas de referencia.</li><li>Si la línea no aparece o la tarifa no corresponde, pregunta a la distribuidora qué opción tarifaria tienes.</li></ol><p>La CNE recuerda que las opciones tarifarías tienen condiciones de aplicación y que la elección contratada rige por 12 meses salvo acuerdo con la concesionaria. No cambies de tarifa solo por una regla que no entiendes en tu boleta.</p><p><a href="/tarifas/">Ver tarifa comunal de referencia</a><a href="/guias/como-leer-tu-boleta-de-luz/">Leer la boleta</a><a href="/2027/como-leer-cambio-tarifa/">Comprobar el cambio de enero 2027</a></p>`]
+  ],
+  faqs: [
+    ['¿El consumo de diciembre y enero puede afectar la cuenta de invierno?', 'Sí, en los clientes bajo la modalidad donde se calcula límite de invierno. Esos meses forman parte del promedio de octubre a marzo usado como referencia.'],
+    ['¿La electricidad es más cara en verano por esta regla?', 'No. La regla no convierte el kWh de diciembre o enero en un kWh más caro. Incide en la referencia que puede compararse con el consumo de invierno.'],
+    ['¿Todos los hogares tienen límite de invierno?', 'No necesariamente. Depende de la opción tarifaria y condiciones de aplicación. La boleta y la distribuidora son la comprobación correcta.'],
+    ['¿Ahorrar en verano siempre conviene?', 'Sí por costo directo, pero no debes manipular el consumo solo para alterar una fórmula. Revisa primero si la regla efectivamente aparece en tu tarifa.']
+  ],
+  sources: [SOURCE.bcnLimiteInvierno, SOURCE.normasBT1, SOURCE.cneOpcionesTarifas]
+});
+
+export const electrodependientesPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
+  path: '/electrodependientes-corte-luz/',
+  title: 'Personas electrodependientes: registro, respaldo y cortes de luz',
+  description: 'Qué derechos tiene una persona electrodependiente en Chile, cómo inscribirse en el registro oficial y qué revisar antes de un corte de suministro.',
+  answer: 'Una persona electrodependiente está en hospitalización domiciliaria y necesita conectarse, de forma continua o transitoria, a un elemento médico que requiere electricidad; sin ese suministro enfrenta riesgo vital o secuela grave. La inscripción en el registro oficial habilita protecciones como descuento del consumo médico asociado, atención preferente ante cortes, prohibición de corte por deuda y medidas de respaldo energético.',
+  sections: [
+    ['registro', 'Inscribirse y mantener los datos al día', `<p>La SEC explica que las empresas distribuidoras deben llevar un registro de personas electrodependientes en su zona. La inscripción requiere un certificado del médico tratante y puede realizarse por los canales de SEC, municipalidades con convenio, oficinas o canales de las distribuidoras.</p><p>En julio de 2026 el Ministerio de Energía y la SEC llamaron a inscribir y actualizar los antecedentes. Esa actualización importa porque el respaldo y la atención preferente dependen de que la dirección, el equipo y los datos de contacto sean correctos.</p><p>Fuente de inscripción: <a href="https://www.sec.cl/pacientes-electrodependientes/" rel="noopener" target="_blank">SEC, pacientes electrodependientes</a>.</p>`],
+    ['derechos', 'Protecciones que no deben improvisarse', `<ul><li>Descuento del consumo eléctrico asociado al funcionamiento de los dispositivos médicos.</li><li>Atención preferencial para restablecer el suministro ante cortes no programados.</li><li>No corte del suministro por problemas de pago.</li><li>Medidas para mantener energizados los aparatos, como generador eléctrico o batería de respaldo en comodato temporal o permanente.</li></ul><p>El incumplimiento de la obligación de registro por parte de una distribuidora es una infracción gravísima según la SEC. Aun así, la familia no debe esperar una emergencia para comprobar que el equipo de respaldo existe y funciona.</p>`],
+    ['plan', 'Plan doméstico antes del corte', `<ol><li>Confirma inscripción, dirección, número de cliente y teléfono de contacto.</li><li>Prueba el respaldo según las instrucciones entregadas por la empresa y registra fallas por escrito.</li><li>Guarda el contacto de la distribuidora y de SEC junto al equipo médico.</li><li>Ante un corte, reporta de inmediato y señala explícitamente que en la vivienda hay una persona electrodependiente inscrita.</li></ol><p>Esta página no reemplaza indicaciones médicas. La continuidad del equipo de salud debe coordinarse con el equipo tratante y la distribuidora.</p><p><a href="/guias/corte-luz-reclamo-sec/">Cómo reportar y reclamar por corte</a><a href="/subsidio-electrico/">Subsidio Eléctrico</a><a href="/tarifas/">Revisar tarifa comunal</a></p>`]
+  ],
+  faqs: [
+    ['¿Quién califica como persona electrodependiente?', 'Una persona en hospitalización domiciliaria que necesita conectarse a un elemento de uso médico alimentado por electricidad, de forma continua o transitoria, y que sin ese suministro estaría en riesgo vital o de secuela funcional severa grave.'],
+    ['¿Qué documento se necesita para inscribirse?', 'La SEC indica que se requiere un certificado del médico tratante. El trámite puede hacerse por los canales oficiales habilitados.'],
+    ['¿La empresa puede cortar la luz por deuda?', 'Para una persona electrodependiente inscrita, la normativa descrita por SEC establece que no puede cortarse el suministro por problemas de pago.'],
+    ['¿Qué hago si el equipo de respaldo falla?', 'Reporta la falla a la distribuidora y deja respaldo escrito. Ante un corte activo, informa que hay una persona electrodependiente inscrita y sigue el plan definido con el equipo tratante.']
+  ],
+  sources: [SOURCE.secElectrodependientes, SOURCE.secElectrodependientes2026]
+});
+
+export const secadoraVeranoPage = page({
+  updated: '2026-11-29', updatedLabel: '29-11-2026',
+  path: '/verano/secadora-ropa-o-tender/',
+  title: 'Secadora de ropa o tender en verano: cuánto puede costar cada ciclo',
+  description: 'Cómo estimar el costo de una secadora eléctrica por ciclo, cuándo tender al sol evita ese consumo y por qué el aseo de ropa no es el mayor uso energético del hogar.',
+  answer: 'Tender la ropa en verano evita casi todo el consumo eléctrico del secado; la secadora solo se justifica cuando lluvia, humedad, espacio, alergia o tiempo lo hacen necesario. Para estimar el costo, multiplica la potencia real del equipo por horas de ciclo, divide por 1.000 y multiplica por tu tarifa $/kWh. El aseo de ropa completo representa cerca de 3% del consumo residencial por uso final, según el estudio del Ministerio de Energía, así que conviene optimizarlo sin perder de vista calefacción y agua caliente.',
+  sections: [
+    ['cuenta', 'La cuenta por ciclo', `<p>Una secadora no consume lo mismo en todos los ciclos: carga, humedad inicial, tipo de tejido, temperatura y tecnología cambian el tiempo real. La fórmula correcta es <strong>watts × horas ÷ 1.000 = kWh</strong>. Después multiplica por el precio variable de tu comuna.</p>${table('Escenarios aritméticos transparentes con tarifa media $268,22/kWh; no son consumos oficiales de un modelo', ['Supuesto editable', 'kWh por ciclo', 'Costo por ciclo', '12 ciclos/mes'], [['1.000 W durante 1 h', '1,0', '$268', '$3.219'], ['2.000 W durante 1 h', '2,0', '$536', '$6.437'], ['2.000 W durante 1,5 h', '3,0', '$805', '$9.656']])}<p>Si tu equipo indica consumo por ciclo en la etiqueta o manual, usa ese dato antes que la potencia máxima. La potencia máxima no siempre se mantiene durante todo el ciclo.</p><p><a href="/tarifas/">Buscar tarifa comunal</a><a href="/guias/consumo-electrico-hogar/">Repasar la fórmula de kWh</a></p>`],
+    ['verano', 'Cuándo tender gana', `<p>En verano, sol, viento y menor humedad ambiental pueden secar ropa sin electricidad. Tender con buena separación entre prendas, centrifugado completo y circulación de aire reduce el tiempo. En zonas húmedas o lluviosas el beneficio es menor, pero sigue existiendo cuando hay una ventana de buen tiempo.</p><p>No conviene convertir el interior de la casa en una pieza húmeda durante días: la humedad puede empeorar sensación, olor y condensación. Si tiendes interior, ventila y evita bloquear pasillos o fuentes de calor.</p>`],
+    ['contexto', 'Priorizar sin exagerar', `<p>El estudio de consumos en hogares del Ministerio de Energía estimó que calefacción/climatización y agua caliente concentraban 73% del consumo energético residencial por uso final. El aseo de ropa —lavado, secado y planchado— correspondía a 3%. Por eso tender ayuda, pero no reemplaza medidas mayores como revisar termo, calefacción, aire acondicionado o refrigerador.</p><p>La guía Mi Casa Eficiente recomienda usar la energía de manera justa y necesaria y enseña a comparar consumo mensual en kWh con la boleta. Esa lectura permite comprobar si los ciclos de secadora realmente explican un alza.</p><p><a href="/verano/horario-uso-electrodomesticos/">Horarios y consumo real</a><a href="/verano/termo-electrico/">Termo eléctrico</a><a href="/consumo-electrico/lavadora/">Costo de lavadora por comuna</a></p>`]
+  ],
+  faqs: [
+    ['¿Tender la ropa ahorra electricidad?', 'Sí, porque evita gran parte del consumo de la secadora. El ahorro real depende de cuántos ciclos dejas de usar y de los kWh por ciclo del equipo.'],
+    ['¿La secadora es uno de los mayores consumos del hogar?', 'Normalmente no al nivel de calefacción o agua caliente. El estudio ministerial asignó 3% del consumo residencial por uso final al conjunto de lavado, secado y planchado.'],
+    ['¿Cómo calculo mi costo real?', 'Usa el consumo por ciclo del manual o etiqueta si existe. Si solo tienes watts, multiplica watts por horas y divide por 1.000 para obtener kWh; luego multiplica por tu tarifa.'],
+    ['¿Conviene secar de noche porque la tarifa es más barata?', 'En una tarifa BT1 residencial simple el kWh no cambia por hora. La decisión depende de humedad, ventilación, uso del espacio y conveniencia, no de un precio nocturno inexistente en esa tarifa.']
+  ],
+  sources: [SOURCE.estudioHogares, SOURCE.miCasaEficiente, SOURCE.cneOpcionesTarifas]
+});
+
 export const EDITORIAL_PAGES = [
   cuentasLuz2027Page,
   subsidioElectricoPage,
@@ -733,7 +805,10 @@ export const EDITORIAL_PAGES = [
   veranoHorarioUsoPage,
   veranoTermoElectricoPage,
   veranoSeguridadElectricaPage,
-  veranoConsumoVampiroPage
+  veranoConsumoVampiroPage,
+  limiteInviernoPage,
+  electrodependientesPage,
+  secadoraVeranoPage
 ];
 
 export const variation2027Json = {
