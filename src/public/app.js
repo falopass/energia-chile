@@ -1,11 +1,28 @@
 import { applianceCalculation, btuCalculation, solarCalculation, clp, num, nf } from '../lib/calc.js';
-for(const el of document.querySelectorAll('[data-style-width]'))el.style.width=`${el.dataset.styleWidth}%`;
-for(const el of document.querySelectorAll('[data-style-height]'))el.style.height=`${el.dataset.styleHeight}%`;
-for(const el of document.querySelectorAll('[data-style-left]'))el.style.left=`${el.dataset.styleLeft}%`;
-for(const el of document.querySelectorAll('[data-style-latitude]'))el.style.setProperty('--latitude',`${el.dataset.styleLatitude}%`);
-for(const el of document.querySelectorAll('[data-style-share]'))el.style.setProperty('--share',`${el.dataset.styleShare}%`);
-for(const el of document.querySelectorAll('[data-style-mean]'))el.style.setProperty('--mean',`${el.dataset.styleMean}px`);
-for(const el of document.querySelectorAll('[data-style-delay]'))el.style.setProperty('--delay',`${el.dataset.styleDelay}ms`);
+const geometry = new CSSStyleSheet();
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, geometry];
+const styleSpecs = [
+  ['width', 'width', '%'],
+  ['height', 'height', '%'],
+  ['left', 'left', '%'],
+  ['latitude', '--latitude', '%'],
+  ['share', '--share', '%'],
+  ['mean', '--mean', 'px'],
+  ['delay', '--delay', 'ms']
+];
+function applyGeometry() {
+  const rules = [];
+  for (const [key, prop, unit] of styleSpecs) {
+    const attr = 'data-style-' + key;
+    const values = new Set([...document.querySelectorAll(`[${attr}]`)].map(el => el.getAttribute(attr)));
+    for (const value of values) {
+      if (/^-?\d+(?:\.\d+)?$/.test(value)) rules.push(`[${attr}="${value}"]{${prop}:${value}${unit}}`);
+    }
+  }
+  geometry.replaceSync(rules.join('\n'));
+}
+applyGeometry();
+requestAnimationFrame(() => { document.documentElement.dataset.ready = 'true'; });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const animations = new WeakMap();
 function write(root,key,value,numeric) {
@@ -34,7 +51,10 @@ function number(root,name,fallback=0) {
   return Math.min(input?.max?Number(input.max):Infinity,Math.max(input?.min?Number(input.min):0,Number.isFinite(n)?n:fallback));
 }
 function updateRing(root,p) {
-  root.querySelector('.ring')?.style.setProperty('--share',`${Math.max(0,Math.min(100,p))}%`);
+  const ring=root.querySelector('.ring');
+  if(!ring)return;
+  ring.dataset.styleShare=String(Number(Math.max(0,Math.min(100,p)).toFixed(2)));
+  applyGeometry();
 }
 document.querySelectorAll('[data-calculator]').forEach(root=>{
   const type=root.dataset.calculator;
@@ -127,7 +147,8 @@ function setMeridian(c,summary) {
   const i=Math.max(0,regions.findIndex(r=>r.slug===c.regionSlug));
   slider.setAttribute('aria-valuenow',i);
   slider.setAttribute('aria-valuetext',`${c.region}, ${num(Math.abs(c.lat),1)}°S, tarifa media ${clp(regions[i].price,2)}/kWh`);
-  root.querySelector('.latitude-cursor').style.setProperty('--latitude',`${(Math.abs(c.lat)-18)/37*100}%`);
+  const cursor=root.querySelector('.latitude-cursor');
+  if(cursor){cursor.dataset.styleLatitude=String(Number(Math.max(0,Math.min(100,(Math.abs(c.lat)-18)/37*100)).toFixed(3)));applyGeometry();}
   const lat=root.querySelector('.latitude');
   lat.textContent=num(Math.abs(c.lat),1)+'°S';
   lat.classList.remove('sweep');if(!reduced.matches){void lat.offsetWidth;lat.classList.add('sweep');}
