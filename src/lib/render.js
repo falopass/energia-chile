@@ -1,3 +1,5 @@
+import { snippet, localSnippets, regionalNames } from './seo.js';
+import { editorialMetadata } from './seo-editorial.js';
 import { clp, num, nf, applianceCalculation, btuCalculation, solarCalculation } from './calc.js';
 import { regionalData } from './local-data.js';
 import { PAGES } from './editorial.js';
@@ -29,6 +31,7 @@ function localSchemas(c, path, title, faqs) {
 }
 
 export function layout({ origin, path, title, description, children, jsonLd = [], image }) {
+  [title, description] = editorialMetadata[path] || [title, description];
   image ||= path.startsWith('/paneles-solares/') ? '/brand/og/og-solar-base.png' : path.startsWith('/btu/') ? '/brand/og/og-btu-base.png' : path.startsWith('/consumo-electrico/') ? '/brand/og/og-consumo-base.png' : path.startsWith('/guias/') ? '/brand/og/og-guias-base.png' : path === '/tarifas/' ? '/brand/og/og-tarifas.webp' : '/brand/og/og-home.webp';
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: origin + '/' }];
   if (path !== '/') crumbs.push({ '@type': 'ListItem', position: 2, name: title, item: origin + path });
@@ -47,7 +50,7 @@ function editorialAction(path) {
   if(path.includes('calefaccion')||path.includes('pda')||path.includes('lena')) return ['/calefaccion/','Comparar calefacción'];
   return ['/consumo-electrico/','Calcular consumo eléctrico'];
 }
-function editorialOutro(path,answer) {
+function editorialOutro(path) {
   const [href,label]=editorialAction(path);
   return `<section class="article-action" id="que-hacer"><h2>Qué hacer ahora</h2><p>Usa tu comuna y tus horas reales antes de cambiar un hábito o comprar un equipo. La recomendación general cambia cuando cambian tarifa, clima y uso.</p><p class="article-actions"><a class="action-link" href="${href}">${label}</a><a class="action-link secondary" href="/guias/">Ver todas las guías</a></p></section>`;
 }
@@ -101,7 +104,7 @@ export function preciosPage(data,origin) {
 
 export function homePage(data, origin) {
   const mean=data.communes.reduce((n,c)=>n+c.tariffs[0].marginalKwh,0)/data.communes.length;
-  const children=`<div class="home-instrument" data-home><div class="home-question"><p class="intro">La energía cambia con tu latitud.</p><h1>¿Cuánto te cuesta la energía en tu comuna?</h1>${search()}${modePill(null,'consumo','refrigerador',true)}<div class="appliance-picker" aria-label="Aparato para calcular">${data.appliances.map((a,i)=>`<button type="button" data-appliance-button="${a.slug}" aria-pressed="${i===0}">${`<img src="${ASSETS[a.slug]||ASSETS.refrigerador}" width="56" height="56" alt="">`}<span>${esc(titleCase(a.name))}</span></button>`).join('')}</div></div>${meridian(data)}<section class="commune-facts" aria-labelledby="three-data"><h2 id="three-data">Tres datos de tu comuna</h2><p data-facts-name>Antes de elegir, la media nacional.</p><div class="fact-row"><a data-fact-link="consumo" href="/consumo-electrico/"><strong data-fact="price">${clp(mean,2)}</strong><span>/kWh, tarifa variable</span></a><a data-fact-link="solar" href="/paneles-solares/"><strong data-fact="ghi">${num(data.communes.reduce((n,c)=>n+c.calc.climate.ghi,0)/328,2)}</strong><span>kWh/m²/día, radiación media</span></a><a data-fact-link="btu" href="/btu/"><strong data-fact="temp">${num(data.communes.reduce((n,c)=>n+c.calc.climate.summerTempC,0)/data.communes.length,1)}° / ${num(data.communes.reduce((n,c)=>n+c.calc.climate.winterTempC,0)/data.communes.length,1)}°</strong><span data-fact="season">Verano/invierno, °C medio</span></a></div><p>Rango nacional: $137–$303/kWh. Consulta tu boleta para confirmar distribuidora y tarifa.</p></section></div>${regionBars(data)}<section class="section"><h2>Enero 2027: tu cuenta baja o sube</h2><p>En 2027 la cuenta promedio nacional bajaría 4,4%, pero no en todas las regiones. Antofagasta bajaría 11%; Los Ríos subiría 6%.</p><p><a href="/2027/cuentas-luz/">Ver variación por región</a><a href="/subsidio-electrico/">Subsidio Eléctrico desde el 07-12</a><a href="/verano/">Preparar el verano</a></p></section><section class="section"><h2>Para leer antes de decidir</h2><p><a href="/precios/">Revisa precios reales de aparatos, calefacción y kits solares</a> antes de comprar.</p><p>También: <a href="/tarifas/limite-invierno-consumo-verano/">límite de invierno y consumo de verano</a>, <a href="/electrodependientes-corte-luz/">protección para personas electrodependientes</a> y <a href="/verano/secadora-ropa-o-tender/">secadora o tender en verano</a>.</p>${guideList(data.guides.slice(0,3))}<a href="/guias/">Todas las guías</a></section>`;
+  const children=`<div class="home-instrument" data-home><div class="home-question"><p class="intro">La energía cambia con tu latitud.</p><h1>¿Cuánto te cuesta la energía en tu comuna?</h1>${search()}${modePill(null,'consumo','refrigerador',true)}<div class="appliance-picker" aria-label="Aparato para calcular">${data.appliances.map((a,i)=>`<button type="button" data-appliance-button="${a.slug}" aria-pressed="${i===0}">${`<img src="${ASSETS[a.slug]||ASSETS.refrigerador}" width="56" height="56" alt="">`}<span>${esc(titleCase(a.name))}</span></button>`).join('')}</div></div>${meridian(data)}<section class="commune-facts" aria-labelledby="three-data"><h2 id="three-data">Tres datos de tu comuna</h2><p data-facts-name>Antes de elegir, la media nacional.</p><div class="fact-row"><a data-fact-link="consumo" href="/consumo-electrico/"><strong data-fact="price">${clp(mean,2)}</strong><span>/kWh, tarifa variable</span></a><a data-fact-link="solar" href="/paneles-solares/"><strong data-fact="ghi">${num(data.communes.reduce((n,c)=>n+c.calc.climate.ghi,0)/328,2)}</strong><span>kWh/m²/día, radiación media</span></a><a data-fact-link="btu" href="/btu/"><strong data-fact="temp">${num(data.communes.reduce((n,c)=>n+c.calc.climate.summerTempC,0)/data.communes.length,1)}° / ${num(data.communes.reduce((n,c)=>n+c.calc.climate.winterTempC,0)/data.communes.length,1)}°</strong><span data-fact="season">Verano/invierno, °C medio</span></a></div><p>Rango nacional: $137–$303/kWh. Consulta tu boleta para confirmar distribuidora y tarifa.</p></section></div>${regionBars(data)}<section class="section"><h2>Enero 2027: tu cuenta baja o sube</h2><p>En 2027 la cuenta promedio nacional bajaría 4,4%, pero no en todas las regiones. Antofagasta bajaría 11%; Los Ríos subiría 6%.</p><p><a href="/2027/cuentas-luz/">Variación de cuentas de 2027 por región</a><a href="/subsidio-electrico/">Subsidio Eléctrico desde el 07-12</a><a href="/verano/">Consumo y climatización en verano</a></p><p><a href="/2027/como-leer-cambio-tarifa/">Cómo verificar el ajuste en tu boleta</a><a href="/calefaccion/">Comparar el costo de calefacción por comuna</a></p></section><section class="section"><h2>Para leer antes de decidir</h2><p><a href="/precios/">Revisa precios reales de aparatos, calefacción y kits solares</a> antes de comprar.</p><p>También: <a href="/tarifas/limite-invierno-consumo-verano/">límite de invierno y consumo de verano</a>, <a href="/electrodependientes-corte-luz/">protección para personas electrodependientes</a> y <a href="/verano/secadora-ropa-o-tender/">secadora o tender en verano</a>.</p>${guideList(data.guides.slice(0,3))}<a href="/guias/">Todas las guías</a></section>`;
   return layout({origin,path:'/',title:'Energía Chile: energía y tarifas en tu comuna',description:'¿Cuánto te cuesta la energía en tu comuna? Calcula consumo, aire y calefacción o paneles solares con tarifas BT1 y clima local.',children,jsonLd:[schema('Organization',{name:'Energía Chile','@id':`${origin}/#organization`,url:origin,logo:origin+ASSETS.logo}),schema('WebSite',{name:'Energía Chile','@id':`${origin}/#website`,url:origin,publisher:{'@id':`${origin}/#organization`}})]});
 }
 const field=(name,label,value,min,max,step=1)=>`<label>${label}<input name="${name}" type="number" inputmode="decimal" value="${value}" min="${min}" max="${max}" step="${step}"></label>`;
@@ -159,12 +162,13 @@ function decisionGuideLinks(mode,a) {
 }
 function localTail(data,c,mode,a) {
   const peers=data.communes.filter(x=>x.regionSlug===c.regionSlug && x.slug!==c.slug).slice(0,6);
-  return `${slot}<section class="section local-source"><h2>La tarifa que usamos</h2>${tariffRule(data,c)}${tariffTable(c)}<p>Primera distribuidora como referencia. Tu dirección puede tener otra; revisa tu boleta. Clima: centroide ${num(Math.abs(c.lat),3)}°S, ${num(Math.abs(c.lon),3)}°O.</p><p><strong>Dato local:</strong> radiación ${num(c.calc.climate.ghi,2)} kWh/m²/día, ${num((c.calc.climate.ghi/meanGhi(data)-1)*100,0)}% sobre la media nacional; calefacción estimada ${nf.format(Math.round(Object.values(c.climate.monthly).reduce((n,m)=>n+Math.max(0,15-m.tempC)*30.4,0)))} grados-día base 15 °C. Distribuidora de referencia: ${esc(c.tariffs[0].distributorName)}, ${esc(c.tariffs[0].tariff)} vigente desde ${esc(c.tariffs[0].validFrom)}.</p><p><a href="/precios/">Precios de equipos y calefacción</a><a href="/subsidio-electrico/">Subsidio Eléctrico</a><a href="/pda/">Restricciones PDA</a><a href="/metodologia/">Fórmulas y límites</a><a href="/fuentes/">Fuentes y fechas</a></p><h2>Guías para esta decisión</h2><p>${decisionGuideLinks(mode,a).join(' · ')}</p><h2>En la misma región</h2><div class="dense-links">${peers.map(x=>`<a href="${localPath(mode,x.slug,a?.slug)}">${esc(x.name)}</a>`).join('')}</div></section>`;
+  return `${slot}<section class="section local-source"><h2>La tarifa que usamos</h2>${tariffRule(data,c)}${tariffTable(c)}<p>Primera distribuidora como referencia. Tu dirección puede tener otra; revisa tu boleta. Clima: centroide ${num(Math.abs(c.lat),3)}°S, ${num(Math.abs(c.lon),3)}°O.</p><p><strong>Dato local:</strong> radiación ${num(c.calc.climate.ghi,2)} kWh/m²/día, ${num((c.calc.climate.ghi/meanGhi(data)-1)*100,0)}% sobre la media nacional; calefacción estimada ${nf.format(Math.round(Object.values(c.climate.monthly).reduce((n,m)=>n+Math.max(0,15-m.tempC)*30.4,0)))} grados-día base 15 °C. Distribuidora de referencia: ${esc(c.tariffs[0].distributorName)}, ${esc(c.tariffs[0].tariff)} vigente desde ${esc(c.tariffs[0].validFrom)}.</p><p><a href="/precios/">Precios de equipos y calefacción</a><a href="/subsidio-electrico/">Subsidio Eléctrico</a><a href="/pda/">Restricciones PDA</a><a href="/metodologia/">Fórmulas y límites</a><a href="/fuentes/">Fuentes y fechas</a></p><h2>Guías para esta decisión</h2><div class="dense-links">${decisionGuideLinks(mode,a).join('')}</div><h2>En la misma región</h2><div class="dense-links">${peers.map(x=>`<a href="${localPath(mode,x.slug,a?.slug)}">${esc(x.name)}</a>`).join('')}</div></section>`;
 }
 export function applianceCommunePage(data,a,c,origin) {
   const t=c.tariffs[0],title=`¿Cuánto consume ${articleName(a)} en ${c.name}?`;
   const x=applianceCalculation({watts:a.watts,hoursPerDay:a.hoursPerDay,priceKwh:t.marginalKwh});
   const answer=`Con ${a.watts} W y ${num(a.hoursPerDay)} horas diarias, ${articleName(a)} consume ${num(x.kwhMonth)} kWh al mes y cuesta ${clp(x.costMonth)} en ${c.name}.`;
+  const description=snippet(`En ${c.name}, ${articleName(a)} consume ${num(x.kwhMonth)} kWh/mes y cuesta ${clp(x.costMonth)} al mes.`, localSnippets.consumo);
   const faqs=[
     [`¿Cuánto cuesta usar ${articleName(a)} al mes en ${c.name}?`,answer],
     ['¿El cálculo incluye el cargo fijo?',`No. El resultado usa la tarifa variable de ${clp(t.marginalKwh,2)}/kWh. El cargo fijo de ${clp(t.fixedMonthly)} se paga aunque el aparato esté apagado.`],
@@ -172,29 +176,29 @@ export function applianceCommunePage(data,a,c,origin) {
   ];
   const comparisons=data.appliances.map(ap=>({ap,cost:ap.watts/1000*ap.hoursPerDay*30*t.marginalKwh}));
   const max=Math.max(...comparisons.map(x=>x.cost));
-  const children=localIntro(data,c,'consumo',title,a)+applianceCalculator(a,c,t)+`<section class="section"><h2>Otros aparatos en ${esc(c.name)}</h2><p>Potencias y hábitos de referencia. No representan una misma duración de uso.</p>${comparisons.map(x=>`<a class="horizontal-bar" href="/consumo-electrico/${x.ap.slug}/${c.slug}/"><span>${esc(titleCase(x.ap.name))}</span><span class="bar-track"><span data-style-width="${x.cost/max*100}"></span></span><strong>${clp(x.cost)}<small>/mes</small></strong></a>`).join('')}<p>${esc(a.tip)}</p><h2>¿Cómo se calcula?</h2><p>${esc(answer)} Potencia ÷ 1.000 × horas diarias × días. El costo usa ${clp(t.marginalKwh,2)}/kWh; el cargo fijo es ${clp(t.fixedMonthly)}.</p></section>`+faqSection(faqs)+localTail(data,c,'consumo',a);
-  return layout({origin,path:localPath('consumo',c.slug,a.slug),title,description:answer,children,jsonLd:localSchemas(c,origin+localPath('consumo',c.slug,a.slug),title,faqs)});
+  const children=localIntro(data,c,'consumo',title,a)+applianceCalculator(a,c,t)+`<section class="section"><h2>Otros aparatos en ${esc(c.name)}</h2><p>Potencias y hábitos de referencia. No representan una misma duración de uso.</p>${comparisons.map(x=>`<a class="horizontal-bar" href="/consumo-electrico/${x.ap.slug}/${c.slug}/"><span>${esc(titleCase(x.ap.name))}</span><span class="bar-track"><span data-style-width="${x.cost/max*100}"></span></span><strong>${clp(x.cost)}<small>/mes</small></strong></a>`).join('')}<p>${esc(a.tip)}</p><h2>¿Cómo se calcula?</h2><p>Potencia ÷ 1.000 × horas diarias × días. El costo usa ${clp(t.marginalKwh,2)}/kWh; el cargo fijo es ${clp(t.fixedMonthly)}.</p></section>`+faqSection(faqs)+localTail(data,c,'consumo',a);
+  return layout({origin,path:localPath('consumo',c.slug,a.slug),title:`Consumo de ${articleName(a)} en ${c.name}`,description,children,jsonLd:localSchemas(c,origin+localPath('consumo',c.slug,a.slug),title,faqs)});
 }
 
 export function btuCommunePage(data,c,origin) {
   const price=c.tariffs[0].marginalKwh;
   const x=btuCalculation({areaM2:15,climate:c.calc,priceKwh:price});
   const heat=btuCalculation({areaM2:15,climate:c.calc,priceKwh:price,mode:'calefaccion'});
-  const title=`Calculadora BTU en ${c.name}: ${nf.format(x.recommended)} BTU para 15 m²`;
-  const answer=`En ${c.name}, la carga de referencia para enfriar 15 m² es ${nf.format(Math.round(x.raw))} BTU/h. Ajusta aislación, ventanas y altura; calefacción usa el invierno local.`;
+  const title=`Calculadora BTU en ${c.name}: aire y calefacción`;
+  const description=snippet(`En ${c.name}, enfriar 15 m² requiere unos ${nf.format(Math.round(x.raw))} BTU/h.`, localSnippets.btu);
   const faqs=[
     [`¿Cuántos BTU necesito para 15 m² en ${c.name}?`,`Para enfriar, la carga de referencia es ${nf.format(Math.round(x.raw))} BTU/h y el equipo sugerido es ${nf.format(x.recommended)} BTU. Para calefaccionar, la referencia es ${nf.format(Math.round(heat.raw))} BTU/h y el equipo sugerido es ${nf.format(heat.recommended)} BTU.`],
     ['¿BTU/h es lo mismo que consumo eléctrico?',`No. BTU/h mide capacidad térmica. La calculadora estima consumo con una entrada referencial de 1,09 kW por cada 12.000 BTU y la tarifa local de ${clp(price,2)}/kWh.`],
     ['¿Qué factores cambian el resultado?','La calculadora permite ajustar superficie, altura, aislación, ventanas, orientación y personas habituales. Esos factores cambian la carga térmica y el equipo sugerido.']
   ];
   const children=localIntro(data,c,'btu',title)+btuCalculator(c,c.tariffs[0])+`<section class="section">${monthlyChart(c,true)}<p>En verano: ${num(c.calc.climate.summerTempC)}°C; en invierno: ${num(c.calc.climate.winterTempC)}°C. Buena aislación reduce la carga de referencia un 18%. Ventanas al poniente aumentan su componente de enfriamiento un 25%.</p></section>`+faqSection(faqs)+localTail(data,c,'btu');
-  return layout({origin,path:localPath('btu',c.slug),title,description:answer,children,jsonLd:localSchemas(c,origin+localPath('btu',c.slug),title,faqs)});
+  return layout({origin,path:localPath('btu',c.slug),title,description,children,jsonLd:localSchemas(c,origin+localPath('btu',c.slug),title,faqs)});
 }
 
 export function solarCommunePage(data,c,origin) {
   const t=c.tariffs[0];
   const x=solarCalculation({monthlyKwh:250,ghiDay:c.calc.climate.ghi,priceKwh:t.marginalKwh,injectionKwh:t.energyKwh});
-  const title=`Paneles solares en ${c.name}`,description=`Estima kWp, ahorro anual y retorno en ${c.name} con radiación de ${num(c.calc.climate.ghi,2)} kWh/m²/día y tarifa BT1 local.`;
+  const title=`Paneles solares en ${c.name}`,description=snippet(`Radiación en ${c.name}: ${num(c.calc.climate.ghi,2)} kWh/m² al día.`, localSnippets.solar);
   const faqs=[
     [`¿Qué sistema estima la calculadora para ${c.name}?`,`Para 250 kWh/mes y 80% de cobertura, la referencia es ${num(x.installedKwp,2)} kWp con ${nf.format(x.panels)} paneles de 550 W. La generación esperada es ${nf.format(Math.round(x.generationYear))} kWh/año.`],
     ['¿La energía inyectada se paga al mismo precio que la que consumo?',`No. El autoconsumo evita pagar ${clp(t.marginalKwh,2)}/kWh; la inyección se valora con el cargo por energía de ${clp(t.energyKwh,2)}/kWh en la referencia local.`],
@@ -218,26 +222,27 @@ const costRange=(min,max,digits=1)=>min===max?clp(min,digits):`${clp(min,digits)
 export function heatingCommunePage(data,c,origin) {
   const systems=heatingSystems(c),price=c.tariffs[0].marginalKwh,winter=c.calc.climate.winterTempC;
   const title=`Calefacción en ${c.name}: costo por sistema`;
-  const answer=`En ${c.name}, una estufa de resistencia cuesta ${clp(price,2)} por kWh útil con la tarifa local. Una bomba de calor con COP 3 referencial cuesta ${clp(price/3,2)} por kWh útil.`;
+  const description=snippet(`En ${c.name}, la bomba de calor de referencia cuesta ${clp(price/3,2)} por kWh útil.`, localSnippets.calefaccion);
+  const answer=`En ${c.name}, una estufa de resistencia cuesta ${clp(price,2)} por kWh útil con la tarifa local. Una bomba de calor con COP 3 referencial cuesta ${clp(price/3,2)} por kWh útil. Para decidir entre electricidad y otros combustibles, compara el costo del calor entregado y revisa las restricciones locales.`;
   const rows=systems.map(h=>`<tr><td data-label="Sistema">${esc(h.name)}</td><td data-label="$/kWh útil">${costRange(h.min,h.max)}</td><td data-label="1.000 kWh útiles">${costRange(h.min*1000,h.max*1000,0)}</td><td data-label="Supuesto">${h.min!==h.useful||h.name.startsWith('Estufa')?`Tarifa BT1 local ${clp(price,2)}/kWh`:`${esc(h.unit)} · ${esc(h.price)}`}</td></tr>`).join('');
   const faq=[
     [`¿Qué calefacción es más barata en ${c.name}?`,`Con tarifa local ${clp(price,2)}/kWh, la bomba de calor referencial cuesta ${clp(price/3,2)} por kWh útil y la resistencia ${clp(price,2)}. Leña y pellet dependen del precio real del combustible y de las restricciones locales.`],
     ['¿1.000 kWh útiles es lo que gasta una casa?','No. Es una unidad de comparación. La demanda real cambia con superficie, aislación, infiltraciones, horas de uso y temperatura interior.']
   ];
-  const children=`${breadcrumbs([{name:'Inicio',href:'/'},{name:'Calefacción',href:'/calefaccion/'},{name:c.name}])}<article><header class="editorial-heading"><p class="intro">${esc(c.region)} · actualizado <time datetime="2026-11-28">28-11-2026</time></p><h1>${esc(title)}</h1><p class="direct-answer"><strong>Respuesta directa:</strong> ${esc(answer)}</p></header><section class="section editorial prose"><h2>Comparación local de calor útil</h2><p>El escenario de 1.000 kWh útiles compara tecnologías; no es la demanda de una casa. La tarifa eléctrica es ${clp(price,2)}/kWh en ${esc(c.tariffs[0].distributorName)} y la temperatura media invernal local es ${num(winter)}°C.</p><table class="stackable"><caption>Costo referencial por kWh de calor útil en ${esc(c.name)}</caption><thead><tr><th>Sistema</th><th>$/kWh útil</th><th>1.000 kWh útiles</th><th>Supuesto</th></tr></thead><tbody>${rows}</tbody></table><p><a href="/btu/${c.slug}/">Calcular BTU en ${esc(c.name)}</a><a href="/pda/">Restricciones PDA</a><a href="/recambio-calefactores/">Recambio de calefactores</a><a href="/calefaccion/">Comparador nacional</a></p></section><section class="section editorial prose"><h2>Preguntas rápidas</h2><div class="faq">${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section><section class="section editorial prose"><h2>Fuentes y verificación</h2><ul class="source-list"><li><a href="${esc(c.tariffs[0].pliegoUrl)}" rel="noopener" target="_blank">Pliego tarifario local de ${esc(c.tariffs[0].distributorName)}</a></li><li><a href="https://indicesdeprecios.energia.gob.cl/calefaccion.html" rel="noopener" target="_blank">Ministerio de Energía, índices de precios de calefacción</a></li><li><a href="https://registrolena.mma.gob.cl/reporte_mensual" rel="noopener" target="_blank">MMA, Registro Leña y reporte mensual</a></li><li><a href="/fuentes/">Fuentes y metodología del sitio</a></li></ul><p>Última verificación editorial: <time datetime="2026-11-28">28-11-2026</time>. Los combustibles son observaciones fechadas, no precios garantizados.</p></section></article>`;
+  const children=`${breadcrumbs([{name:'Inicio',href:'/'},{name:'Calefacción',href:'/calefaccion/'},{name:c.name}])}<article><header class="editorial-heading"><p class="intro">${esc(c.region)} · actualizado <time datetime="2026-11-29">29-11-2026</time></p><h1>${esc(title)}</h1><p class="direct-answer"><strong>Respuesta directa:</strong> ${esc(answer)}</p></header><section class="section editorial prose"><h2>Comparación local de calor útil</h2><p>El escenario de 1.000 kWh útiles compara tecnologías; no es la demanda de una casa. La tarifa eléctrica es ${clp(price,2)}/kWh en ${esc(c.tariffs[0].distributorName)} y la temperatura media invernal local es ${num(winter)}°C.</p><table class="stackable"><caption>Costo referencial por kWh de calor útil en ${esc(c.name)}</caption><thead><tr><th>Sistema</th><th>$/kWh útil</th><th>1.000 kWh útiles</th><th>Supuesto</th></tr></thead><tbody>${rows}</tbody></table><p><a href="/btu/${c.slug}/">Calcular BTU en ${esc(c.name)}</a><a href="/pda/">Restricciones PDA</a><a href="/recambio-calefactores/">Recambio de calefactores</a><a href="/calefaccion/">Comparador nacional</a></p></section><section class="section editorial prose"><h2>Preguntas rápidas</h2><div class="faq">${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section><section class="section editorial prose"><h2>Fuentes y verificación</h2><ul class="source-list"><li><a href="${esc(c.tariffs[0].pliegoUrl)}" rel="noopener" target="_blank">Pliego tarifario local de ${esc(c.tariffs[0].distributorName)}</a></li><li><a href="https://indicesdeprecios.energia.gob.cl/calefaccion.html" rel="noopener" target="_blank">Ministerio de Energía, índices de precios de calefacción</a></li><li><a href="https://registrolena.mma.gob.cl/reporte_mensual" rel="noopener" target="_blank">MMA, Registro Leña y reporte mensual</a></li><li><a href="/fuentes/">Fuentes y metodología del sitio</a></li></ul><p>Última verificación editorial: <time datetime="2026-11-28">28-11-2026</time>. Los combustibles son observaciones fechadas, no precios garantizados.</p></section></article>`;
   const schemas=[
-    schema('Article',{headline:title,description:answer,datePublished:'2026-11-28',dateModified:'2026-11-28',author:{'@id':`${origin}/#organization`},mainEntityOfPage:origin+`/calefaccion/${c.slug}/`}),
+    schema('Article',{headline:title,description:answer,datePublished:'2026-11-28',dateModified:'2026-11-29',author:{'@id':`${origin}/#organization`},mainEntityOfPage:origin+`/calefaccion/${c.slug}/`}),
     schema('FAQPage',{mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}),
     schema('Place',{name:c.name,address:{'@type':'PostalAddress',addressRegion:c.region,addressCountry:'CL'},geo:{'@type':'GeoCoordinates',latitude:c.lat,longitude:c.lon}})
   ];
-  return layout({origin,path:`/calefaccion/${c.slug}/`,title,description:answer,children,jsonLd:schemas,image:'/brand/og/og-btu-base.png'});
+  return layout({origin,path:`/calefaccion/${c.slug}/`,title,description,children,jsonLd:schemas,image:'/brand/og/og-btu-base.png'});
 }
 
 function hub(data,origin,mode,a=null) {
   const title=a?`Consumo de ${articleName(a)} por comuna`:mode==='consumo'?'Consumo eléctrico por aparato':mode==='btu'?'Aire y calefacción según tu comuna':'Paneles solares según tu comuna';
   const path=a?`/consumo-electrico/${a.slug}/`:modes.find(m=>m[0]===mode)[2];
   const children=`${breadcrumbs([{name:'Inicio',href:'/'},{name:title}])}<section class="hub-heading"><h1>${esc(title)}</h1><p>Elige tu comuna. La tarifa y el clima local ya vienen incorporados; puedes ajustar todos los supuestos.</p>${modePill(null,mode)}${search(null,mode,a?.slug)}</section><section class="section">${mode==='consumo'&&!a?`<h2>¿Qué aparato quieres calcular?</h2><div class="dense-links">${data.appliances.map(ap=>`<a href="/consumo-electrico/${ap.slug}/">${esc(titleCase(ap.name))}</a>`).join('')}</div>`:''}<h2>De norte a sur</h2><div class="commune-directory">${regionalData(data).map(r=>`<section><h3>${esc(r.name)}</h3>${r.communes.map(c=>`<a href="${localPath(mode,c.slug,a?.slug)}"><span>${esc(c.name)}</span><span>${clp(c.tariffs[0].marginalKwh,2)}/kWh</span></a>`).join('')}</section>`).join('')}</div></section>`;
-  return layout({origin,path,title,description:`Calcula ${title.toLowerCase()} con tarifas residenciales BT1 y clima NASA POWER.`,children});
+  return layout({origin,path,title,description:a ? snippet(`Calcula el consumo mensual de ${articleName(a)} en tu comuna.`, ['Cambia la potencia, las horas y los días de uso para estimar los kWh y el costo con la tarifa BT1 local.', 'Ajusta potencia y tiempo de uso para estimar los kWh y el costo mensual con la tarifa BT1 local.', 'Ajusta potencia y horas de uso para estimar los kWh y el costo mensual con tu tarifa BT1.']) : '',children});
 }
 export const consumoHubPage=(d,o)=>hub(d,o,'consumo');
 export const applianceHubPage=(d,a,o)=>hub(d,o,'consumo',a);
@@ -252,7 +257,9 @@ export function comunasPage(data,origin) {
 export function regionPage(data,slug,origin) {
   const r=regionalData(data).find(r=>r.slug===slug);
   if(!r)return null;
-  return layout({origin,path:`/region/${slug}/`,title:`Energía en ${r.name}`,description:`Tarifa BT1 media ${clp(r.price,2)}/kWh en ${r.name}. Compara consumo, climatización y radiación por comuna.`,children:`${breadcrumbs([{name:'Inicio',href:'/'},{name:'Comunas',href:'/comunas/'},{name:r.name}])}<section class="hub-heading"><h1>${esc(r.name)}</h1><p>Tarifa media regional: ${clp(r.price,2)}/kWh. Promedio simple, no máximo.</p></section>${directory(data,[r])}`});
+  const name=regionalNames[slug] || r.name;
+  const description=snippet(`Tarifa BT1 media en ${name}: ${clp(r.price,2)}/kWh.`, localSnippets.region);
+  return layout({origin,path:`/region/${slug}/`,title:`Tarifas BT1 y energía en ${name}`,description,children:`${breadcrumbs([{name:'Inicio',href:'/'},{name:'Comunas',href:'/comunas/'},{name:r.name}])}<section class="hub-heading"><h1>${esc(r.name)}</h1><p>Tarifa media regional: ${clp(r.price,2)}/kWh. Promedio simple, no máximo.</p></section>${directory(data,[r])}`});
 }
 export function tarifasPage(data,origin) {
   const regions=regionalData(data),distributors=data.sources.tariffs;
@@ -273,40 +280,43 @@ export function guiasPage(data,origin) {
   return layout({origin,path:'/guias/',title:'Guías para entender la energía en casa',description:'Consumo eléctrico, BTU, tarifas, subsidio y netbilling explicados para hogares chilenos.',children:`<section class="editorial-heading"><p class="intro">Lecturas para decidir</p><h1>La cifra es el comienzo.</h1><p>Entiende qué hay detrás de tu consumo, tu clima y tu cuenta de luz.</p></section>${groupHtml}<section class="section editorial"><h2>Guías base</h2>${guideList(data.guides)}</section>`});
 }
 const guideCrossLinks={
+  'btu-frigorias':[['/btu/','Dimensionar el equipo con la calculadora BTU']],
+  'consumo-electrico-hogar':[['/guias/leer-boleta-luz/','Obtener el precio variable del kWh de la boleta']],
+  'paneles-solares-netbilling':[['/verano/paneles-solares-netbilling/','Aprovechar la generación solar en verano'],['/2027/medidor-bidireccional-netbilling/','Conectar el medidor bidireccional']],
+  'ahorro-refrigerador':[['/verano/refrigerador/','Estimar el costo mensual de refrigeración en verano'],['/etiqueta-e2-refrigeradores/','Comparar refrigeradores nuevos con la etiqueta E2.0']],
   'etiqueta-eficiencia':[['/guias/verificar-sello-sec/','Verificar SELLO SEC']],
-  'aire-acondicionado-inverter':[['/guias/verificar-sello-sec/','Verificar SELLO SEC']],
-  'cuanto-gasta-aire-acondicionado-chile':[['/guias/verificar-sello-sec/','Verificar SELLO SEC']],
+  'aire-acondicionado-inverter':[['/guias/verificar-sello-sec/','Verificar SELLO SEC'],['/verano/etiqueta-sec-aire-acondicionado/','Interpretar la etiqueta del equipo'],['/verano/instalacion-aire-acondicionado/','Comprobar la cotización de instalación']],
+  'cuanto-gasta-aire-acondicionado-chile':[['/verano/aire-acondicionado/','Comparar escenarios de enfriamiento en verano'],['/verano/ventilador-o-aire-acondicionado/','Comparar consumo de ventilador y split']],
   'calefaccion-mas-barata-region':[['/guias/verificar-lena-certificada/','Verificar leña certificada']],
   'calefaccion-electrica':[['/guias/verificar-lena-certificada/','Comparar con leña certificada']],
   'tarifas-equidad-2026':[['/guias/corte-luz-reclamo-sec/','Reclamos por cortes de luz']],
-  'como-leer-tu-boleta-de-luz':[['/guias/corte-luz-reclamo-sec/','Reclamar cortes con tu número de cliente']],
-  'leer-boleta-luz':[['/guias/corte-luz-reclamo-sec/','Reclamar cortes con tu número de cliente']]
+  'como-leer-tu-boleta-de-luz':[['/guias/leer-boleta-luz/','Calcular el precio variable por kWh'],['/2027/como-leer-cambio-tarifa/','Verificar el ajuste de enero de 2027']],
+  'leer-boleta-luz':[['/guias/como-leer-tu-boleta-de-luz/','Ubicar los datos básicos de la boleta'],['/tarifas/','Consultar los pliegos por comuna y distribuidora']]
 };
 export function guidePage(g,origin) {
-  const cross=(guideCrossLinks[g.slug]||[]).map(([href,label])=>`<a href="${href}">${label}</a>`).join(' · ');
-  const crossHtml=cross?`<h2>Verificación relacionada</h2><p>${cross}</p>`:'';
+  const cross=(guideCrossLinks[g.slug]||[]).map(([href,label])=>`<a href="${href}">${label}</a>`).join('');
+  const crossHtml=cross?`<h2>Guías relacionadas</h2><div class="dense-links">${cross}</div>`:'';
   const faqHtml=g.faqs?`<h2>Preguntas rápidas</h2><div class="faq">${g.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`:'';
-  const schemas=[schema('Article',{headline:g.title,description:g.excerpt,datePublished:'2026-11-28',dateModified:'2026-11-28',author:{'@id':`${origin}/#organization`},mainEntityOfPage:origin+g.path})];
+  const schemas=[schema('Article',{headline:g.title,description:g.excerpt,datePublished:'2026-11-28',dateModified:'2026-11-29',author:{'@id':`${origin}/#organization`},mainEntityOfPage:origin+g.path})];
   if(g.faqs)schemas.push(schema('FAQPage',{mainEntity:g.faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}));
-  const outro=editorialOutro(g.path,g.excerpt);
+  const outro=editorialOutro(g.path);
   const toc=[...g.toc,{id:'que-hacer',label:'Qué hacer'},...(g.faqs?[{id:'preguntas',label:'Preguntas rápidas'}]:[])];
   const faqWithId=g.faqs?faqHtml.replace('<h2>Preguntas rápidas</h2>','<h2 id="preguntas">Preguntas rápidas</h2>'):'';
-  return layout({origin,path:g.path,title:g.title,description:g.excerpt,children:`${breadcrumbs([{name:'Inicio',href:'/'},{name:'Guías',href:'/guias/'},{name:g.title}])}<article>${editorialHero({kicker:'Guía práctica',title:g.title,answer:g.excerpt,updated:'2026-11-28',updatedLabel:'28-11-2026'})}<div class="editorial-layout"><div class="prose">${g.body}${crossHtml}${outro}${faqWithId}<p>Fuentes: <a href="/fuentes/">pliegos BT1 01-11-2026, SEC, CNE y NASA POWER</a>.</p></div><aside class="margin-note"><h2>En esta lectura</h2><nav>${toc.map(t=>`<a href="#${t.id}">${esc(t.label)}</a>`).join('')}</nav></aside></div></article>`,jsonLd:schemas});
+  return layout({origin,path:g.path,title:g.title,description:g.excerpt,children:`${breadcrumbs([{name:'Inicio',href:'/'},{name:'Guías',href:'/guias/'},{name:g.title}])}<article>${editorialHero({kicker:'Guía práctica',title:g.title,answer:g.excerpt,updated:'2026-11-29',updatedLabel:'29-11-2026'})}<div class="editorial-layout"><div class="prose">${g.body}${crossHtml}${outro}${faqWithId}<p>Fuentes: <a href="/fuentes/">pliegos BT1 01-11-2026, SEC, CNE y NASA POWER</a>.</p></div><aside class="margin-note"><h2>En esta lectura</h2><nav>${toc.map(t=>`<a href="#${t.id}">${esc(t.label)}</a>`).join('')}</nav></aside></div></article>`,jsonLd:schemas});
 }
 
 
 export function editorialContentPage(p, origin) {
   const sections=p.sections.map(([id,title,html])=>`<section class="section editorial prose" id="${esc(id)}"><h2>${esc(title)}</h2>${html}</section>`).join('');
   const faqHtml=p.faqs?.length?`<section class="section editorial prose" id="preguntas"><h2>Preguntas rápidas</h2><div class="faq">${p.faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`:'';
-  const sourceHtml=p.sources?.length?`<section class="section editorial prose" id="fuentes"><h2>Fuentes y verificación</h2><ul class="source-list">${p.sources.map(([name,url])=>`<li><a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)}</a></li>`).join('')}</ul><p>Última verificación editorial: <time datetime="${esc(p.updated)}">${esc(p.updatedLabel)}</time>. Las cifras futuras se actualizan cuando la fuente primaria publica el documento definitivo.</p></section>`:'';
+  const sourceHtml=p.sources?.length?`<section class="section editorial prose" id="fuentes"><h2>Fuentes y verificación</h2><ul class="source-list">${p.sources.map(([name,url])=>`<li><a href="${esc(url)}" rel="noopener" target="_blank">${esc(name)}</a></li>`).join('')}</ul><p>Consulta la fecha de cada fuente antes de aplicar un dato a tu boleta o postulación.</p></section>`:'';
   const toc=[...p.sections.map(([id,label])=>({id,label})),{id:'que-hacer',label:'Qué hacer'},...(p.faqs?.length?[{id:'preguntas',label:'Preguntas rápidas'}]:[]),...(p.sources?.length?[{id:'fuentes',label:'Fuentes'}]:[])];
-  const article=schema('Article',{headline:p.title,description:p.description,datePublished:p.updated,dateModified:p.updated,author:{'@id':`${origin}/#organization`},mainEntityOfPage:origin+p.path,about:p.governmentService?{'@type':'GovernmentService',name:'Subsidio Eléctrico',areaServed:'Chile'}:undefined});
+  const article=schema('Article',{headline:p.title,description:p.description,dateModified:p.updated,author:{'@id':`${origin}/#organization`},mainEntityOfPage:origin+p.path,about:p.governmentService?{'@type':'GovernmentService',name:'Subsidio Eléctrico',areaServed:'Chile'}:undefined});
   if(!p.governmentService)delete article.about;
   const schemas=[article];
   if(p.dataset)schemas.push(schema('Dataset',{name:'Variación regional de cuentas de luz 2027',description:p.description,dateModified:p.updated,creator:{'@id':`${origin}/#organization`},license:origin+'/terminos/',distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:origin+'/api/variacion-2027.json'},spatialCoverage:'Chile'}));
-  if(p.steps)schemas.push(schema('HowTo',{name:'Cómo postular al Subsidio Eléctrico 2027',step:p.steps.map((text,i)=>({'@type':'HowToStep',position:i+1,text}))}));
   if(p.faqs?.length)schemas.push(schema('FAQPage',{mainEntity:p.faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}));
-  const children=`${breadcrumbs([{name:'Inicio',href:'/'},{name:p.title}])}<article>${editorialHero({kicker:'Lectura editorial',title:p.title,answer:p.answer,updated:p.updated,updatedLabel:p.updatedLabel})}<div class="editorial-layout"><div>${sections}${editorialOutro(p.path,p.answer)}${faqHtml}${sourceHtml}</div><aside class="margin-note"><h2>En esta página</h2><nav>${toc.map(t=>`<a href="#${esc(t.id)}">${esc(t.label)}</a>`).join('')}</nav></aside></div></article>`;
+  const children=`${breadcrumbs([{name:'Inicio',href:'/'},{name:p.title}])}<article>${editorialHero({kicker:'Lectura editorial',title:p.title,answer:p.answer,updated:p.updated,updatedLabel:p.updatedLabel})}<div class="editorial-layout"><div>${sections}${editorialOutro(p.path)}${faqHtml}${sourceHtml}</div><aside class="margin-note"><h2>En esta página</h2><nav>${toc.map(t=>`<a href="#${esc(t.id)}">${esc(t.label)}</a>`).join('')}</nav></aside></div></article>`;
   return layout({origin,path:p.path,title:p.title,description:p.description,children,jsonLd:schemas});
 }
 

@@ -32,7 +32,7 @@ const checks = [
   ['/calefaccion/temuco/', 'Calefacción en Temuco', 200],
   ['/region/la-araucania/', '/calefaccion/temuco/', 200],
   ['/pda/', 'Planes de Descontaminación Atmosférica', 200],
-  ['/pda/osorno/', 'restricciones en Osorno', 200],
+  ['/pda/osorno/', 'Restricciones de leña en Osorno', 200],
   ['/recambio-calefactores/', 'Recambio de calefactores 2026-2027', 200],
   ['/verano/aire-acondicionado/', 'Cuánto cuesta enfriar', 200],
   ['/verano/etiqueta-sec-aire-acondicionado/', 'etiqueta SEC', 200],
