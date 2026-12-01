@@ -127,6 +127,10 @@ for (const path of paths) {
   assert.ok(body.includes('property="og:image"'), `${path}: falta og:image`);
   assert.ok(!body.includes(' style='), `${path}: estilo inline`);
   assert.equal(res.headers.get('content-security-policy')?.includes("script-src 'self'"), true, `${path}: CSP estricta`);
+  assert.ok(body.includes('src="https://cake.utiluna.com/energia-chile/cake/cake.js"'), `${path}: falta AgentCake`);
+  for (const directive of ['script-src', 'connect-src']) {
+    assert.ok(res.headers.get('content-security-policy').includes(`${directive} 'self' https://cake.utiluna.com;`), `${path}: CSP de AgentCake`);
+  }
   assert.equal(res.headers.get('content-security-policy')?.includes("'unsafe-inline'"), false, `${path}: CSP con unsafe-inline`);
   assert.equal((body.match(/"@type":"BreadcrumbList"/g) || []).length, 1, `${path}: debe tener un BreadcrumbList`);
   assert.equal((body.match(/"@type":"Organization"/g) || []).length, path === '/' ? 1 : 0, `${path}: Organization duplicada`);

@@ -27,7 +27,7 @@ function html(body, status = 200, cache = 'public, max-age=3600, s-maxage=86400'
       'x-frame-options': 'DENY',
       'referrer-policy': 'strict-origin-when-cross-origin',
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
-      'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+      'content-security-policy': "default-src 'self'; script-src 'self' https://cake.utiluna.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cake.utiluna.com; manifest-src 'self'; object-src 'none'; frame-src 'none'; child-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
       'strict-transport-security': 'max-age=31536000; includeSubDomains'
     }
   });
